@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-02T17:28:17.534517",
-  "composite": -0.671,
+  "generated_at": "2026-12-03T21:34:51.876533",
+  "composite": -0.762,
   "regime": {
     "label": "Slowdown / Stagflation Risk",
     "color": "red",
@@ -9,16 +9,16 @@
   "any_stale": true,
   "pillars": {
     "growth": {
-      "score": 0.679,
+      "score": 0.683,
       "components": {
         "lei": 0.0,
-        "icsa": 1.3721981518029505,
+        "icsa": 1.3883912279042268,
         "ism": 0.8396363831121418
       },
       "stale": true,
       "stale_detail": {
         "lei": true,
-        "icsa": true,
+        "icsa": false,
         "ism": true
       }
     },
@@ -41,12 +41,12 @@
       }
     },
     "liquidity": {
-      "score": -1.988,
+      "score": -2.371,
       "components": {
-        "net_liq": -1.3783345862293932,
-        "hy_oas": -6.097168330507504,
+        "net_liq": -2.3708119029522416,
+        "hy_oas": -5.714649271077215,
         "m2": 0.0,
-        "sofr": 2.2513829125816116
+        "sofr": 2.4338656497773714
       },
       "stale": true,
       "stale_detail": {
@@ -59,11 +59,11 @@
       }
     },
     "curve": {
-      "score": -4.177,
+      "score": -4.023,
       "components": {
-        "curve_spread": -1.7789645204535491,
+        "curve_spread": -1.5652754459009461,
         "real10y": -10.0,
-        "move_proxy": -1.439466100339986
+        "move_proxy": -1.2042958892964624
       },
       "steepener_adj": -0.5,
       "stale": false,
