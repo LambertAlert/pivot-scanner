@@ -1,58 +1,58 @@
 {
-  "generated_at": "2026-12-04T11:05:02.846016",
+  "generated_at": "2026-12-05T03:40:15.274724",
   "count": 16,
   "indices": [
     {
       "ticker": "DIA",
       "name": "Dow Jones Industrial",
       "category": "index",
-      "current_price": 511.73,
-      "today_pct": -0.17,
+      "current_price": 507.56,
+      "today_pct": -0.81,
       "weekly": {
         "trend": "Downtrend (LH/LL confirmed)",
         "higher_high": "False",
         "higher_low": "False",
         "lower_high": "True",
         "lower_low": "True",
-        "ma_20w": 518.89,
+        "ma_20w": 518.68,
         "ma_20w_slope": "falling",
         "above_20w": false,
-        "pct_from_20w": -1.38,
+        "pct_from_20w": -2.14,
         "high_52w": 544.32,
         "low_52w": 446.65,
-        "pct_from_52w_high": -5.99,
-        "pct_from_52w_low": 14.57,
+        "pct_from_52w_high": -6.75,
+        "pct_from_52w_low": 13.64,
         "base_depth_pct": 10.56,
         "is_tight_base": false,
-        "base_position": "right side of base",
+        "base_position": "left side of base",
         "base_high": 536.0,
         "base_low": 479.4
       },
       "daily": {
-        "ema_10": 507.35,
-        "ema_21": 509.08,
-        "sma_50": 513.99,
-        "sma_200": 505.32,
+        "ema_10": 507.39,
+        "ema_21": 508.94,
+        "sma_50": 513.9,
+        "sma_200": 505.42,
         "above_10ema": true,
-        "above_21ema": true,
+        "above_21ema": false,
         "above_50sma": false,
         "above_200sma": true,
-        "pct_from_10ema": 0.86,
-        "pct_from_21ema": 0.52,
-        "pct_from_50sma": -0.44,
-        "pct_from_200sma": 1.27,
-        "vol_ratio_5d": 0.56,
-        "up_days_5": 3,
-        "down_days_5": 2,
-        "higher_lows_5": 2,
-        "today_pct": -0.17,
-        "candle_position": 0.98
+        "pct_from_10ema": 0.03,
+        "pct_from_21ema": -0.27,
+        "pct_from_50sma": -1.23,
+        "pct_from_200sma": 0.42,
+        "vol_ratio_5d": 0.62,
+        "up_days_5": 2,
+        "down_days_5": 3,
+        "higher_lows_5": 1,
+        "today_pct": -0.81,
+        "candle_position": 0.15
       },
       "cycle_signals": {
         "bull_10ema_crossback": true,
         "bear_10ema_crossback": false,
-        "bull_21ema_crossback": true,
-        "bear_21ema_crossback": false,
+        "bull_21ema_crossback": false,
+        "bear_21ema_crossback": true,
         "bull_reversal_extension": false,
         "bear_reversal_extension": false,
         "bear_trap": false,
@@ -62,60 +62,60 @@
         "falling_wedge": true
       },
       "phase": {
-        "phase": "EMA_CROSSBACK",
-        "phase_label": "EMA Crossback",
-        "phase_emoji": "\u2197\ufe0f",
-        "phase_color": "green",
-        "phase_action": "Low-risk entry zone. Price tested 10/20 EMA and held \u2014 preferred Kell entry setup.",
+        "phase": "WEDGE_POP_BASE_BREAK",
+        "phase_label": "Wedge Pop / Base n' Break",
+        "phase_emoji": "\ud83c\udf31",
+        "phase_color": "blue",
+        "phase_action": "Bottoming / reversal forming. Watch for confirmation; prepare entries near breakout level.",
         "phase_scores": {
           "WEDGE_POP_BASE_BREAK": 5,
-          "EMA_CROSSBACK": 9,
+          "EMA_CROSSBACK": 4,
           "TREND_CONTINUATION": 1,
-          "EXHAUSTION": 3
+          "EXHAUSTION": 5
         }
       },
       "narrative": {
         "daily_read": [
-          "Holding above the 10 EMA (working level intact, +0.9% above).",
-          "Above 21 EMA (+0.5%).",
-          "Above the 200 SMA (+1.3%) \u2014 long-term trend intact.",
-          "Volume contracting (0.56\u00d7 \u2014 quiet pullback or accumulation)."
+          "Holding above the 10 EMA (working level intact, +0.0% above).",
+          "Below 21 EMA (-0.3%) \u2014 deeper structural break.",
+          "Above the 200 SMA (+0.4%) \u2014 long-term trend intact.",
+          "Volume contracting (0.62\u00d7 \u2014 quiet pullback or accumulation)."
         ],
         "weekly_read": [
-          "Below 20-week MA (-1.4%, slope falling).",
+          "Below 20-week MA (-2.1%, slope falling).",
           "Trend read: Downtrend (LH/LL confirmed).",
           "8-week range: 10.6% deep \u2014 not yet a tight base.",
           "Within 10% of 52-week high \u2014 constructive structural position."
         ],
         "cycle_signals": [
           "\u2705 Bullish 10 EMA Crossback",
-          "\u2705 Bullish 21 EMA Crossback (deeper test)",
+          "\u26a0\ufe0f Bearish 21 EMA Crossback",
           "\u2705 Falling Wedge developing \u2014 bullish reversal pattern"
         ],
         "bull_levels": [
-          "Hold above 10 EMA ($507.35)",
+          "Hold above 10 EMA ($507.39)",
           "Break and hold above $536.00 (8-week base high)",
           "Target $544.32 (52-week high)"
         ],
         "bear_levels": [
-          "Loss of 21 EMA ($509.08)",
+          "Loss of 21 EMA ($508.94)",
           "Loss of $479.40 (8-week base low) flips structure",
-          "Loss of 200 SMA ($505.32) compromises long-term trend"
+          "Loss of 200 SMA ($505.42) compromises long-term trend"
         ],
-        "bias": "CONSTRUCTIVE",
-        "bias_color": "green",
-        "bull_score": 9,
-        "bear_score": 7,
-        "phase": "EMA_CROSSBACK",
-        "phase_label": "EMA Crossback",
-        "phase_emoji": "\u2197\ufe0f",
-        "phase_color": "green",
-        "phase_action": "Low-risk entry zone. Price tested 10/20 EMA and held \u2014 preferred Kell entry setup.",
+        "bias": "DISTRIBUTION RISK",
+        "bias_color": "red",
+        "bull_score": 6,
+        "bear_score": 10,
+        "phase": "WEDGE_POP_BASE_BREAK",
+        "phase_label": "Wedge Pop / Base n' Break",
+        "phase_emoji": "\ud83c\udf31",
+        "phase_color": "blue",
+        "phase_action": "Bottoming / reversal forming. Watch for confirmation; prepare entries near breakout level.",
         "phase_scores": {
           "WEDGE_POP_BASE_BREAK": 5,
-          "EMA_CROSSBACK": 9,
+          "EMA_CROSSBACK": 4,
           "TREND_CONTINUATION": 1,
-          "EXHAUSTION": 3
+          "EXHAUSTION": 5
         }
       }
     },
@@ -123,22 +123,22 @@
       "ticker": "IWM",
       "name": "Russell 2000",
       "category": "index",
-      "current_price": 276.71,
-      "today_pct": -0.09,
+      "current_price": 275.8,
+      "today_pct": -0.33,
       "weekly": {
         "trend": "Downtrend (LH/LL confirmed)",
         "higher_high": "False",
         "higher_low": "False",
         "lower_high": "True",
         "lower_low": "True",
-        "ma_20w": 283.69,
+        "ma_20w": 283.65,
         "ma_20w_slope": "falling",
         "above_20w": false,
-        "pct_from_20w": -2.46,
+        "pct_from_20w": -2.77,
         "high_52w": 304.39,
         "low_52w": 237.5,
-        "pct_from_52w_high": -9.09,
-        "pct_from_52w_low": 16.51,
+        "pct_from_52w_high": -9.39,
+        "pct_from_52w_low": 16.12,
         "base_depth_pct": 10.43,
         "is_tight_base": false,
         "base_position": "right side of base",
@@ -146,94 +146,93 @@
         "base_low": 256.32
       },
       "daily": {
-        "ema_10": 273.21,
-        "ema_21": 273.54,
-        "sma_50": 276.21,
-        "sma_200": 279.08,
+        "ema_10": 273.68,
+        "ema_21": 273.75,
+        "sma_50": 276.09,
+        "sma_200": 279.15,
         "above_10ema": true,
         "above_21ema": true,
-        "above_50sma": true,
+        "above_50sma": false,
         "above_200sma": false,
-        "pct_from_10ema": 1.28,
-        "pct_from_21ema": 1.16,
-        "pct_from_50sma": 0.18,
-        "pct_from_200sma": -0.85,
-        "vol_ratio_5d": 0.71,
-        "up_days_5": 3,
-        "down_days_5": 2,
+        "pct_from_10ema": 0.77,
+        "pct_from_21ema": 0.75,
+        "pct_from_50sma": -0.1,
+        "pct_from_200sma": -1.2,
+        "vol_ratio_5d": 0.79,
+        "up_days_5": 2,
+        "down_days_5": 3,
         "higher_lows_5": 3,
-        "today_pct": -0.09,
-        "candle_position": 0.93
+        "today_pct": -0.33,
+        "candle_position": 0.18
       },
       "cycle_signals": {
-        "bull_10ema_crossback": true,
+        "bull_10ema_crossback": false,
         "bear_10ema_crossback": false,
         "bull_21ema_crossback": true,
         "bear_21ema_crossback": false,
         "bull_reversal_extension": false,
         "bear_reversal_extension": false,
         "bear_trap": false,
-        "bull_trap": false,
+        "bull_trap": true,
         "base_breakout": false,
         "base_breakdown": false,
         "falling_wedge": true
       },
       "phase": {
-        "phase": "EMA_CROSSBACK",
-        "phase_label": "EMA Crossback",
-        "phase_emoji": "\u2197\ufe0f",
-        "phase_color": "green",
-        "phase_action": "Low-risk entry zone. Price tested 10/20 EMA and held \u2014 preferred Kell entry setup.",
+        "phase": "EXHAUSTION",
+        "phase_label": "Exhaustion / End of Cycle",
+        "phase_emoji": "\u26a0\ufe0f",
+        "phase_color": "red",
+        "phase_action": "Distribution risk. Tighten stops; loss of 10 EMA = scale out. Avoid new longs.",
         "phase_scores": {
           "WEDGE_POP_BASE_BREAK": 3,
-          "EMA_CROSSBACK": 10,
-          "TREND_CONTINUATION": 5,
-          "EXHAUSTION": 3
+          "EMA_CROSSBACK": 5,
+          "TREND_CONTINUATION": 2,
+          "EXHAUSTION": 7
         }
       },
       "narrative": {
         "daily_read": [
-          "Holding above the 10 EMA (working level intact, +1.3% above).",
-          "Above 21 EMA (+1.2%).",
-          "Below the 200 SMA (-0.8%) \u2014 long-term trend compromised.",
-          "Volume contracting (0.71\u00d7 \u2014 quiet pullback or accumulation).",
+          "Holding above the 10 EMA (working level intact, +0.8% above).",
+          "Above 21 EMA (+0.8%).",
+          "Below the 200 SMA (-1.2%) \u2014 long-term trend compromised.",
           "Higher lows 3/4 last 5 sessions \u2014 buyers stepping up."
         ],
         "weekly_read": [
-          "Below 20-week MA (-2.5%, slope falling).",
+          "Below 20-week MA (-2.8%, slope falling).",
           "Trend read: Downtrend (LH/LL confirmed).",
           "8-week range: 10.4% deep \u2014 not yet a tight base.",
           "Within 10% of 52-week high \u2014 constructive structural position."
         ],
         "cycle_signals": [
-          "\u2705 Bullish 10 EMA Crossback",
           "\u2705 Bullish 21 EMA Crossback (deeper test)",
+          "\u26a0\ufe0f Bull Trap identified \u2014 failed breakout",
           "\u2705 Falling Wedge developing \u2014 bullish reversal pattern"
         ],
         "bull_levels": [
-          "Hold above 10 EMA ($273.21)",
+          "Hold above 10 EMA ($273.68)",
           "Break and hold above $286.17 (8-week base high)",
           "Target $304.39 (52-week high)"
         ],
         "bear_levels": [
-          "Loss of 21 EMA ($273.54)",
+          "Loss of 21 EMA ($273.75)",
           "Loss of $256.32 (8-week base low) flips structure",
-          "Loss of 200 SMA ($279.08) compromises long-term trend"
+          "Loss of 200 SMA ($279.15) compromises long-term trend"
         ],
-        "bias": "CAUTIOUS",
-        "bias_color": "amber",
-        "bull_score": 8,
-        "bear_score": 9,
-        "phase": "EMA_CROSSBACK",
-        "phase_label": "EMA Crossback",
-        "phase_emoji": "\u2197\ufe0f",
-        "phase_color": "green",
-        "phase_action": "Low-risk entry zone. Price tested 10/20 EMA and held \u2014 preferred Kell entry setup.",
+        "bias": "DISTRIBUTION RISK",
+        "bias_color": "red",
+        "bull_score": 7,
+        "bear_score": 11,
+        "phase": "EXHAUSTION",
+        "phase_label": "Exhaustion / End of Cycle",
+        "phase_emoji": "\u26a0\ufe0f",
+        "phase_color": "red",
+        "phase_action": "Distribution risk. Tighten stops; loss of 10 EMA = scale out. Avoid new longs.",
         "phase_scores": {
           "WEDGE_POP_BASE_BREAK": 3,
-          "EMA_CROSSBACK": 10,
-          "TREND_CONTINUATION": 5,
-          "EXHAUSTION": 3
+          "EMA_CROSSBACK": 5,
+          "TREND_CONTINUATION": 2,
+          "EXHAUSTION": 7
         }
       }
     },
@@ -241,22 +240,22 @@
       "ticker": "MDY",
       "name": "S&P Mid-Cap 400",
       "category": "index",
-      "current_price": 675.52,
-      "today_pct": 0.81,
+      "current_price": 672.49,
+      "today_pct": -0.45,
       "weekly": {
         "trend": "Downtrend (LH/LL confirmed)",
         "higher_high": "False",
         "higher_low": "False",
         "lower_high": "True",
         "lower_low": "True",
-        "ma_20w": 675.3,
+        "ma_20w": 675.15,
         "ma_20w_slope": "falling",
-        "above_20w": true,
-        "pct_from_20w": 0.03,
+        "above_20w": false,
+        "pct_from_20w": -0.39,
         "high_52w": 715.63,
         "low_52w": 594.12,
-        "pct_from_52w_high": -5.61,
-        "pct_from_52w_low": 13.7,
+        "pct_from_52w_high": -6.03,
+        "pct_from_52w_low": 13.19,
         "base_depth_pct": 8.89,
         "is_tight_base": true,
         "base_position": "right side of base",
@@ -264,93 +263,92 @@
         "base_low": 624.58
       },
       "daily": {
-        "ema_10": 662.98,
-        "ema_21": 662.3,
-        "sma_50": 664.6,
-        "sma_200": 666.67,
+        "ema_10": 664.71,
+        "ema_21": 663.23,
+        "sma_50": 664.78,
+        "sma_200": 666.78,
         "above_10ema": true,
         "above_21ema": true,
         "above_50sma": true,
         "above_200sma": true,
-        "pct_from_10ema": 1.89,
-        "pct_from_21ema": 2.0,
-        "pct_from_50sma": 1.64,
-        "pct_from_200sma": 1.33,
-        "vol_ratio_5d": 0.73,
-        "up_days_5": 4,
-        "down_days_5": 1,
+        "pct_from_10ema": 1.17,
+        "pct_from_21ema": 1.4,
+        "pct_from_50sma": 1.16,
+        "pct_from_200sma": 0.86,
+        "vol_ratio_5d": 1.03,
+        "up_days_5": 3,
+        "down_days_5": 2,
         "higher_lows_5": 3,
-        "today_pct": 0.81,
-        "candle_position": 0.98
+        "today_pct": -0.45,
+        "candle_position": 0.32
       },
       "cycle_signals": {
         "bull_10ema_crossback": false,
         "bear_10ema_crossback": false,
-        "bull_21ema_crossback": true,
+        "bull_21ema_crossback": false,
         "bear_21ema_crossback": false,
         "bull_reversal_extension": false,
         "bear_reversal_extension": false,
         "bear_trap": false,
-        "bull_trap": false,
+        "bull_trap": true,
         "base_breakout": false,
         "base_breakdown": false,
         "falling_wedge": true
       },
       "phase": {
-        "phase": "EMA_CROSSBACK",
-        "phase_label": "EMA Crossback",
-        "phase_emoji": "\u2197\ufe0f",
-        "phase_color": "green",
-        "phase_action": "Low-risk entry zone. Price tested 10/20 EMA and held \u2014 preferred Kell entry setup.",
+        "phase": "EXHAUSTION",
+        "phase_label": "Exhaustion / End of Cycle",
+        "phase_emoji": "\u26a0\ufe0f",
+        "phase_color": "red",
+        "phase_action": "Distribution risk. Tighten stops; loss of 10 EMA = scale out. Avoid new longs.",
         "phase_scores": {
           "WEDGE_POP_BASE_BREAK": 3,
-          "EMA_CROSSBACK": 6,
+          "EMA_CROSSBACK": 0,
           "TREND_CONTINUATION": 5,
-          "EXHAUSTION": 3
+          "EXHAUSTION": 7
         }
       },
       "narrative": {
         "daily_read": [
-          "Holding above the 10 EMA (working level intact, +1.9% above).",
-          "Above 21 EMA (+2.0%).",
-          "Above the 200 SMA (+1.3%) \u2014 long-term trend intact.",
-          "Volume contracting (0.73\u00d7 \u2014 quiet pullback or accumulation).",
+          "Holding above the 10 EMA (working level intact, +1.2% above).",
+          "Above 21 EMA (+1.4%).",
+          "Above the 200 SMA (+0.9%) \u2014 long-term trend intact.",
           "Higher lows 3/4 last 5 sessions \u2014 buyers stepping up."
         ],
         "weekly_read": [
-          "Above 20-week MA (+0.0%, slope falling).",
+          "Below 20-week MA (-0.4%, slope falling).",
           "Trend read: Downtrend (LH/LL confirmed).",
           "Tight base detected \u2014 last 8 weeks contained in a 8.9% range ($624.58 to $685.51). On the right side of base.",
           "Within 10% of 52-week high \u2014 constructive structural position."
         ],
         "cycle_signals": [
-          "\u2705 Bullish 21 EMA Crossback (deeper test)",
+          "\u26a0\ufe0f Bull Trap identified \u2014 failed breakout",
           "\u2705 Falling Wedge developing \u2014 bullish reversal pattern"
         ],
         "bull_levels": [
-          "Hold above 10 EMA ($662.98)",
+          "Hold above 10 EMA ($664.71)",
           "Break and hold above $685.51 (8-week base high)",
           "Target $715.63 (52-week high)"
         ],
         "bear_levels": [
-          "Loss of 21 EMA ($662.30)",
+          "Loss of 21 EMA ($663.23)",
           "Loss of $624.58 (8-week base low) flips structure",
-          "Loss of 200 SMA ($666.67) compromises long-term trend"
+          "Loss of 200 SMA ($666.78) compromises long-term trend"
         ],
-        "bias": "STRONGLY CONSTRUCTIVE",
+        "bias": "CONSTRUCTIVE",
         "bias_color": "green",
-        "bull_score": 11,
-        "bear_score": 4,
-        "phase": "EMA_CROSSBACK",
-        "phase_label": "EMA Crossback",
-        "phase_emoji": "\u2197\ufe0f",
-        "phase_color": "green",
-        "phase_action": "Low-risk entry zone. Price tested 10/20 EMA and held \u2014 preferred Kell entry setup.",
+        "bull_score": 9,
+        "bear_score": 7,
+        "phase": "EXHAUSTION",
+        "phase_label": "Exhaustion / End of Cycle",
+        "phase_emoji": "\u26a0\ufe0f",
+        "phase_color": "red",
+        "phase_action": "Distribution risk. Tighten stops; loss of 10 EMA = scale out. Avoid new longs.",
         "phase_scores": {
           "WEDGE_POP_BASE_BREAK": 3,
-          "EMA_CROSSBACK": 6,
+          "EMA_CROSSBACK": 0,
           "TREND_CONTINUATION": 5,
-          "EXHAUSTION": 3
+          "EXHAUSTION": 7
         }
       }
     },
@@ -358,22 +356,22 @@
       "ticker": "QQQ",
       "name": "Nasdaq 100",
       "category": "index",
-      "current_price": 672.16,
-      "today_pct": 0.89,
+      "current_price": 654.41,
+      "today_pct": -2.64,
       "weekly": {
         "trend": "Expanding range (volatile)",
         "higher_high": "True",
         "higher_low": "False",
         "lower_high": "False",
         "lower_low": "True",
-        "ma_20w": 701.12,
+        "ma_20w": 700.23,
         "ma_20w_slope": "falling",
         "above_20w": false,
-        "pct_from_20w": -4.13,
+        "pct_from_20w": -6.54,
         "high_52w": 762.86,
         "low_52w": 554.41,
-        "pct_from_52w_high": -11.89,
-        "pct_from_52w_low": 21.24,
+        "pct_from_52w_high": -14.22,
+        "pct_from_52w_low": 18.04,
         "base_depth_pct": 19.15,
         "is_tight_base": false,
         "base_position": "left side of base",
@@ -381,30 +379,30 @@
         "base_low": 606.23
       },
       "daily": {
-        "ema_10": 659.49,
-        "ema_21": 665.93,
-        "sma_50": 700.03,
-        "sma_200": 684.07,
-        "above_10ema": true,
-        "above_21ema": true,
+        "ema_10": 658.57,
+        "ema_21": 664.89,
+        "sma_50": 698.3,
+        "sma_200": 684.33,
+        "above_10ema": false,
+        "above_21ema": false,
         "above_50sma": false,
         "above_200sma": false,
-        "pct_from_10ema": 1.92,
-        "pct_from_21ema": 0.93,
-        "pct_from_50sma": -3.98,
-        "pct_from_200sma": -1.74,
-        "vol_ratio_5d": 0.71,
-        "up_days_5": 4,
-        "down_days_5": 1,
-        "higher_lows_5": 4,
-        "today_pct": 0.89,
-        "candle_position": 0.73
+        "pct_from_10ema": -0.63,
+        "pct_from_21ema": -1.58,
+        "pct_from_50sma": -6.28,
+        "pct_from_200sma": -4.37,
+        "vol_ratio_5d": 0.82,
+        "up_days_5": 3,
+        "down_days_5": 2,
+        "higher_lows_5": 3,
+        "today_pct": -2.64,
+        "candle_position": 0.2
       },
       "cycle_signals": {
         "bull_10ema_crossback": false,
         "bear_10ema_crossback": false,
-        "bull_21ema_crossback": true,
-        "bear_21ema_crossback": false,
+        "bull_21ema_crossback": false,
+        "bear_21ema_crossback": true,
         "bull_reversal_extension": false,
         "bear_reversal_extension": false,
         "bear_trap": false,
@@ -414,59 +412,58 @@
         "falling_wedge": true
       },
       "phase": {
-        "phase": "EMA_CROSSBACK",
-        "phase_label": "EMA Crossback",
-        "phase_emoji": "\u2197\ufe0f",
-        "phase_color": "green",
-        "phase_action": "Low-risk entry zone. Price tested 10/20 EMA and held \u2014 preferred Kell entry setup.",
+        "phase": "EXHAUSTION",
+        "phase_label": "Exhaustion / End of Cycle",
+        "phase_emoji": "\u26a0\ufe0f",
+        "phase_color": "red",
+        "phase_action": "Distribution risk. Tighten stops; loss of 10 EMA = scale out. Avoid new longs.",
         "phase_scores": {
           "WEDGE_POP_BASE_BREAK": 3,
-          "EMA_CROSSBACK": 5,
-          "TREND_CONTINUATION": 2,
-          "EXHAUSTION": 0
+          "EMA_CROSSBACK": 0,
+          "TREND_CONTINUATION": 1,
+          "EXHAUSTION": 4
         }
       },
       "narrative": {
         "daily_read": [
-          "Holding above the 10 EMA (working level intact, +1.9% above).",
-          "Above 21 EMA (+0.9%).",
-          "Below the 200 SMA (-1.7%) \u2014 long-term trend compromised.",
-          "Volume contracting (0.71\u00d7 \u2014 quiet pullback or accumulation).",
-          "Higher lows 4/4 last 5 sessions \u2014 buyers stepping up."
+          "Below the 10 EMA (-0.6% \u2014 working level lost).",
+          "Below 21 EMA (-1.6%) \u2014 deeper structural break.",
+          "Below the 200 SMA (-4.4%) \u2014 long-term trend compromised.",
+          "Higher lows 3/4 last 5 sessions \u2014 buyers stepping up."
         ],
         "weekly_read": [
-          "Below 20-week MA (-4.1%, slope falling).",
+          "Below 20-week MA (-6.5%, slope falling).",
           "Trend read: Expanding range (volatile).",
           "8-week range: 19.1% deep \u2014 not yet a tight base."
         ],
         "cycle_signals": [
-          "\u2705 Bullish 21 EMA Crossback (deeper test)",
+          "\u26a0\ufe0f Bearish 21 EMA Crossback",
           "\u2705 Falling Wedge developing \u2014 bullish reversal pattern"
         ],
         "bull_levels": [
-          "Hold above 10 EMA ($659.49)",
+          "Hold above 10 EMA ($658.57)",
           "Break and hold above $749.79 (8-week base high)",
           "Target $762.86 (52-week high)"
         ],
         "bear_levels": [
-          "Loss of 21 EMA ($665.93)",
+          "Loss of 21 EMA ($664.89)",
           "Loss of $606.23 (8-week base low) flips structure",
-          "Loss of 200 SMA ($684.07) compromises long-term trend"
+          "Loss of 200 SMA ($684.33) compromises long-term trend"
         ],
-        "bias": "CAUTIOUS",
-        "bias_color": "amber",
-        "bull_score": 6,
-        "bear_score": 7,
-        "phase": "EMA_CROSSBACK",
-        "phase_label": "EMA Crossback",
-        "phase_emoji": "\u2197\ufe0f",
-        "phase_color": "green",
-        "phase_action": "Low-risk entry zone. Price tested 10/20 EMA and held \u2014 preferred Kell entry setup.",
+        "bias": "DISTRIBUTION RISK",
+        "bias_color": "red",
+        "bull_score": 1,
+        "bear_score": 11,
+        "phase": "EXHAUSTION",
+        "phase_label": "Exhaustion / End of Cycle",
+        "phase_emoji": "\u26a0\ufe0f",
+        "phase_color": "red",
+        "phase_action": "Distribution risk. Tighten stops; loss of 10 EMA = scale out. Avoid new longs.",
         "phase_scores": {
           "WEDGE_POP_BASE_BREAK": 3,
-          "EMA_CROSSBACK": 5,
-          "TREND_CONTINUATION": 2,
-          "EXHAUSTION": 0
+          "EMA_CROSSBACK": 0,
+          "TREND_CONTINUATION": 1,
+          "EXHAUSTION": 4
         }
       }
     },
@@ -474,53 +471,53 @@
       "ticker": "SPY",
       "name": "S&P 500",
       "category": "index",
-      "current_price": 739.18,
-      "today_pct": 0.04,
+      "current_price": 728.08,
+      "today_pct": -1.5,
       "weekly": {
         "trend": "Expanding range (volatile)",
         "higher_high": "True",
         "higher_low": "False",
         "lower_high": "False",
         "lower_low": "True",
-        "ma_20w": 754.86,
+        "ma_20w": 754.3,
         "ma_20w_slope": "flat",
         "above_20w": false,
-        "pct_from_20w": -2.08,
+        "pct_from_20w": -3.48,
         "high_52w": 781.62,
         "low_52w": 626.11,
-        "pct_from_52w_high": -5.43,
-        "pct_from_52w_low": 18.06,
+        "pct_from_52w_high": -6.85,
+        "pct_from_52w_low": 16.29,
         "base_depth_pct": 11.89,
         "is_tight_base": false,
-        "base_position": "right side of base",
+        "base_position": "left side of base",
         "base_high": 779.4,
         "base_low": 686.75
       },
       "daily": {
-        "ema_10": 732.53,
-        "ema_21": 736.9,
-        "sma_50": 754.68,
-        "sma_200": 732.18,
-        "above_10ema": true,
-        "above_21ema": true,
+        "ema_10": 731.72,
+        "ema_21": 736.1,
+        "sma_50": 753.89,
+        "sma_200": 732.42,
+        "above_10ema": false,
+        "above_21ema": false,
         "above_50sma": false,
-        "above_200sma": true,
-        "pct_from_10ema": 0.91,
-        "pct_from_21ema": 0.31,
-        "pct_from_50sma": -2.05,
-        "pct_from_200sma": 0.96,
-        "vol_ratio_5d": 0.68,
-        "up_days_5": 4,
-        "down_days_5": 1,
-        "higher_lows_5": 3,
-        "today_pct": 0.04,
-        "candle_position": 0.8
+        "above_200sma": false,
+        "pct_from_10ema": -0.5,
+        "pct_from_21ema": -1.09,
+        "pct_from_50sma": -3.42,
+        "pct_from_200sma": -0.59,
+        "vol_ratio_5d": 0.77,
+        "up_days_5": 3,
+        "down_days_5": 2,
+        "higher_lows_5": 2,
+        "today_pct": -1.5,
+        "candle_position": 0.23
       },
       "cycle_signals": {
-        "bull_10ema_crossback": true,
+        "bull_10ema_crossback": false,
         "bear_10ema_crossback": false,
-        "bull_21ema_crossback": true,
-        "bear_21ema_crossback": false,
+        "bull_21ema_crossback": false,
+        "bear_21ema_crossback": true,
         "bull_reversal_extension": false,
         "bear_reversal_extension": false,
         "bear_trap": false,
@@ -530,61 +527,58 @@
         "falling_wedge": true
       },
       "phase": {
-        "phase": "EMA_CROSSBACK",
-        "phase_label": "EMA Crossback",
-        "phase_emoji": "\u2197\ufe0f",
-        "phase_color": "green",
-        "phase_action": "Low-risk entry zone. Price tested 10/20 EMA and held \u2014 preferred Kell entry setup.",
+        "phase": "EXHAUSTION",
+        "phase_label": "Exhaustion / End of Cycle",
+        "phase_emoji": "\u26a0\ufe0f",
+        "phase_color": "red",
+        "phase_action": "Distribution risk. Tighten stops; loss of 10 EMA = scale out. Avoid new longs.",
         "phase_scores": {
-          "WEDGE_POP_BASE_BREAK": 5,
-          "EMA_CROSSBACK": 9,
-          "TREND_CONTINUATION": 2,
-          "EXHAUSTION": 0
+          "WEDGE_POP_BASE_BREAK": 3,
+          "EMA_CROSSBACK": 0,
+          "TREND_CONTINUATION": 0,
+          "EXHAUSTION": 4
         }
       },
       "narrative": {
         "daily_read": [
-          "Holding above the 10 EMA (working level intact, +0.9% above).",
-          "Above 21 EMA (+0.3%).",
-          "Above the 200 SMA (+1.0%) \u2014 long-term trend intact.",
-          "Volume contracting (0.68\u00d7 \u2014 quiet pullback or accumulation).",
-          "Higher lows 3/4 last 5 sessions \u2014 buyers stepping up."
+          "Below the 10 EMA (-0.5% \u2014 working level lost).",
+          "Below 21 EMA (-1.1%) \u2014 deeper structural break.",
+          "Below the 200 SMA (-0.6%) \u2014 long-term trend compromised."
         ],
         "weekly_read": [
-          "Below 20-week MA (-2.1%, slope flat).",
+          "Below 20-week MA (-3.5%, slope flat).",
           "Trend read: Expanding range (volatile).",
           "8-week range: 11.9% deep \u2014 not yet a tight base.",
           "Within 10% of 52-week high \u2014 constructive structural position."
         ],
         "cycle_signals": [
-          "\u2705 Bullish 10 EMA Crossback",
-          "\u2705 Bullish 21 EMA Crossback (deeper test)",
+          "\u26a0\ufe0f Bearish 21 EMA Crossback",
           "\u2705 Falling Wedge developing \u2014 bullish reversal pattern"
         ],
         "bull_levels": [
-          "Hold above 10 EMA ($732.53)",
+          "Hold above 10 EMA ($731.72)",
           "Break and hold above $779.40 (8-week base high)",
           "Target $781.62 (52-week high)"
         ],
         "bear_levels": [
-          "Loss of 21 EMA ($736.90)",
+          "Loss of 21 EMA ($736.10)",
           "Loss of $686.75 (8-week base low) flips structure",
-          "Loss of 200 SMA ($732.18) compromises long-term trend"
+          "Loss of 200 SMA ($732.42) compromises long-term trend"
         ],
-        "bias": "STRONGLY CONSTRUCTIVE",
-        "bias_color": "green",
-        "bull_score": 9,
-        "bear_score": 3,
-        "phase": "EMA_CROSSBACK",
-        "phase_label": "EMA Crossback",
-        "phase_emoji": "\u2197\ufe0f",
-        "phase_color": "green",
-        "phase_action": "Low-risk entry zone. Price tested 10/20 EMA and held \u2014 preferred Kell entry setup.",
+        "bias": "DISTRIBUTION RISK",
+        "bias_color": "red",
+        "bull_score": 1,
+        "bear_score": 10,
+        "phase": "EXHAUSTION",
+        "phase_label": "Exhaustion / End of Cycle",
+        "phase_emoji": "\u26a0\ufe0f",
+        "phase_color": "red",
+        "phase_action": "Distribution risk. Tighten stops; loss of 10 EMA = scale out. Avoid new longs.",
         "phase_scores": {
-          "WEDGE_POP_BASE_BREAK": 5,
-          "EMA_CROSSBACK": 9,
-          "TREND_CONTINUATION": 2,
-          "EXHAUSTION": 0
+          "WEDGE_POP_BASE_BREAK": 3,
+          "EMA_CROSSBACK": 0,
+          "TREND_CONTINUATION": 0,
+          "EXHAUSTION": 4
         }
       }
     }
@@ -594,22 +588,22 @@
       "ticker": "XLB",
       "name": "Materials",
       "category": "sector",
-      "current_price": 52.2,
-      "today_pct": 1.24,
+      "current_price": 52.59,
+      "today_pct": 0.75,
       "weekly": {
         "trend": "Expanding range (volatile)",
         "higher_high": "True",
         "higher_low": "False",
         "lower_high": "False",
         "lower_low": "True",
-        "ma_20w": 51.25,
+        "ma_20w": 51.27,
         "ma_20w_slope": "flat",
         "above_20w": true,
-        "pct_from_20w": 1.86,
+        "pct_from_20w": 2.58,
         "high_52w": 54.63,
         "low_52w": 42.58,
-        "pct_from_52w_high": -4.45,
-        "pct_from_52w_low": 22.59,
+        "pct_from_52w_high": -3.73,
+        "pct_from_52w_low": 23.51,
         "base_depth_pct": 11.75,
         "is_tight_base": false,
         "base_position": "right side of base",
@@ -617,31 +611,31 @@
         "base_low": 48.21
       },
       "daily": {
-        "ema_10": 51.44,
-        "ema_21": 51.38,
-        "sma_50": 50.94,
+        "ema_10": 51.65,
+        "ema_21": 51.49,
+        "sma_50": 51.0,
         "sma_200": 50.9,
         "above_10ema": true,
         "above_21ema": true,
         "above_50sma": true,
         "above_200sma": true,
-        "pct_from_10ema": 1.47,
-        "pct_from_21ema": 1.59,
-        "pct_from_50sma": 2.46,
-        "pct_from_200sma": 2.55,
-        "vol_ratio_5d": 0.87,
+        "pct_from_10ema": 1.82,
+        "pct_from_21ema": 2.13,
+        "pct_from_50sma": 3.11,
+        "pct_from_200sma": 3.31,
+        "vol_ratio_5d": 0.94,
         "up_days_5": 2,
         "down_days_5": 3,
         "higher_lows_5": 2,
-        "today_pct": 1.24,
-        "candle_position": 0.94
+        "today_pct": 0.75,
+        "candle_position": 0.41
       },
       "cycle_signals": {
-        "bull_10ema_crossback": true,
+        "bull_10ema_crossback": false,
         "bear_10ema_crossback": false,
-        "bull_21ema_crossback": true,
+        "bull_21ema_crossback": false,
         "bear_21ema_crossback": false,
-        "bull_reversal_extension": false,
+        "bull_reversal_extension": true,
         "bear_reversal_extension": false,
         "bear_trap": false,
         "bull_trap": false,
@@ -650,57 +644,56 @@
         "falling_wedge": true
       },
       "phase": {
-        "phase": "EMA_CROSSBACK",
-        "phase_label": "EMA Crossback",
-        "phase_emoji": "\u2197\ufe0f",
-        "phase_color": "green",
-        "phase_action": "Low-risk entry zone. Price tested 10/20 EMA and held \u2014 preferred Kell entry setup.",
+        "phase": "WEDGE_POP_BASE_BREAK",
+        "phase_label": "Wedge Pop / Base n' Break",
+        "phase_emoji": "\ud83c\udf31",
+        "phase_color": "blue",
+        "phase_action": "Bottoming / reversal forming. Watch for confirmation; prepare entries near breakout level.",
         "phase_scores": {
-          "WEDGE_POP_BASE_BREAK": 3,
-          "EMA_CROSSBACK": 10,
+          "WEDGE_POP_BASE_BREAK": 4,
+          "EMA_CROSSBACK": 0,
           "TREND_CONTINUATION": 4,
           "EXHAUSTION": 0
         }
       },
       "narrative": {
         "daily_read": [
-          "Holding above the 10 EMA (working level intact, +1.5% above).",
-          "Above 21 EMA (+1.6%).",
-          "Above the 200 SMA (+2.5%) \u2014 long-term trend intact."
+          "Holding above the 10 EMA (working level intact, +1.8% above).",
+          "Above 21 EMA (+2.1%).",
+          "Above the 200 SMA (+3.3%) \u2014 long-term trend intact."
         ],
         "weekly_read": [
-          "Above 20-week MA (+1.9%, slope flat).",
+          "Above 20-week MA (+2.6%, slope flat).",
           "Trend read: Expanding range (volatile).",
           "8-week range: 11.8% deep \u2014 not yet a tight base.",
           "Within 5% of 52-week high \u2014 extended structurally."
         ],
         "cycle_signals": [
-          "\u2705 Bullish 10 EMA Crossback",
-          "\u2705 Bullish 21 EMA Crossback (deeper test)",
+          "\u2705 Bullish Reversal Extension complete",
           "\u2705 Falling Wedge developing \u2014 bullish reversal pattern"
         ],
         "bull_levels": [
-          "Hold above 10 EMA ($51.44)",
+          "Hold above 10 EMA ($51.65)",
           "Break and hold above $54.63 (8-week base high)",
           "Target $54.63 (52-week high)"
         ],
         "bear_levels": [
-          "Loss of 21 EMA ($51.38)",
+          "Loss of 21 EMA ($51.49)",
           "Loss of $48.21 (8-week base low) flips structure",
           "Loss of 200 SMA ($50.90) compromises long-term trend"
         ],
         "bias": "STRONGLY CONSTRUCTIVE",
         "bias_color": "green",
-        "bull_score": 12,
+        "bull_score": 11,
         "bear_score": 0,
-        "phase": "EMA_CROSSBACK",
-        "phase_label": "EMA Crossback",
-        "phase_emoji": "\u2197\ufe0f",
-        "phase_color": "green",
-        "phase_action": "Low-risk entry zone. Price tested 10/20 EMA and held \u2014 preferred Kell entry setup.",
+        "phase": "WEDGE_POP_BASE_BREAK",
+        "phase_label": "Wedge Pop / Base n' Break",
+        "phase_emoji": "\ud83c\udf31",
+        "phase_color": "blue",
+        "phase_action": "Bottoming / reversal forming. Watch for confirmation; prepare entries near breakout level.",
         "phase_scores": {
-          "WEDGE_POP_BASE_BREAK": 3,
-          "EMA_CROSSBACK": 10,
+          "WEDGE_POP_BASE_BREAK": 4,
+          "EMA_CROSSBACK": 0,
           "TREND_CONTINUATION": 4,
           "EXHAUSTION": 0
         }
@@ -710,22 +703,22 @@
       "ticker": "XLC",
       "name": "Communication Svcs",
       "category": "sector",
-      "current_price": 108.63,
-      "today_pct": -1.75,
+      "current_price": 108.03,
+      "today_pct": -0.55,
       "weekly": {
         "trend": "Expanding range (volatile)",
         "higher_high": "True",
         "higher_low": "False",
         "lower_high": "False",
         "lower_low": "True",
-        "ma_20w": 108.71,
+        "ma_20w": 108.68,
         "ma_20w_slope": "falling",
         "above_20w": false,
-        "pct_from_20w": -0.08,
+        "pct_from_20w": -0.6,
         "high_52w": 119.32,
         "low_52w": 99.32,
-        "pct_from_52w_high": -8.96,
-        "pct_from_52w_low": 9.37,
+        "pct_from_52w_high": -9.46,
+        "pct_from_52w_low": 8.76,
         "base_depth_pct": 12.23,
         "is_tight_base": false,
         "base_position": "right side of base",
@@ -733,29 +726,29 @@
         "base_low": 99.32
       },
       "daily": {
-        "ema_10": 107.68,
-        "ema_21": 106.86,
-        "sma_50": 107.71,
-        "sma_200": 111.25,
+        "ema_10": 107.74,
+        "ema_21": 106.96,
+        "sma_50": 107.59,
+        "sma_200": 111.22,
         "above_10ema": true,
         "above_21ema": true,
         "above_50sma": true,
         "above_200sma": false,
-        "pct_from_10ema": 0.88,
-        "pct_from_21ema": 1.66,
-        "pct_from_50sma": 0.86,
-        "pct_from_200sma": -2.36,
-        "vol_ratio_5d": 0.71,
-        "up_days_5": 3,
-        "down_days_5": 2,
-        "higher_lows_5": 3,
-        "today_pct": -1.75,
-        "candle_position": 0.39
+        "pct_from_10ema": 0.26,
+        "pct_from_21ema": 1.0,
+        "pct_from_50sma": 0.41,
+        "pct_from_200sma": -2.87,
+        "vol_ratio_5d": 0.85,
+        "up_days_5": 2,
+        "down_days_5": 3,
+        "higher_lows_5": 2,
+        "today_pct": -0.55,
+        "candle_position": 0.11
       },
       "cycle_signals": {
-        "bull_10ema_crossback": false,
+        "bull_10ema_crossback": true,
         "bear_10ema_crossback": false,
-        "bull_21ema_crossback": false,
+        "bull_21ema_crossback": true,
         "bear_21ema_crossback": false,
         "bull_reversal_extension": false,
         "bear_reversal_extension": false,
@@ -763,62 +756,62 @@
         "bull_trap": false,
         "base_breakout": false,
         "base_breakdown": false,
-        "rising_wedge": true
+        "rising_wedge": false,
+        "falling_wedge": false
       },
       "phase": {
-        "phase": "TREND_CONTINUATION",
-        "phase_label": "Trend Continuation",
-        "phase_emoji": "\ud83d\ude80",
+        "phase": "EMA_CROSSBACK",
+        "phase_label": "EMA Crossback",
+        "phase_emoji": "\u2197\ufe0f",
         "phase_color": "green",
-        "phase_action": "Riding the trend. Hold above 10/20 EMA; let it run. Avoid re-entering extended.",
+        "phase_action": "Low-risk entry zone. Price tested 10/20 EMA and held \u2014 preferred Kell entry setup.",
         "phase_scores": {
           "WEDGE_POP_BASE_BREAK": 0,
-          "EMA_CROSSBACK": 0,
-          "TREND_CONTINUATION": 5,
-          "EXHAUSTION": 4
+          "EMA_CROSSBACK": 10,
+          "TREND_CONTINUATION": 4,
+          "EXHAUSTION": 0
         }
       },
       "narrative": {
         "daily_read": [
-          "Holding above the 10 EMA (working level intact, +0.9% above).",
-          "Above 21 EMA (+1.7%).",
-          "Below the 200 SMA (-2.4%) \u2014 long-term trend compromised.",
-          "Volume contracting (0.71\u00d7 \u2014 quiet pullback or accumulation).",
-          "Higher lows 3/4 last 5 sessions \u2014 buyers stepping up."
+          "Holding above the 10 EMA (working level intact, +0.3% above).",
+          "Above 21 EMA (+1.0%).",
+          "Below the 200 SMA (-2.9%) \u2014 long-term trend compromised."
         ],
         "weekly_read": [
-          "Below 20-week MA (-0.1%, slope falling).",
+          "Below 20-week MA (-0.6%, slope falling).",
           "Trend read: Expanding range (volatile).",
           "8-week range: 12.2% deep \u2014 not yet a tight base.",
           "Within 10% of 52-week high \u2014 constructive structural position."
         ],
         "cycle_signals": [
-          "\u26a0\ufe0f Rising Wedge developing \u2014 bearish exhaustion pattern"
+          "\u2705 Bullish 10 EMA Crossback",
+          "\u2705 Bullish 21 EMA Crossback (deeper test)"
         ],
         "bull_levels": [
-          "Hold above 10 EMA ($107.68)",
+          "Hold above 10 EMA ($107.74)",
           "Break and hold above $113.17 (8-week base high)",
           "Target $119.32 (52-week high)"
         ],
         "bear_levels": [
-          "Loss of 21 EMA ($106.86)",
+          "Loss of 21 EMA ($106.96)",
           "Loss of $99.32 (8-week base low) flips structure",
-          "Loss of 200 SMA ($111.25) compromises long-term trend"
+          "Loss of 200 SMA ($111.22) compromises long-term trend"
         ],
-        "bias": "CAUTIOUS",
-        "bias_color": "amber",
-        "bull_score": 5,
-        "bear_score": 7,
-        "phase": "TREND_CONTINUATION",
-        "phase_label": "Trend Continuation",
-        "phase_emoji": "\ud83d\ude80",
+        "bias": "CONSTRUCTIVE",
+        "bias_color": "green",
+        "bull_score": 7,
+        "bear_score": 6,
+        "phase": "EMA_CROSSBACK",
+        "phase_label": "EMA Crossback",
+        "phase_emoji": "\u2197\ufe0f",
         "phase_color": "green",
-        "phase_action": "Riding the trend. Hold above 10/20 EMA; let it run. Avoid re-entering extended.",
+        "phase_action": "Low-risk entry zone. Price tested 10/20 EMA and held \u2014 preferred Kell entry setup.",
         "phase_scores": {
           "WEDGE_POP_BASE_BREAK": 0,
-          "EMA_CROSSBACK": 0,
-          "TREND_CONTINUATION": 5,
-          "EXHAUSTION": 4
+          "EMA_CROSSBACK": 10,
+          "TREND_CONTINUATION": 4,
+          "EXHAUSTION": 0
         }
       }
     },
@@ -826,22 +819,22 @@
       "ticker": "XLE",
       "name": "Energy",
       "category": "sector",
-      "current_price": 62.83,
-      "today_pct": -1.27,
+      "current_price": 62.91,
+      "today_pct": 0.13,
       "weekly": {
         "trend": "Uptrend (HH/HL confirmed)",
         "higher_high": "True",
         "higher_low": "True",
         "lower_high": "False",
         "lower_low": "False",
-        "ma_20w": 63.21,
+        "ma_20w": 63.22,
         "ma_20w_slope": "rising",
         "above_20w": false,
-        "pct_from_20w": -0.6,
+        "pct_from_20w": -0.48,
         "high_52w": 70.15,
         "low_52w": 42.56,
-        "pct_from_52w_high": -10.43,
-        "pct_from_52w_low": 47.64,
+        "pct_from_52w_high": -10.32,
+        "pct_from_52w_low": 47.83,
         "base_depth_pct": 15.11,
         "is_tight_base": false,
         "base_position": "left side of base",
@@ -849,30 +842,30 @@
         "base_low": 59.55
       },
       "daily": {
-        "ema_10": 62.39,
+        "ema_10": 62.48,
         "ema_21": 62.88,
-        "sma_50": 64.39,
-        "sma_200": 59.58,
+        "sma_50": 64.4,
+        "sma_200": 59.62,
         "above_10ema": true,
-        "above_21ema": false,
+        "above_21ema": true,
         "above_50sma": false,
         "above_200sma": true,
-        "pct_from_10ema": 0.71,
-        "pct_from_21ema": -0.08,
-        "pct_from_50sma": -2.43,
-        "pct_from_200sma": 5.46,
-        "vol_ratio_5d": 0.74,
+        "pct_from_10ema": 0.68,
+        "pct_from_21ema": 0.04,
+        "pct_from_50sma": -2.31,
+        "pct_from_200sma": 5.51,
+        "vol_ratio_5d": 0.81,
         "up_days_5": 4,
         "down_days_5": 1,
-        "higher_lows_5": 3,
-        "today_pct": -1.27,
-        "candle_position": 0.07
+        "higher_lows_5": 2,
+        "today_pct": 0.13,
+        "candle_position": 0.86
       },
       "cycle_signals": {
-        "bull_10ema_crossback": false,
+        "bull_10ema_crossback": true,
         "bear_10ema_crossback": false,
-        "bull_21ema_crossback": false,
-        "bear_21ema_crossback": true,
+        "bull_21ema_crossback": true,
+        "bear_21ema_crossback": false,
         "bull_reversal_extension": false,
         "bear_reversal_extension": false,
         "bear_trap": false,
@@ -883,620 +876,42 @@
         "falling_wedge": false
       },
       "phase": {
-        "phase": "TREND_CONTINUATION",
-        "phase_label": "Trend Continuation",
-        "phase_emoji": "\ud83d\ude80",
+        "phase": "EMA_CROSSBACK",
+        "phase_label": "EMA Crossback",
+        "phase_emoji": "\u2197\ufe0f",
         "phase_color": "green",
-        "phase_action": "Riding the trend. Hold above 10/20 EMA; let it run. Avoid re-entering extended.",
+        "phase_action": "Low-risk entry zone. Price tested 10/20 EMA and held \u2014 preferred Kell entry setup.",
         "phase_scores": {
-          "WEDGE_POP_BASE_BREAK": 0,
-          "EMA_CROSSBACK": 0,
-          "TREND_CONTINUATION": 4,
-          "EXHAUSTION": 2
+          "WEDGE_POP_BASE_BREAK": 2,
+          "EMA_CROSSBACK": 11,
+          "TREND_CONTINUATION": 3,
+          "EXHAUSTION": 0
         }
       },
       "narrative": {
         "daily_read": [
           "Holding above the 10 EMA (working level intact, +0.7% above).",
-          "Below 21 EMA (-0.1%) \u2014 deeper structural break.",
-          "Above the 200 SMA (+5.5%) \u2014 long-term trend intact.",
-          "Volume contracting (0.74\u00d7 \u2014 quiet pullback or accumulation).",
-          "Higher lows 3/4 last 5 sessions \u2014 buyers stepping up."
+          "Above 21 EMA (+0.0%).",
+          "Above the 200 SMA (+5.5%) \u2014 long-term trend intact."
         ],
         "weekly_read": [
-          "Below 20-week MA (-0.6%, slope rising).",
+          "Below 20-week MA (-0.5%, slope rising).",
           "Trend read: Uptrend (HH/HL confirmed).",
           "8-week range: 15.1% deep \u2014 not yet a tight base."
         ],
         "cycle_signals": [
-          "\u26a0\ufe0f Bearish 21 EMA Crossback"
+          "\u2705 Bullish 10 EMA Crossback",
+          "\u2705 Bullish 21 EMA Crossback (deeper test)"
         ],
         "bull_levels": [
-          "Hold above 10 EMA ($62.39)",
+          "Hold above 10 EMA ($62.48)",
           "Break and hold above $70.15 (8-week base high)",
           "Target $70.15 (52-week high)"
         ],
         "bear_levels": [
           "Loss of 21 EMA ($62.88)",
           "Loss of $59.55 (8-week base low) flips structure",
-          "Loss of 200 SMA ($59.58) compromises long-term trend"
-        ],
-        "bias": "CONSTRUCTIVE",
-        "bias_color": "green",
-        "bull_score": 8,
-        "bear_score": 6,
-        "phase": "TREND_CONTINUATION",
-        "phase_label": "Trend Continuation",
-        "phase_emoji": "\ud83d\ude80",
-        "phase_color": "green",
-        "phase_action": "Riding the trend. Hold above 10/20 EMA; let it run. Avoid re-entering extended.",
-        "phase_scores": {
-          "WEDGE_POP_BASE_BREAK": 0,
-          "EMA_CROSSBACK": 0,
-          "TREND_CONTINUATION": 4,
-          "EXHAUSTION": 2
-        }
-      }
-    },
-    {
-      "ticker": "XLF",
-      "name": "Financials",
-      "category": "sector",
-      "current_price": 56.6,
-      "today_pct": -1.07,
-      "weekly": {
-        "trend": "Expanding range (volatile)",
-        "higher_high": "True",
-        "higher_low": "False",
-        "lower_high": "False",
-        "lower_low": "True",
-        "ma_20w": 56.46,
-        "ma_20w_slope": "rising",
-        "above_20w": true,
-        "pct_from_20w": 0.25,
-        "high_52w": 60.04,
-        "low_52w": 47.34,
-        "pct_from_52w_high": -5.73,
-        "pct_from_52w_low": 19.57,
-        "base_depth_pct": 10.03,
-        "is_tight_base": false,
-        "base_position": "left side of base",
-        "base_high": 60.04,
-        "base_low": 54.02
-      },
-      "daily": {
-        "ema_10": 56.74,
-        "ema_21": 56.75,
-        "sma_50": 55.99,
-        "sma_200": 53.93,
-        "above_10ema": false,
-        "above_21ema": false,
-        "above_50sma": true,
-        "above_200sma": true,
-        "pct_from_10ema": -0.25,
-        "pct_from_21ema": -0.26,
-        "pct_from_50sma": 1.08,
-        "pct_from_200sma": 4.96,
-        "vol_ratio_5d": 0.75,
-        "up_days_5": 2,
-        "down_days_5": 3,
-        "higher_lows_5": 1,
-        "today_pct": -1.07,
-        "candle_position": 0.95
-      },
-      "cycle_signals": {
-        "bull_10ema_crossback": false,
-        "bear_10ema_crossback": false,
-        "bull_21ema_crossback": false,
-        "bear_21ema_crossback": true,
-        "bull_reversal_extension": false,
-        "bear_reversal_extension": false,
-        "bear_trap": false,
-        "bull_trap": false,
-        "base_breakout": false,
-        "base_breakdown": false,
-        "falling_wedge": true
-      },
-      "phase": {
-        "phase": "EXHAUSTION",
-        "phase_label": "Exhaustion / End of Cycle",
-        "phase_emoji": "\u26a0\ufe0f",
-        "phase_color": "red",
-        "phase_action": "Distribution risk. Tighten stops; loss of 10 EMA = scale out. Avoid new longs.",
-        "phase_scores": {
-          "WEDGE_POP_BASE_BREAK": 3,
-          "EMA_CROSSBACK": 0,
-          "TREND_CONTINUATION": 2,
-          "EXHAUSTION": 4
-        }
-      },
-      "narrative": {
-        "daily_read": [
-          "Below the 10 EMA (-0.2% \u2014 working level lost).",
-          "Below 21 EMA (-0.3%) \u2014 deeper structural break.",
-          "Above the 200 SMA (+5.0%) \u2014 long-term trend intact."
-        ],
-        "weekly_read": [
-          "Above 20-week MA (+0.2%, slope rising).",
-          "Trend read: Expanding range (volatile).",
-          "8-week range: 10.0% deep \u2014 not yet a tight base.",
-          "Within 10% of 52-week high \u2014 constructive structural position."
-        ],
-        "cycle_signals": [
-          "\u26a0\ufe0f Bearish 21 EMA Crossback",
-          "\u2705 Falling Wedge developing \u2014 bullish reversal pattern"
-        ],
-        "bull_levels": [
-          "Hold above 10 EMA ($56.74)",
-          "Break and hold above $60.04 (8-week base high)",
-          "Target $60.04 (52-week high)"
-        ],
-        "bear_levels": [
-          "Loss of 21 EMA ($56.75)",
-          "Loss of $54.02 (8-week base low) flips structure",
-          "Loss of 200 SMA ($53.93) compromises long-term trend"
-        ],
-        "bias": "CONSTRUCTIVE",
-        "bias_color": "green",
-        "bull_score": 7,
-        "bear_score": 4,
-        "phase": "EXHAUSTION",
-        "phase_label": "Exhaustion / End of Cycle",
-        "phase_emoji": "\u26a0\ufe0f",
-        "phase_color": "red",
-        "phase_action": "Distribution risk. Tighten stops; loss of 10 EMA = scale out. Avoid new longs.",
-        "phase_scores": {
-          "WEDGE_POP_BASE_BREAK": 3,
-          "EMA_CROSSBACK": 0,
-          "TREND_CONTINUATION": 2,
-          "EXHAUSTION": 4
-        }
-      }
-    },
-    {
-      "ticker": "XLI",
-      "name": "Industrials",
-      "category": "sector",
-      "current_price": 172.3,
-      "today_pct": 0.83,
-      "weekly": {
-        "trend": "Downtrend (LH/LL confirmed)",
-        "higher_high": "False",
-        "higher_low": "False",
-        "lower_high": "True",
-        "lower_low": "True",
-        "ma_20w": 171.99,
-        "ma_20w_slope": "falling",
-        "above_20w": true,
-        "pct_from_20w": 0.18,
-        "high_52w": 187.69,
-        "low_52w": 151.46,
-        "pct_from_52w_high": -8.2,
-        "pct_from_52w_low": 13.76,
-        "base_depth_pct": 10.02,
-        "is_tight_base": false,
-        "base_position": "right side of base",
-        "base_high": 173.04,
-        "base_low": 155.7
-      },
-      "daily": {
-        "ema_10": 167.44,
-        "ema_21": 166.74,
-        "sma_50": 167.45,
-        "sma_200": 172.45,
-        "above_10ema": true,
-        "above_21ema": true,
-        "above_50sma": true,
-        "above_200sma": false,
-        "pct_from_10ema": 2.9,
-        "pct_from_21ema": 3.33,
-        "pct_from_50sma": 2.9,
-        "pct_from_200sma": -0.09,
-        "vol_ratio_5d": 0.83,
-        "up_days_5": 5,
-        "down_days_5": 0,
-        "higher_lows_5": 4,
-        "today_pct": 0.83,
-        "candle_position": 0.72
-      },
-      "cycle_signals": {
-        "bull_10ema_crossback": false,
-        "bear_10ema_crossback": false,
-        "bull_21ema_crossback": false,
-        "bear_21ema_crossback": false,
-        "bull_reversal_extension": false,
-        "bear_reversal_extension": false,
-        "bear_trap": false,
-        "bull_trap": false,
-        "base_breakout": false,
-        "base_breakdown": false,
-        "rising_wedge": false,
-        "falling_wedge": false
-      },
-      "phase": {
-        "phase": "TREND_CONTINUATION",
-        "phase_label": "Trend Continuation",
-        "phase_emoji": "\ud83d\ude80",
-        "phase_color": "green",
-        "phase_action": "Riding the trend. Hold above 10/20 EMA; let it run. Avoid re-entering extended.",
-        "phase_scores": {
-          "WEDGE_POP_BASE_BREAK": 0,
-          "EMA_CROSSBACK": 0,
-          "TREND_CONTINUATION": 5,
-          "EXHAUSTION": 3
-        }
-      },
-      "narrative": {
-        "daily_read": [
-          "Holding above the 10 EMA (working level intact, +2.9% above).",
-          "Above 21 EMA (+3.3%).",
-          "Below the 200 SMA (-0.1%) \u2014 long-term trend compromised.",
-          "Higher lows 4/4 last 5 sessions \u2014 buyers stepping up."
-        ],
-        "weekly_read": [
-          "Above 20-week MA (+0.2%, slope falling).",
-          "Trend read: Downtrend (LH/LL confirmed).",
-          "8-week range: 10.0% deep \u2014 not yet a tight base.",
-          "Within 10% of 52-week high \u2014 constructive structural position."
-        ],
-        "cycle_signals": [],
-        "bull_levels": [
-          "Hold above 10 EMA ($167.44)",
-          "Break and hold above $173.04 (8-week base high)",
-          "Target $187.69 (52-week high)"
-        ],
-        "bear_levels": [
-          "Loss of 21 EMA ($166.74)",
-          "Loss of $155.70 (8-week base low) flips structure",
-          "Loss of 200 SMA ($172.45) compromises long-term trend"
-        ],
-        "bias": "NEUTRAL / TRANSITION",
-        "bias_color": "amber",
-        "bull_score": 7,
-        "bear_score": 7,
-        "phase": "TREND_CONTINUATION",
-        "phase_label": "Trend Continuation",
-        "phase_emoji": "\ud83d\ude80",
-        "phase_color": "green",
-        "phase_action": "Riding the trend. Hold above 10/20 EMA; let it run. Avoid re-entering extended.",
-        "phase_scores": {
-          "WEDGE_POP_BASE_BREAK": 0,
-          "EMA_CROSSBACK": 0,
-          "TREND_CONTINUATION": 5,
-          "EXHAUSTION": 3
-        }
-      }
-    },
-    {
-      "ticker": "XLK",
-      "name": "Technology",
-      "category": "sector",
-      "current_price": 167.09,
-      "today_pct": 1.84,
-      "weekly": {
-        "trend": "Expanding range (volatile)",
-        "higher_high": "True",
-        "higher_low": "False",
-        "lower_high": "False",
-        "lower_low": "True",
-        "ma_20w": 180.66,
-        "ma_20w_slope": "falling",
-        "above_20w": false,
-        "pct_from_20w": -7.51,
-        "high_52w": 203.25,
-        "low_52w": 126.38,
-        "pct_from_52w_high": -17.79,
-        "pct_from_52w_low": 32.21,
-        "base_depth_pct": 25.28,
-        "is_tight_base": false,
-        "base_position": "left side of base",
-        "base_high": 198.18,
-        "base_low": 148.09
-      },
-      "daily": {
-        "ema_10": 163.26,
-        "ema_21": 166.4,
-        "sma_50": 179.97,
-        "sma_200": 171.88,
-        "above_10ema": true,
-        "above_21ema": true,
-        "above_50sma": false,
-        "above_200sma": false,
-        "pct_from_10ema": 2.34,
-        "pct_from_21ema": 0.42,
-        "pct_from_50sma": -7.16,
-        "pct_from_200sma": -2.79,
-        "vol_ratio_5d": 0.71,
-        "up_days_5": 4,
-        "down_days_5": 1,
-        "higher_lows_5": 3,
-        "today_pct": 1.84,
-        "candle_position": 0.72
-      },
-      "cycle_signals": {
-        "bull_10ema_crossback": true,
-        "bear_10ema_crossback": false,
-        "bull_21ema_crossback": false,
-        "bear_21ema_crossback": false,
-        "bull_reversal_extension": false,
-        "bear_reversal_extension": false,
-        "bear_trap": false,
-        "bull_trap": false,
-        "base_breakout": false,
-        "base_breakdown": false,
-        "falling_wedge": true
-      },
-      "phase": {
-        "phase": "WEDGE_POP_BASE_BREAK",
-        "phase_label": "Wedge Pop / Base n' Break",
-        "phase_emoji": "\ud83c\udf31",
-        "phase_color": "blue",
-        "phase_action": "Bottoming / reversal forming. Watch for confirmation; prepare entries near breakout level.",
-        "phase_scores": {
-          "WEDGE_POP_BASE_BREAK": 5,
-          "EMA_CROSSBACK": 4,
-          "TREND_CONTINUATION": 2,
-          "EXHAUSTION": 0
-        }
-      },
-      "narrative": {
-        "daily_read": [
-          "Holding above the 10 EMA (working level intact, +2.3% above).",
-          "Above 21 EMA (+0.4%).",
-          "Below the 200 SMA (-2.8%) \u2014 long-term trend compromised.",
-          "Volume contracting (0.71\u00d7 \u2014 quiet pullback or accumulation).",
-          "Higher lows 3/4 last 5 sessions \u2014 buyers stepping up."
-        ],
-        "weekly_read": [
-          "Below 20-week MA (-7.5%, slope falling).",
-          "Trend read: Expanding range (volatile).",
-          "8-week range: 25.3% deep \u2014 not yet a tight base."
-        ],
-        "cycle_signals": [
-          "\u2705 Bullish 10 EMA Crossback",
-          "\u2705 Falling Wedge developing \u2014 bullish reversal pattern"
-        ],
-        "bull_levels": [
-          "Hold above 10 EMA ($163.26)",
-          "Break and hold above $198.18 (8-week base high)",
-          "Target $203.25 (52-week high)"
-        ],
-        "bear_levels": [
-          "Loss of 21 EMA ($166.40)",
-          "Loss of $148.09 (8-week base low) flips structure",
-          "Loss of 200 SMA ($171.88) compromises long-term trend"
-        ],
-        "bias": "CAUTIOUS",
-        "bias_color": "amber",
-        "bull_score": 6,
-        "bear_score": 7,
-        "phase": "WEDGE_POP_BASE_BREAK",
-        "phase_label": "Wedge Pop / Base n' Break",
-        "phase_emoji": "\ud83c\udf31",
-        "phase_color": "blue",
-        "phase_action": "Bottoming / reversal forming. Watch for confirmation; prepare entries near breakout level.",
-        "phase_scores": {
-          "WEDGE_POP_BASE_BREAK": 5,
-          "EMA_CROSSBACK": 4,
-          "TREND_CONTINUATION": 2,
-          "EXHAUSTION": 0
-        }
-      }
-    },
-    {
-      "ticker": "XLP",
-      "name": "Consumer Staples",
-      "category": "sector",
-      "current_price": 91.7,
-      "today_pct": 0.03,
-      "weekly": {
-        "trend": "Expanding range (volatile)",
-        "higher_high": "True",
-        "higher_low": "False",
-        "lower_high": "False",
-        "lower_low": "True",
-        "ma_20w": 86.31,
-        "ma_20w_slope": "rising",
-        "above_20w": true,
-        "pct_from_20w": 6.25,
-        "high_52w": 93.48,
-        "low_52w": 75.06,
-        "pct_from_52w_high": -1.9,
-        "pct_from_52w_low": 22.16,
-        "base_depth_pct": 10.79,
-        "is_tight_base": false,
-        "base_position": "right side of base",
-        "base_high": 93.48,
-        "base_low": 83.39
-      },
-      "daily": {
-        "ema_10": 91.4,
-        "ema_21": 90.8,
-        "sma_50": 87.75,
-        "sma_200": 84.46,
-        "above_10ema": true,
-        "above_21ema": true,
-        "above_50sma": true,
-        "above_200sma": true,
-        "pct_from_10ema": 0.33,
-        "pct_from_21ema": 1.0,
-        "pct_from_50sma": 4.51,
-        "pct_from_200sma": 8.57,
-        "vol_ratio_5d": 0.83,
-        "up_days_5": 3,
-        "down_days_5": 2,
-        "higher_lows_5": 1,
-        "today_pct": 0.03,
-        "candle_position": 0.92
-      },
-      "cycle_signals": {
-        "bull_10ema_crossback": true,
-        "bear_10ema_crossback": false,
-        "bull_21ema_crossback": true,
-        "bear_21ema_crossback": false,
-        "bull_reversal_extension": false,
-        "bear_reversal_extension": false,
-        "bear_trap": false,
-        "bull_trap": false,
-        "base_breakout": false,
-        "base_breakdown": false,
-        "rising_wedge": true
-      },
-      "phase": {
-        "phase": "EMA_CROSSBACK",
-        "phase_label": "EMA Crossback",
-        "phase_emoji": "\u2197\ufe0f",
-        "phase_color": "green",
-        "phase_action": "Low-risk entry zone. Price tested 10/20 EMA and held \u2014 preferred Kell entry setup.",
-        "phase_scores": {
-          "WEDGE_POP_BASE_BREAK": 0,
-          "EMA_CROSSBACK": 10,
-          "TREND_CONTINUATION": 6,
-          "EXHAUSTION": 4
-        }
-      },
-      "narrative": {
-        "daily_read": [
-          "Holding above the 10 EMA (working level intact, +0.3% above).",
-          "Above 21 EMA (+1.0%).",
-          "Above the 200 SMA (+8.6%) \u2014 long-term trend intact."
-        ],
-        "weekly_read": [
-          "Above 20-week MA (+6.2%, slope rising).",
-          "Trend read: Expanding range (volatile).",
-          "8-week range: 10.8% deep \u2014 not yet a tight base.",
-          "Within 5% of 52-week high \u2014 extended structurally."
-        ],
-        "cycle_signals": [
-          "\u2705 Bullish 10 EMA Crossback",
-          "\u2705 Bullish 21 EMA Crossback (deeper test)",
-          "\u26a0\ufe0f Rising Wedge developing \u2014 bearish exhaustion pattern"
-        ],
-        "bull_levels": [
-          "Hold above 10 EMA ($91.40)",
-          "Break and hold above $93.48 (8-week base high)",
-          "Target $93.48 (52-week high)"
-        ],
-        "bear_levels": [
-          "Loss of 21 EMA ($90.80)",
-          "Loss of $83.39 (8-week base low) flips structure",
-          "Loss of 200 SMA ($84.46) compromises long-term trend"
-        ],
-        "bias": "STRONGLY CONSTRUCTIVE",
-        "bias_color": "green",
-        "bull_score": 12,
-        "bear_score": 1,
-        "phase": "EMA_CROSSBACK",
-        "phase_label": "EMA Crossback",
-        "phase_emoji": "\u2197\ufe0f",
-        "phase_color": "green",
-        "phase_action": "Low-risk entry zone. Price tested 10/20 EMA and held \u2014 preferred Kell entry setup.",
-        "phase_scores": {
-          "WEDGE_POP_BASE_BREAK": 0,
-          "EMA_CROSSBACK": 10,
-          "TREND_CONTINUATION": 6,
-          "EXHAUSTION": 4
-        }
-      }
-    },
-    {
-      "ticker": "XLRE",
-      "name": "Real Estate",
-      "category": "sector",
-      "current_price": 43.89,
-      "today_pct": 0.23,
-      "weekly": {
-        "trend": "Downtrend (LH/LL confirmed)",
-        "higher_high": "False",
-        "higher_low": "False",
-        "lower_high": "True",
-        "lower_low": "True",
-        "ma_20w": 43.41,
-        "ma_20w_slope": "flat",
-        "above_20w": true,
-        "pct_from_20w": 1.12,
-        "high_52w": 46.07,
-        "low_52w": 38.79,
-        "pct_from_52w_high": -4.73,
-        "pct_from_52w_low": 13.15,
-        "base_depth_pct": 8.88,
-        "is_tight_base": true,
-        "base_position": "right side of base",
-        "base_high": 45.34,
-        "base_low": 41.31
-      },
-      "daily": {
-        "ema_10": 43.7,
-        "ema_21": 43.58,
-        "sma_50": 42.73,
-        "sma_200": 43.11,
-        "above_10ema": true,
-        "above_21ema": true,
-        "above_50sma": true,
-        "above_200sma": true,
-        "pct_from_10ema": 0.44,
-        "pct_from_21ema": 0.7,
-        "pct_from_50sma": 2.71,
-        "pct_from_200sma": 1.8,
-        "vol_ratio_5d": 0.93,
-        "up_days_5": 3,
-        "down_days_5": 2,
-        "higher_lows_5": 2,
-        "today_pct": 0.23,
-        "candle_position": 0.9
-      },
-      "cycle_signals": {
-        "bull_10ema_crossback": true,
-        "bear_10ema_crossback": false,
-        "bull_21ema_crossback": true,
-        "bear_21ema_crossback": false,
-        "bull_reversal_extension": false,
-        "bear_reversal_extension": false,
-        "bear_trap": false,
-        "bull_trap": false,
-        "base_breakout": false,
-        "base_breakdown": false,
-        "falling_wedge": true
-      },
-      "phase": {
-        "phase": "EMA_CROSSBACK",
-        "phase_label": "EMA Crossback",
-        "phase_emoji": "\u2197\ufe0f",
-        "phase_color": "green",
-        "phase_action": "Low-risk entry zone. Price tested 10/20 EMA and held \u2014 preferred Kell entry setup.",
-        "phase_scores": {
-          "WEDGE_POP_BASE_BREAK": 3,
-          "EMA_CROSSBACK": 10,
-          "TREND_CONTINUATION": 4,
-          "EXHAUSTION": 3
-        }
-      },
-      "narrative": {
-        "daily_read": [
-          "Holding above the 10 EMA (working level intact, +0.4% above).",
-          "Above 21 EMA (+0.7%).",
-          "Above the 200 SMA (+1.8%) \u2014 long-term trend intact."
-        ],
-        "weekly_read": [
-          "Above 20-week MA (+1.1%, slope flat).",
-          "Trend read: Downtrend (LH/LL confirmed).",
-          "Tight base detected \u2014 last 8 weeks contained in a 8.9% range ($41.31 to $45.34). On the right side of base.",
-          "Within 5% of 52-week high \u2014 extended structurally."
-        ],
-        "cycle_signals": [
-          "\u2705 Bullish 10 EMA Crossback",
-          "\u2705 Bullish 21 EMA Crossback (deeper test)",
-          "\u2705 Falling Wedge developing \u2014 bullish reversal pattern"
-        ],
-        "bull_levels": [
-          "Hold above 10 EMA ($43.70)",
-          "Break and hold above $45.34 (8-week base high)",
-          "Target $46.07 (52-week high)"
-        ],
-        "bear_levels": [
-          "Loss of 21 EMA ($43.58)",
-          "Loss of $41.31 (8-week base low) flips structure",
-          "Loss of 200 SMA ($43.11) compromises long-term trend"
+          "Loss of 200 SMA ($59.62) compromises long-term trend"
         ],
         "bias": "STRONGLY CONSTRUCTIVE",
         "bias_color": "green",
@@ -1508,9 +923,584 @@
         "phase_color": "green",
         "phase_action": "Low-risk entry zone. Price tested 10/20 EMA and held \u2014 preferred Kell entry setup.",
         "phase_scores": {
+          "WEDGE_POP_BASE_BREAK": 2,
+          "EMA_CROSSBACK": 11,
+          "TREND_CONTINUATION": 3,
+          "EXHAUSTION": 0
+        }
+      }
+    },
+    {
+      "ticker": "XLF",
+      "name": "Financials",
+      "category": "sector",
+      "current_price": 56.45,
+      "today_pct": -0.27,
+      "weekly": {
+        "trend": "Expanding range (volatile)",
+        "higher_high": "True",
+        "higher_low": "False",
+        "lower_high": "False",
+        "lower_low": "True",
+        "ma_20w": 56.45,
+        "ma_20w_slope": "rising",
+        "above_20w": true,
+        "pct_from_20w": 0.0,
+        "high_52w": 60.04,
+        "low_52w": 47.34,
+        "pct_from_52w_high": -5.98,
+        "pct_from_52w_low": 19.25,
+        "base_depth_pct": 10.03,
+        "is_tight_base": false,
+        "base_position": "left side of base",
+        "base_high": 60.04,
+        "base_low": 54.02
+      },
+      "daily": {
+        "ema_10": 56.69,
+        "ema_21": 56.72,
+        "sma_50": 56.03,
+        "sma_200": 53.95,
+        "above_10ema": false,
+        "above_21ema": false,
+        "above_50sma": true,
+        "above_200sma": true,
+        "pct_from_10ema": -0.42,
+        "pct_from_21ema": -0.47,
+        "pct_from_50sma": 0.74,
+        "pct_from_200sma": 4.63,
+        "vol_ratio_5d": 0.85,
+        "up_days_5": 1,
+        "down_days_5": 4,
+        "higher_lows_5": 2,
+        "today_pct": -0.27,
+        "candle_position": 0.22
+      },
+      "cycle_signals": {
+        "bull_10ema_crossback": false,
+        "bear_10ema_crossback": true,
+        "bull_21ema_crossback": false,
+        "bear_21ema_crossback": true,
+        "bull_reversal_extension": false,
+        "bear_reversal_extension": false,
+        "bear_trap": false,
+        "bull_trap": false,
+        "base_breakout": false,
+        "base_breakdown": false,
+        "falling_wedge": true
+      },
+      "phase": {
+        "phase": "EXHAUSTION",
+        "phase_label": "Exhaustion / End of Cycle",
+        "phase_emoji": "\u26a0\ufe0f",
+        "phase_color": "red",
+        "phase_action": "Distribution risk. Tighten stops; loss of 10 EMA = scale out. Avoid new longs.",
+        "phase_scores": {
           "WEDGE_POP_BASE_BREAK": 3,
-          "EMA_CROSSBACK": 10,
-          "TREND_CONTINUATION": 4,
+          "EMA_CROSSBACK": 0,
+          "TREND_CONTINUATION": 2,
+          "EXHAUSTION": 7
+        }
+      },
+      "narrative": {
+        "daily_read": [
+          "Below the 10 EMA (-0.4% \u2014 working level lost).",
+          "Below 21 EMA (-0.5%) \u2014 deeper structural break.",
+          "Above the 200 SMA (+4.6%) \u2014 long-term trend intact."
+        ],
+        "weekly_read": [
+          "Above 20-week MA (+0.0%, slope rising).",
+          "Trend read: Expanding range (volatile).",
+          "8-week range: 10.0% deep \u2014 not yet a tight base.",
+          "Within 10% of 52-week high \u2014 constructive structural position."
+        ],
+        "cycle_signals": [
+          "\u26a0\ufe0f Bearish 10 EMA Crossback",
+          "\u26a0\ufe0f Bearish 21 EMA Crossback",
+          "\u2705 Falling Wedge developing \u2014 bullish reversal pattern"
+        ],
+        "bull_levels": [
+          "Hold above 10 EMA ($56.69)",
+          "Break and hold above $60.04 (8-week base high)",
+          "Target $60.04 (52-week high)"
+        ],
+        "bear_levels": [
+          "Loss of 21 EMA ($56.72)",
+          "Loss of $54.02 (8-week base low) flips structure",
+          "Loss of 200 SMA ($53.95) compromises long-term trend"
+        ],
+        "bias": "CONSTRUCTIVE",
+        "bias_color": "green",
+        "bull_score": 7,
+        "bear_score": 5,
+        "phase": "EXHAUSTION",
+        "phase_label": "Exhaustion / End of Cycle",
+        "phase_emoji": "\u26a0\ufe0f",
+        "phase_color": "red",
+        "phase_action": "Distribution risk. Tighten stops; loss of 10 EMA = scale out. Avoid new longs.",
+        "phase_scores": {
+          "WEDGE_POP_BASE_BREAK": 3,
+          "EMA_CROSSBACK": 0,
+          "TREND_CONTINUATION": 2,
+          "EXHAUSTION": 7
+        }
+      }
+    },
+    {
+      "ticker": "XLI",
+      "name": "Industrials",
+      "category": "sector",
+      "current_price": 170.65,
+      "today_pct": -0.96,
+      "weekly": {
+        "trend": "Downtrend (LH/LL confirmed)",
+        "higher_high": "False",
+        "higher_low": "False",
+        "lower_high": "True",
+        "lower_low": "True",
+        "ma_20w": 171.9,
+        "ma_20w_slope": "falling",
+        "above_20w": false,
+        "pct_from_20w": -0.73,
+        "high_52w": 187.69,
+        "low_52w": 151.46,
+        "pct_from_52w_high": -9.08,
+        "pct_from_52w_low": 12.67,
+        "base_depth_pct": 10.02,
+        "is_tight_base": false,
+        "base_position": "right side of base",
+        "base_high": 173.04,
+        "base_low": 155.7
+      },
+      "daily": {
+        "ema_10": 168.03,
+        "ema_21": 167.1,
+        "sma_50": 167.49,
+        "sma_200": 172.43,
+        "above_10ema": true,
+        "above_21ema": true,
+        "above_50sma": true,
+        "above_200sma": false,
+        "pct_from_10ema": 1.56,
+        "pct_from_21ema": 2.13,
+        "pct_from_50sma": 1.89,
+        "pct_from_200sma": -1.03,
+        "vol_ratio_5d": 0.93,
+        "up_days_5": 4,
+        "down_days_5": 1,
+        "higher_lows_5": 3,
+        "today_pct": -0.96,
+        "candle_position": 0.14
+      },
+      "cycle_signals": {
+        "bull_10ema_crossback": false,
+        "bear_10ema_crossback": false,
+        "bull_21ema_crossback": false,
+        "bear_21ema_crossback": false,
+        "bull_reversal_extension": true,
+        "bear_reversal_extension": false,
+        "bear_trap": false,
+        "bull_trap": false,
+        "base_breakout": false,
+        "base_breakdown": false,
+        "rising_wedge": true
+      },
+      "phase": {
+        "phase": "EXHAUSTION",
+        "phase_label": "Exhaustion / End of Cycle",
+        "phase_emoji": "\u26a0\ufe0f",
+        "phase_color": "red",
+        "phase_action": "Distribution risk. Tighten stops; loss of 10 EMA = scale out. Avoid new longs.",
+        "phase_scores": {
+          "WEDGE_POP_BASE_BREAK": 1,
+          "EMA_CROSSBACK": 0,
+          "TREND_CONTINUATION": 5,
+          "EXHAUSTION": 7
+        }
+      },
+      "narrative": {
+        "daily_read": [
+          "Holding above the 10 EMA (working level intact, +1.6% above).",
+          "Above 21 EMA (+2.1%).",
+          "Below the 200 SMA (-1.0%) \u2014 long-term trend compromised.",
+          "Higher lows 3/4 last 5 sessions \u2014 buyers stepping up."
+        ],
+        "weekly_read": [
+          "Below 20-week MA (-0.7%, slope falling).",
+          "Trend read: Downtrend (LH/LL confirmed).",
+          "8-week range: 10.0% deep \u2014 not yet a tight base.",
+          "Within 10% of 52-week high \u2014 constructive structural position."
+        ],
+        "cycle_signals": [
+          "\u2705 Bullish Reversal Extension complete",
+          "\u26a0\ufe0f Rising Wedge developing \u2014 bearish exhaustion pattern"
+        ],
+        "bull_levels": [
+          "Hold above 10 EMA ($168.03)",
+          "Break and hold above $173.04 (8-week base high)",
+          "Target $187.69 (52-week high)"
+        ],
+        "bear_levels": [
+          "Loss of 21 EMA ($167.10)",
+          "Loss of $155.70 (8-week base low) flips structure",
+          "Loss of 200 SMA ($172.43) compromises long-term trend"
+        ],
+        "bias": "DISTRIBUTION RISK",
+        "bias_color": "red",
+        "bull_score": 6,
+        "bear_score": 10,
+        "phase": "EXHAUSTION",
+        "phase_label": "Exhaustion / End of Cycle",
+        "phase_emoji": "\u26a0\ufe0f",
+        "phase_color": "red",
+        "phase_action": "Distribution risk. Tighten stops; loss of 10 EMA = scale out. Avoid new longs.",
+        "phase_scores": {
+          "WEDGE_POP_BASE_BREAK": 1,
+          "EMA_CROSSBACK": 0,
+          "TREND_CONTINUATION": 5,
+          "EXHAUSTION": 7
+        }
+      }
+    },
+    {
+      "ticker": "XLK",
+      "name": "Technology",
+      "category": "sector",
+      "current_price": 160.81,
+      "today_pct": -3.76,
+      "weekly": {
+        "trend": "Expanding range (volatile)",
+        "higher_high": "True",
+        "higher_low": "False",
+        "lower_high": "False",
+        "lower_low": "True",
+        "ma_20w": 180.34,
+        "ma_20w_slope": "falling",
+        "above_20w": false,
+        "pct_from_20w": -10.83,
+        "high_52w": 203.25,
+        "low_52w": 126.38,
+        "pct_from_52w_high": -20.88,
+        "pct_from_52w_low": 27.24,
+        "base_depth_pct": 25.28,
+        "is_tight_base": false,
+        "base_position": "left side of base",
+        "base_high": 198.18,
+        "base_low": 148.09
+      },
+      "daily": {
+        "ema_10": 162.82,
+        "ema_21": 165.89,
+        "sma_50": 179.29,
+        "sma_200": 171.99,
+        "above_10ema": false,
+        "above_21ema": false,
+        "above_50sma": false,
+        "above_200sma": false,
+        "pct_from_10ema": -1.23,
+        "pct_from_21ema": -3.06,
+        "pct_from_50sma": -10.31,
+        "pct_from_200sma": -6.5,
+        "vol_ratio_5d": 0.84,
+        "up_days_5": 3,
+        "down_days_5": 2,
+        "higher_lows_5": 2,
+        "today_pct": -3.76,
+        "candle_position": 0.23
+      },
+      "cycle_signals": {
+        "bull_10ema_crossback": false,
+        "bear_10ema_crossback": false,
+        "bull_21ema_crossback": false,
+        "bear_21ema_crossback": false,
+        "bull_reversal_extension": false,
+        "bear_reversal_extension": false,
+        "bear_trap": false,
+        "bull_trap": false,
+        "base_breakout": false,
+        "base_breakdown": false,
+        "falling_wedge": true
+      },
+      "phase": {
+        "phase": "WEDGE_POP_BASE_BREAK",
+        "phase_label": "Wedge Pop / Base n' Break",
+        "phase_emoji": "\ud83c\udf31",
+        "phase_color": "blue",
+        "phase_action": "Bottoming / reversal forming. Watch for confirmation; prepare entries near breakout level.",
+        "phase_scores": {
+          "WEDGE_POP_BASE_BREAK": 3,
+          "EMA_CROSSBACK": 0,
+          "TREND_CONTINUATION": 0,
+          "EXHAUSTION": 2
+        }
+      },
+      "narrative": {
+        "daily_read": [
+          "Below the 10 EMA (-1.2% \u2014 working level lost).",
+          "Below 21 EMA (-3.1%) \u2014 deeper structural break.",
+          "Below the 200 SMA (-6.5%) \u2014 long-term trend compromised."
+        ],
+        "weekly_read": [
+          "Below 20-week MA (-10.8%, slope falling).",
+          "Trend read: Expanding range (volatile).",
+          "8-week range: 25.3% deep \u2014 not yet a tight base."
+        ],
+        "cycle_signals": [
+          "\u2705 Falling Wedge developing \u2014 bullish reversal pattern"
+        ],
+        "bull_levels": [
+          "Hold above 10 EMA ($162.82)",
+          "Break and hold above $198.18 (8-week base high)",
+          "Target $203.25 (52-week high)"
+        ],
+        "bear_levels": [
+          "Loss of 21 EMA ($165.89)",
+          "Loss of $148.09 (8-week base low) flips structure",
+          "Loss of 200 SMA ($171.99) compromises long-term trend"
+        ],
+        "bias": "DISTRIBUTION RISK",
+        "bias_color": "red",
+        "bull_score": 1,
+        "bear_score": 10,
+        "phase": "WEDGE_POP_BASE_BREAK",
+        "phase_label": "Wedge Pop / Base n' Break",
+        "phase_emoji": "\ud83c\udf31",
+        "phase_color": "blue",
+        "phase_action": "Bottoming / reversal forming. Watch for confirmation; prepare entries near breakout level.",
+        "phase_scores": {
+          "WEDGE_POP_BASE_BREAK": 3,
+          "EMA_CROSSBACK": 0,
+          "TREND_CONTINUATION": 0,
+          "EXHAUSTION": 2
+        }
+      }
+    },
+    {
+      "ticker": "XLP",
+      "name": "Consumer Staples",
+      "category": "sector",
+      "current_price": 92.62,
+      "today_pct": 1.0,
+      "weekly": {
+        "trend": "Expanding range (volatile)",
+        "higher_high": "True",
+        "higher_low": "False",
+        "lower_high": "False",
+        "lower_low": "True",
+        "ma_20w": 86.36,
+        "ma_20w_slope": "rising",
+        "above_20w": true,
+        "pct_from_20w": 7.25,
+        "high_52w": 93.75,
+        "low_52w": 75.06,
+        "pct_from_52w_high": -1.21,
+        "pct_from_52w_low": 23.39,
+        "base_depth_pct": 11.05,
+        "is_tight_base": false,
+        "base_position": "right side of base",
+        "base_high": 93.75,
+        "base_low": 83.39
+      },
+      "daily": {
+        "ema_10": 91.62,
+        "ema_21": 90.96,
+        "sma_50": 87.96,
+        "sma_200": 84.49,
+        "above_10ema": true,
+        "above_21ema": true,
+        "above_50sma": true,
+        "above_200sma": true,
+        "pct_from_10ema": 1.09,
+        "pct_from_21ema": 1.82,
+        "pct_from_50sma": 5.29,
+        "pct_from_200sma": 9.62,
+        "vol_ratio_5d": 0.9,
+        "up_days_5": 3,
+        "down_days_5": 2,
+        "higher_lows_5": 2,
+        "today_pct": 1.0,
+        "candle_position": 0.22
+      },
+      "cycle_signals": {
+        "bull_10ema_crossback": false,
+        "bear_10ema_crossback": false,
+        "bull_21ema_crossback": false,
+        "bear_21ema_crossback": false,
+        "bull_reversal_extension": false,
+        "bear_reversal_extension": false,
+        "bear_trap": false,
+        "bull_trap": true,
+        "base_breakout": false,
+        "base_breakdown": false,
+        "rising_wedge": true
+      },
+      "phase": {
+        "phase": "EXHAUSTION",
+        "phase_label": "Exhaustion / End of Cycle",
+        "phase_emoji": "\u26a0\ufe0f",
+        "phase_color": "red",
+        "phase_action": "Distribution risk. Tighten stops; loss of 10 EMA = scale out. Avoid new longs.",
+        "phase_scores": {
+          "WEDGE_POP_BASE_BREAK": 0,
+          "EMA_CROSSBACK": 0,
+          "TREND_CONTINUATION": 6,
+          "EXHAUSTION": 8
+        }
+      },
+      "narrative": {
+        "daily_read": [
+          "Holding above the 10 EMA (working level intact, +1.1% above).",
+          "Above 21 EMA (+1.8%).",
+          "Above the 200 SMA (+9.6%) \u2014 long-term trend intact."
+        ],
+        "weekly_read": [
+          "Above 20-week MA (+7.2%, slope rising).",
+          "Trend read: Expanding range (volatile).",
+          "8-week range: 11.1% deep \u2014 not yet a tight base.",
+          "Within 5% of 52-week high \u2014 extended structurally."
+        ],
+        "cycle_signals": [
+          "\u26a0\ufe0f Bull Trap identified \u2014 failed breakout",
+          "\u26a0\ufe0f Rising Wedge developing \u2014 bearish exhaustion pattern"
+        ],
+        "bull_levels": [
+          "Hold above 10 EMA ($91.62)",
+          "Break and hold above $93.75 (8-week base high)",
+          "Target $93.75 (52-week high)"
+        ],
+        "bear_levels": [
+          "Loss of 21 EMA ($90.96)",
+          "Loss of $83.39 (8-week base low) flips structure",
+          "Loss of 200 SMA ($84.49) compromises long-term trend"
+        ],
+        "bias": "STRONGLY CONSTRUCTIVE",
+        "bias_color": "green",
+        "bull_score": 11,
+        "bear_score": 2,
+        "phase": "EXHAUSTION",
+        "phase_label": "Exhaustion / End of Cycle",
+        "phase_emoji": "\u26a0\ufe0f",
+        "phase_color": "red",
+        "phase_action": "Distribution risk. Tighten stops; loss of 10 EMA = scale out. Avoid new longs.",
+        "phase_scores": {
+          "WEDGE_POP_BASE_BREAK": 0,
+          "EMA_CROSSBACK": 0,
+          "TREND_CONTINUATION": 6,
+          "EXHAUSTION": 8
+        }
+      }
+    },
+    {
+      "ticker": "XLRE",
+      "name": "Real Estate",
+      "category": "sector",
+      "current_price": 44.36,
+      "today_pct": 1.07,
+      "weekly": {
+        "trend": "Downtrend (LH/LL confirmed)",
+        "higher_high": "False",
+        "higher_low": "False",
+        "lower_high": "True",
+        "lower_low": "True",
+        "ma_20w": 43.43,
+        "ma_20w_slope": "flat",
+        "above_20w": true,
+        "pct_from_20w": 2.14,
+        "high_52w": 46.07,
+        "low_52w": 38.79,
+        "pct_from_52w_high": -3.71,
+        "pct_from_52w_low": 14.36,
+        "base_depth_pct": 8.88,
+        "is_tight_base": true,
+        "base_position": "right side of base",
+        "base_high": 45.34,
+        "base_low": 41.31
+      },
+      "daily": {
+        "ema_10": 43.82,
+        "ema_21": 43.65,
+        "sma_50": 42.79,
+        "sma_200": 43.12,
+        "above_10ema": true,
+        "above_21ema": true,
+        "above_50sma": true,
+        "above_200sma": true,
+        "pct_from_10ema": 1.24,
+        "pct_from_21ema": 1.62,
+        "pct_from_50sma": 3.68,
+        "pct_from_200sma": 2.87,
+        "vol_ratio_5d": 1.0,
+        "up_days_5": 3,
+        "down_days_5": 2,
+        "higher_lows_5": 3,
+        "today_pct": 1.07,
+        "candle_position": 0.72
+      },
+      "cycle_signals": {
+        "bull_10ema_crossback": false,
+        "bear_10ema_crossback": false,
+        "bull_21ema_crossback": false,
+        "bear_21ema_crossback": false,
+        "bull_reversal_extension": false,
+        "bear_reversal_extension": false,
+        "bear_trap": false,
+        "bull_trap": false,
+        "base_breakout": false,
+        "base_breakdown": false,
+        "falling_wedge": true
+      },
+      "phase": {
+        "phase": "TREND_CONTINUATION",
+        "phase_label": "Trend Continuation",
+        "phase_emoji": "\ud83d\ude80",
+        "phase_color": "green",
+        "phase_action": "Riding the trend. Hold above 10/20 EMA; let it run. Avoid re-entering extended.",
+        "phase_scores": {
+          "WEDGE_POP_BASE_BREAK": 3,
+          "EMA_CROSSBACK": 0,
+          "TREND_CONTINUATION": 5,
+          "EXHAUSTION": 3
+        }
+      },
+      "narrative": {
+        "daily_read": [
+          "Holding above the 10 EMA (working level intact, +1.2% above).",
+          "Above 21 EMA (+1.6%).",
+          "Above the 200 SMA (+2.9%) \u2014 long-term trend intact.",
+          "Higher lows 3/4 last 5 sessions \u2014 buyers stepping up."
+        ],
+        "weekly_read": [
+          "Above 20-week MA (+2.1%, slope flat).",
+          "Trend read: Downtrend (LH/LL confirmed).",
+          "Tight base detected \u2014 last 8 weeks contained in a 8.9% range ($41.31 to $45.34). On the right side of base.",
+          "Within 5% of 52-week high \u2014 extended structurally."
+        ],
+        "cycle_signals": [
+          "\u2705 Falling Wedge developing \u2014 bullish reversal pattern"
+        ],
+        "bull_levels": [
+          "Hold above 10 EMA ($43.82)",
+          "Break and hold above $45.34 (8-week base high)",
+          "Target $46.07 (52-week high)"
+        ],
+        "bear_levels": [
+          "Loss of 21 EMA ($43.65)",
+          "Loss of $41.31 (8-week base low) flips structure",
+          "Loss of 200 SMA ($43.12) compromises long-term trend"
+        ],
+        "bias": "STRONGLY CONSTRUCTIVE",
+        "bias_color": "green",
+        "bull_score": 10,
+        "bear_score": 3,
+        "phase": "TREND_CONTINUATION",
+        "phase_label": "Trend Continuation",
+        "phase_emoji": "\ud83d\ude80",
+        "phase_color": "green",
+        "phase_action": "Riding the trend. Hold above 10/20 EMA; let it run. Avoid re-entering extended.",
+        "phase_scores": {
+          "WEDGE_POP_BASE_BREAK": 3,
+          "EMA_CROSSBACK": 0,
+          "TREND_CONTINUATION": 5,
           "EXHAUSTION": 3
         }
       }
@@ -1519,47 +1509,47 @@
       "ticker": "XLU",
       "name": "Utilities",
       "category": "sector",
-      "current_price": 44.65,
-      "today_pct": 0.34,
+      "current_price": 44.41,
+      "today_pct": -0.54,
       "weekly": {
         "trend": "Downtrend (LH/LL confirmed)",
         "higher_high": "False",
         "higher_low": "False",
         "lower_high": "True",
         "lower_low": "True",
-        "ma_20w": 42.75,
+        "ma_20w": 42.74,
         "ma_20w_slope": "falling",
         "above_20w": true,
-        "pct_from_20w": 4.45,
+        "pct_from_20w": 3.92,
         "high_52w": 47.06,
         "low_52w": 39.03,
-        "pct_from_52w_high": -5.12,
-        "pct_from_52w_low": 14.4,
-        "base_depth_pct": 8.22,
+        "pct_from_52w_high": -5.63,
+        "pct_from_52w_low": 13.78,
+        "base_depth_pct": 8.51,
         "is_tight_base": true,
         "base_position": "right side of base",
-        "base_high": 44.77,
+        "base_high": 44.91,
         "base_low": 41.09
       },
       "daily": {
-        "ema_10": 43.9,
-        "ema_21": 43.57,
-        "sma_50": 42.39,
-        "sma_200": 43.9,
+        "ema_10": 43.99,
+        "ema_21": 43.64,
+        "sma_50": 42.49,
+        "sma_200": 43.89,
         "above_10ema": true,
         "above_21ema": true,
         "above_50sma": true,
         "above_200sma": true,
-        "pct_from_10ema": 1.72,
-        "pct_from_21ema": 2.49,
-        "pct_from_50sma": 5.33,
-        "pct_from_200sma": 1.72,
-        "vol_ratio_5d": 0.82,
-        "up_days_5": 4,
-        "down_days_5": 1,
-        "higher_lows_5": 3,
-        "today_pct": 0.34,
-        "candle_position": 0.73
+        "pct_from_10ema": 0.96,
+        "pct_from_21ema": 1.76,
+        "pct_from_50sma": 4.52,
+        "pct_from_200sma": 1.18,
+        "vol_ratio_5d": 0.92,
+        "up_days_5": 3,
+        "down_days_5": 2,
+        "higher_lows_5": 4,
+        "today_pct": -0.54,
+        "candle_position": 0.15
       },
       "cycle_signals": {
         "bull_10ema_crossback": false,
@@ -1589,15 +1579,15 @@
       },
       "narrative": {
         "daily_read": [
-          "Holding above the 10 EMA (working level intact, +1.7% above).",
-          "Above 21 EMA (+2.5%).",
-          "Above the 200 SMA (+1.7%) \u2014 long-term trend intact.",
-          "Higher lows 3/4 last 5 sessions \u2014 buyers stepping up."
+          "Holding above the 10 EMA (working level intact, +1.0% above).",
+          "Above 21 EMA (+1.8%).",
+          "Above the 200 SMA (+1.2%) \u2014 long-term trend intact.",
+          "Higher lows 4/4 last 5 sessions \u2014 buyers stepping up."
         ],
         "weekly_read": [
-          "Above 20-week MA (+4.5%, slope falling).",
+          "Above 20-week MA (+3.9%, slope falling).",
           "Trend read: Downtrend (LH/LL confirmed).",
-          "Tight base detected \u2014 last 8 weeks contained in a 8.2% range ($41.09 to $44.77). On the right side of base.",
+          "Tight base detected \u2014 last 8 weeks contained in a 8.5% range ($41.09 to $44.91). On the right side of base.",
           "Within 10% of 52-week high \u2014 constructive structural position."
         ],
         "cycle_signals": [
@@ -1605,14 +1595,14 @@
           "\u26a0\ufe0f Rising Wedge developing \u2014 bearish exhaustion pattern"
         ],
         "bull_levels": [
-          "Hold above 10 EMA ($43.90)",
-          "Break and hold above $44.77 (8-week base high)",
+          "Hold above 10 EMA ($43.99)",
+          "Break and hold above $44.91 (8-week base high)",
           "Target $47.06 (52-week high)"
         ],
         "bear_levels": [
-          "Loss of 21 EMA ($43.57)",
+          "Loss of 21 EMA ($43.64)",
           "Loss of $41.09 (8-week base low) flips structure",
-          "Loss of 200 SMA ($43.90) compromises long-term trend"
+          "Loss of 200 SMA ($43.89) compromises long-term trend"
         ],
         "bias": "STRONGLY CONSTRUCTIVE",
         "bias_color": "green",
@@ -1635,22 +1625,22 @@
       "ticker": "XLV",
       "name": "Health Care",
       "category": "sector",
-      "current_price": 182.52,
-      "today_pct": -0.72,
+      "current_price": 185.38,
+      "today_pct": 1.57,
       "weekly": {
         "trend": "Uptrend (HH/HL confirmed)",
         "higher_high": "True",
         "higher_low": "True",
         "lower_high": "False",
         "lower_low": "False",
-        "ma_20w": 173.48,
+        "ma_20w": 173.62,
         "ma_20w_slope": "rising",
         "above_20w": true,
-        "pct_from_20w": 5.21,
+        "pct_from_20w": 6.77,
         "high_52w": 192.32,
         "low_52w": 140.81,
-        "pct_from_52w_high": -5.1,
-        "pct_from_52w_low": 29.62,
+        "pct_from_52w_high": -3.61,
+        "pct_from_52w_low": 31.65,
         "base_depth_pct": 11.88,
         "is_tight_base": false,
         "base_position": "right side of base",
@@ -1658,142 +1648,27 @@
         "base_low": 169.48
       },
       "daily": {
-        "ema_10": 182.86,
-        "ema_21": 182.71,
-        "sma_50": 178.79,
-        "sma_200": 161.13,
-        "above_10ema": false,
-        "above_21ema": false,
-        "above_50sma": true,
-        "above_200sma": true,
-        "pct_from_10ema": -0.18,
-        "pct_from_21ema": -0.1,
-        "pct_from_50sma": 2.09,
-        "pct_from_200sma": 13.27,
-        "vol_ratio_5d": 0.85,
-        "up_days_5": 2,
-        "down_days_5": 3,
-        "higher_lows_5": 1,
-        "today_pct": -0.72,
-        "candle_position": 0.66
-      },
-      "cycle_signals": {
-        "bull_10ema_crossback": false,
-        "bear_10ema_crossback": false,
-        "bull_21ema_crossback": false,
-        "bear_21ema_crossback": true,
-        "bull_reversal_extension": false,
-        "bear_reversal_extension": false,
-        "bear_trap": false,
-        "bull_trap": false,
-        "base_breakout": false,
-        "base_breakdown": false,
-        "falling_wedge": true
-      },
-      "phase": {
-        "phase": "TREND_CONTINUATION",
-        "phase_label": "Trend Continuation",
-        "phase_emoji": "\ud83d\ude80",
-        "phase_color": "green",
-        "phase_action": "Riding the trend. Hold above 10/20 EMA; let it run. Avoid re-entering extended.",
-        "phase_scores": {
-          "WEDGE_POP_BASE_BREAK": 3,
-          "EMA_CROSSBACK": 0,
-          "TREND_CONTINUATION": 4,
-          "EXHAUSTION": 4
-        }
-      },
-      "narrative": {
-        "daily_read": [
-          "Below the 10 EMA (-0.2% \u2014 working level lost).",
-          "Below 21 EMA (-0.1%) \u2014 deeper structural break.",
-          "Above the 200 SMA (+13.3%) \u2014 long-term trend intact."
-        ],
-        "weekly_read": [
-          "Above 20-week MA (+5.2%, slope rising).",
-          "Trend read: Uptrend (HH/HL confirmed).",
-          "8-week range: 11.9% deep \u2014 not yet a tight base.",
-          "Within 10% of 52-week high \u2014 constructive structural position."
-        ],
-        "cycle_signals": [
-          "\u26a0\ufe0f Bearish 21 EMA Crossback",
-          "\u2705 Falling Wedge developing \u2014 bullish reversal pattern"
-        ],
-        "bull_levels": [
-          "Hold above 10 EMA ($182.86)",
-          "Break and hold above $192.32 (8-week base high)",
-          "Target $192.32 (52-week high)"
-        ],
-        "bear_levels": [
-          "Loss of 21 EMA ($182.71)",
-          "Loss of $169.48 (8-week base low) flips structure",
-          "Loss of 200 SMA ($161.13) compromises long-term trend"
-        ],
-        "bias": "STRONGLY CONSTRUCTIVE",
-        "bias_color": "green",
-        "bull_score": 10,
-        "bear_score": 4,
-        "phase": "TREND_CONTINUATION",
-        "phase_label": "Trend Continuation",
-        "phase_emoji": "\ud83d\ude80",
-        "phase_color": "green",
-        "phase_action": "Riding the trend. Hold above 10/20 EMA; let it run. Avoid re-entering extended.",
-        "phase_scores": {
-          "WEDGE_POP_BASE_BREAK": 3,
-          "EMA_CROSSBACK": 0,
-          "TREND_CONTINUATION": 4,
-          "EXHAUSTION": 4
-        }
-      }
-    },
-    {
-      "ticker": "XLY",
-      "name": "Consumer Discretionary",
-      "category": "sector",
-      "current_price": 120.77,
-      "today_pct": -0.49,
-      "weekly": {
-        "trend": "Expanding range (volatile)",
-        "higher_high": "True",
-        "higher_low": "False",
-        "lower_high": "False",
-        "lower_low": "True",
-        "ma_20w": 115.03,
-        "ma_20w_slope": "flat",
-        "above_20w": true,
-        "pct_from_20w": 4.99,
-        "high_52w": 124.24,
-        "low_52w": 104.75,
-        "pct_from_52w_high": -2.79,
-        "pct_from_52w_low": 15.29,
-        "base_depth_pct": 9.97,
-        "is_tight_base": true,
-        "base_position": "right side of base",
-        "base_high": 122.92,
-        "base_low": 110.67
-      },
-      "daily": {
-        "ema_10": 119.56,
-        "ema_21": 118.54,
-        "sma_50": 115.45,
-        "sma_200": 115.13,
+        "ema_10": 183.31,
+        "ema_21": 182.95,
+        "sma_50": 179.1,
+        "sma_200": 161.28,
         "above_10ema": true,
         "above_21ema": true,
         "above_50sma": true,
         "above_200sma": true,
-        "pct_from_10ema": 1.02,
-        "pct_from_21ema": 1.88,
-        "pct_from_50sma": 4.61,
-        "pct_from_200sma": 4.9,
-        "vol_ratio_5d": 0.81,
-        "up_days_5": 3,
-        "down_days_5": 2,
+        "pct_from_10ema": 1.13,
+        "pct_from_21ema": 1.33,
+        "pct_from_50sma": 3.51,
+        "pct_from_200sma": 14.94,
+        "vol_ratio_5d": 0.99,
+        "up_days_5": 2,
+        "down_days_5": 3,
         "higher_lows_5": 2,
-        "today_pct": -0.49,
-        "candle_position": 0.79
+        "today_pct": 1.57,
+        "candle_position": 0.59
       },
       "cycle_signals": {
-        "bull_10ema_crossback": true,
+        "bull_10ema_crossback": false,
         "bear_10ema_crossback": false,
         "bull_21ema_crossback": true,
         "bear_21ema_crossback": false,
@@ -1806,13 +1681,129 @@
         "falling_wedge": true
       },
       "phase": {
+        "phase": "TREND_CONTINUATION",
+        "phase_label": "Trend Continuation",
+        "phase_emoji": "\ud83d\ude80",
+        "phase_color": "green",
+        "phase_action": "Riding the trend. Hold above 10/20 EMA; let it run. Avoid re-entering extended.",
+        "phase_scores": {
+          "WEDGE_POP_BASE_BREAK": 3,
+          "EMA_CROSSBACK": 6,
+          "TREND_CONTINUATION": 8,
+          "EXHAUSTION": 0
+        }
+      },
+      "narrative": {
+        "daily_read": [
+          "Holding above the 10 EMA (working level intact, +1.1% above).",
+          "Above 21 EMA (+1.3%).",
+          "Above the 200 SMA (+14.9%) \u2014 long-term trend intact."
+        ],
+        "weekly_read": [
+          "Above 20-week MA (+6.8%, slope rising).",
+          "Trend read: Uptrend (HH/HL confirmed).",
+          "8-week range: 11.9% deep \u2014 not yet a tight base.",
+          "Within 5% of 52-week high \u2014 extended structurally."
+        ],
+        "cycle_signals": [
+          "\u2705 Bullish 21 EMA Crossback (deeper test)",
+          "\u2705 Falling Wedge developing \u2014 bullish reversal pattern"
+        ],
+        "bull_levels": [
+          "Hold above 10 EMA ($183.31)",
+          "Break and hold above $192.32 (8-week base high)",
+          "Target $192.32 (52-week high)"
+        ],
+        "bear_levels": [
+          "Loss of 21 EMA ($182.95)",
+          "Loss of $169.48 (8-week base low) flips structure",
+          "Loss of 200 SMA ($161.28) compromises long-term trend"
+        ],
+        "bias": "STRONGLY CONSTRUCTIVE",
+        "bias_color": "green",
+        "bull_score": 15,
+        "bear_score": 0,
+        "phase": "TREND_CONTINUATION",
+        "phase_label": "Trend Continuation",
+        "phase_emoji": "\ud83d\ude80",
+        "phase_color": "green",
+        "phase_action": "Riding the trend. Hold above 10/20 EMA; let it run. Avoid re-entering extended.",
+        "phase_scores": {
+          "WEDGE_POP_BASE_BREAK": 3,
+          "EMA_CROSSBACK": 6,
+          "TREND_CONTINUATION": 8,
+          "EXHAUSTION": 0
+        }
+      }
+    },
+    {
+      "ticker": "XLY",
+      "name": "Consumer Discretionary",
+      "category": "sector",
+      "current_price": 119.95,
+      "today_pct": -0.68,
+      "weekly": {
+        "trend": "Expanding range (volatile)",
+        "higher_high": "True",
+        "higher_low": "False",
+        "lower_high": "False",
+        "lower_low": "True",
+        "ma_20w": 114.99,
+        "ma_20w_slope": "flat",
+        "above_20w": true,
+        "pct_from_20w": 4.32,
+        "high_52w": 124.24,
+        "low_52w": 104.75,
+        "pct_from_52w_high": -3.45,
+        "pct_from_52w_low": 14.51,
+        "base_depth_pct": 9.97,
+        "is_tight_base": true,
+        "base_position": "right side of base",
+        "base_high": 122.92,
+        "base_low": 110.67
+      },
+      "daily": {
+        "ema_10": 119.63,
+        "ema_21": 118.67,
+        "sma_50": 115.64,
+        "sma_200": 115.15,
+        "above_10ema": true,
+        "above_21ema": true,
+        "above_50sma": true,
+        "above_200sma": true,
+        "pct_from_10ema": 0.27,
+        "pct_from_21ema": 1.08,
+        "pct_from_50sma": 3.73,
+        "pct_from_200sma": 4.16,
+        "vol_ratio_5d": 0.91,
+        "up_days_5": 2,
+        "down_days_5": 3,
+        "higher_lows_5": 2,
+        "today_pct": -0.68,
+        "candle_position": 0.2
+      },
+      "cycle_signals": {
+        "bull_10ema_crossback": true,
+        "bear_10ema_crossback": false,
+        "bull_21ema_crossback": true,
+        "bear_21ema_crossback": false,
+        "bull_reversal_extension": false,
+        "bear_reversal_extension": false,
+        "bear_trap": false,
+        "bull_trap": false,
+        "base_breakout": false,
+        "base_breakdown": false,
+        "rising_wedge": false,
+        "falling_wedge": false
+      },
+      "phase": {
         "phase": "EMA_CROSSBACK",
         "phase_label": "EMA Crossback",
         "phase_emoji": "\u2197\ufe0f",
         "phase_color": "green",
         "phase_action": "Low-risk entry zone. Price tested 10/20 EMA and held \u2014 preferred Kell entry setup.",
         "phase_scores": {
-          "WEDGE_POP_BASE_BREAK": 3,
+          "WEDGE_POP_BASE_BREAK": 0,
           "EMA_CROSSBACK": 10,
           "TREND_CONTINUATION": 4,
           "EXHAUSTION": 0
@@ -1820,34 +1811,33 @@
       },
       "narrative": {
         "daily_read": [
-          "Holding above the 10 EMA (working level intact, +1.0% above).",
-          "Above 21 EMA (+1.9%).",
-          "Above the 200 SMA (+4.9%) \u2014 long-term trend intact."
+          "Holding above the 10 EMA (working level intact, +0.3% above).",
+          "Above 21 EMA (+1.1%).",
+          "Above the 200 SMA (+4.2%) \u2014 long-term trend intact."
         ],
         "weekly_read": [
-          "Above 20-week MA (+5.0%, slope flat).",
+          "Above 20-week MA (+4.3%, slope flat).",
           "Trend read: Expanding range (volatile).",
           "Tight base detected \u2014 last 8 weeks contained in a 10.0% range ($110.67 to $122.92). On the right side of base.",
           "Within 5% of 52-week high \u2014 extended structurally."
         ],
         "cycle_signals": [
           "\u2705 Bullish 10 EMA Crossback",
-          "\u2705 Bullish 21 EMA Crossback (deeper test)",
-          "\u2705 Falling Wedge developing \u2014 bullish reversal pattern"
+          "\u2705 Bullish 21 EMA Crossback (deeper test)"
         ],
         "bull_levels": [
-          "Hold above 10 EMA ($119.56)",
+          "Hold above 10 EMA ($119.63)",
           "Break and hold above $122.92 (8-week base high)",
           "Target $124.24 (52-week high)"
         ],
         "bear_levels": [
-          "Loss of 21 EMA ($118.54)",
+          "Loss of 21 EMA ($118.67)",
           "Loss of $110.67 (8-week base low) flips structure",
-          "Loss of 200 SMA ($115.13) compromises long-term trend"
+          "Loss of 200 SMA ($115.15) compromises long-term trend"
         ],
         "bias": "STRONGLY CONSTRUCTIVE",
         "bias_color": "green",
-        "bull_score": 12,
+        "bull_score": 11,
         "bear_score": 0,
         "phase": "EMA_CROSSBACK",
         "phase_label": "EMA Crossback",
@@ -1855,7 +1845,7 @@
         "phase_color": "green",
         "phase_action": "Low-risk entry zone. Price tested 10/20 EMA and held \u2014 preferred Kell entry setup.",
         "phase_scores": {
-          "WEDGE_POP_BASE_BREAK": 3,
+          "WEDGE_POP_BASE_BREAK": 0,
           "EMA_CROSSBACK": 10,
           "TREND_CONTINUATION": 4,
           "EXHAUSTION": 0
