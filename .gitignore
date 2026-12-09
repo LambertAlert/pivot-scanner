@@ -1,0 +1,25 @@
+# Python bytecode and caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Local secrets (API keys live in GitHub Actions secrets)
+.env
+.streamlit/secrets.toml
+
+# Editor and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Pipeline output lives on the `data` branch, never on main.
+# data_sync.py downloads it; .github/scripts/data_branch.sh publishes it.
+data/
+pivot_data.db
+.data_sync_stamp
