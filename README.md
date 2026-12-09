@@ -2,8 +2,8 @@
 
 A Streamlit dashboard for swing and intraday trading, fed by a set of screeners
 that GitHub Actions runs on a schedule. Each run writes fresh results to `data/`
-and `pivot_data.db` and commits them back to `main`, so the dashboard always
-reads the latest data straight from the repo.
+and `pivot_data.db` and publishes them to the separate `data` branch, so `main`
+only holds code. The dashboard downloads the latest data from that branch.
 
 ## Dashboard tabs
 
@@ -30,7 +30,11 @@ pip install -r requirements.txt
 streamlit run dashboard.py
 ```
 
-The dashboard only reads committed data, so it needs no API keys.
+On start, and then at most every two minutes, the dashboard downloads the `data`
+branch from GitHub into `data/` and `pivot_data.db` (see `data_sync.py`). It needs
+no API keys. To fetch the data without starting the dashboard, run
+`python data_sync.py`. To work with your own local files and skip the download,
+set `PIVOT_DATA_SOURCE=local`.
 
 ## The data pipeline
 
@@ -45,15 +49,18 @@ The dashboard only reads committed data, so it needs no API keys.
 
 Any job can also be started by hand from the Actions tab (Run workflow, then pick a job).
 
-Each job ends by committing `data/` and `pivot_data.db` with a `[ci skip] data update [job]`
-message. If that commit or push fails, the job fails, so a red run in Actions means the
-data did not land.
+Each job starts by restoring `data/` and `pivot_data.db` from the `data` branch and
+ends by publishing them back with `.github/scripts/data_branch.sh`. The `data` branch
+is replaced with a single commit each time, so it holds only the latest data and
+never grows. Jobs run one at a time, so overlapping schedules can't overwrite each
+other. If publishing fails, the job fails, so a red run in Actions means the data
+did not land.
 
 ### Secrets
 
 Set these under Settings, Secrets and variables, Actions:
 
-- `GH_PAT`: a token that can push to `main`
+- `GH_PAT`: a token that can push to the `data` branch
 - `FRED_API_KEY`: for the macro scripts
 - `POLYGON_API_KEY`: optional, used where Polygon data is available
 
@@ -66,4 +73,6 @@ To run a prep script locally, export the same keys as environment variables firs
 - `macro_view.py`, `speculative_themes.py`, `themes.py`, `alpha_signals.py`: dashboard sections
 - `*_screener.py`, `*_prep.py`, `pivot_scanner.py`, `alpha_features.py`, `narrative_regime_model.py`: pipeline scripts
 - `sector_themes.csv`, `watchlist_input.csv`: input universes
-- `data/`, `pivot_data.db`: pipeline output, committed on purpose
+- `data_sync.py`: downloads the `data` branch for the dashboard
+- `.github/scripts/data_branch.sh`: restores and publishes the `data` branch in CI
+- `data/`, `pivot_data.db`: pipeline output; git-ignored on `main`, lives on the `data` branch

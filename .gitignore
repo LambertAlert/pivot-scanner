@@ -18,5 +18,8 @@ env/
 .DS_Store
 Thumbs.db
 
-# Note: data/ and pivot_data.db are committed on purpose: the pipeline
-# writes them and the dashboard reads them.
+# Pipeline output lives on the `data` branch, never on main.
+# data_sync.py downloads it; .github/scripts/data_branch.sh publishes it.
+data/
+pivot_data.db
+.data_sync_stamp

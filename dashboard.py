@@ -26,6 +26,12 @@ R_ELITE   = 3.0
 R_GOOD    = 2.0
 R_MINIMUM = 1.0
 
+# Pipeline output lives on the `data` branch, not main: pull the latest copy
+# (at most every couple of minutes) and drop cached loads when it changes.
+from data_sync import sync_data
+if sync_data():
+    st.cache_data.clear()
+
 from data_layer import (
     get_latest_weekly_watchlist,
     get_latest_daily_watchlist,

@@ -9,6 +9,9 @@
 #   - git remote set-url with GH_PAT for reliable push
 #   - Commit step fails loudly: no more '|| true'; commit first, then
 #     rebase-and-retry the push, and error out if it still can't land
+#   - Data lives on the `data` branch, not main: each job restores it with
+#     .github/scripts/data_branch.sh pull and publishes it back with push.
+#     Jobs run one at a time (concurrency group below).
 #
 # SECRETS REQUIRED:  GH_PAT  |  FRED_API_KEY  |  POLYGON_API_KEY (optional)
 
@@ -47,6 +50,14 @@ on:
         options: [weekly, daily, macro_theme, intraday]
 
 
+# One job at a time: each job restores the data branch, updates it and
+# publishes it back, so overlapping runs (daily 21:30 and intraday 21:31)
+# would otherwise overwrite each other. GitHub keeps at most one run waiting;
+# a newer one replaces it.
+concurrency:
+  group: pivot-data
+  cancel-in-progress: false
+
 jobs:
 
   # ── WEEKLY SCREENER ────────────────────────────────────────────────────────
@@ -60,7 +71,9 @@ jobs:
       - uses: actions/checkout@v4
         with:
           token: ${{ secrets.GH_PAT }}
-          fetch-depth: 0
+          fetch-depth: 1
+      - name: Restore data from data branch
+        run: .github/scripts/data_branch.sh pull
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
@@ -70,27 +83,8 @@ jobs:
         env:
           POLYGON_API_KEY: ${{ secrets.POLYGON_API_KEY }}
         run: python weekly_screener.py
-      - name: Commit and push
-        shell: bash
-        run: |
-          set -euo pipefail
-          git config user.email "actions@github.com"
-          git config user.name "GitHub Actions Bot"
-          git remote set-url origin https://x-access-token:${{ secrets.GH_PAT }}@github.com/${{ github.repository }}
-          git add data/ pivot_data.db
-          if git diff --staged --quiet; then
-            echo "No data changes to commit."
-            exit 0
-          fi
-          git commit -m "[ci skip] data update [weekly]"
-          for i in 1 2 3; do
-            if git push origin main; then exit 0; fi
-            echo "Push attempt $i rejected; rebasing on origin/main."
-            git pull --rebase origin main
-            sleep 5
-          done
-          echo "::error::Could not push the data update after 3 attempts."
-          exit 1
+      - name: Publish data branch
+        run: .github/scripts/data_branch.sh push weekly
 
 
   # ── DAILY SCREENER ─────────────────────────────────────────────────────────
@@ -104,7 +98,9 @@ jobs:
       - uses: actions/checkout@v4
         with:
           token: ${{ secrets.GH_PAT }}
-          fetch-depth: 0
+          fetch-depth: 1
+      - name: Restore data from data branch
+        run: .github/scripts/data_branch.sh pull
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
@@ -126,27 +122,8 @@ jobs:
       - name: speculative_theme_prep
         continue-on-error: true
         run: python speculative_theme_prep.py
-      - name: Commit and push
-        shell: bash
-        run: |
-          set -euo pipefail
-          git config user.email "actions@github.com"
-          git config user.name "GitHub Actions Bot"
-          git remote set-url origin https://x-access-token:${{ secrets.GH_PAT }}@github.com/${{ github.repository }}
-          git add data/ pivot_data.db
-          if git diff --staged --quiet; then
-            echo "No data changes to commit."
-            exit 0
-          fi
-          git commit -m "[ci skip] data update [daily]"
-          for i in 1 2 3; do
-            if git push origin main; then exit 0; fi
-            echo "Push attempt $i rejected; rebasing on origin/main."
-            git pull --rebase origin main
-            sleep 5
-          done
-          echo "::error::Could not push the data update after 3 attempts."
-          exit 1
+      - name: Publish data branch
+        run: .github/scripts/data_branch.sh push daily
 
 
   # ── MACRO + THEME ──────────────────────────────────────────────────────────
@@ -160,7 +137,9 @@ jobs:
       - uses: actions/checkout@v4
         with:
           token: ${{ secrets.GH_PAT }}
-          fetch-depth: 0
+          fetch-depth: 1
+      - name: Restore data from data branch
+        run: .github/scripts/data_branch.sh pull
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
@@ -178,27 +157,8 @@ jobs:
       - name: index_read_prep
         continue-on-error: true
         run: python index_read_prep.py
-      - name: Commit and push
-        shell: bash
-        run: |
-          set -euo pipefail
-          git config user.email "actions@github.com"
-          git config user.name "GitHub Actions Bot"
-          git remote set-url origin https://x-access-token:${{ secrets.GH_PAT }}@github.com/${{ github.repository }}
-          git add data/ pivot_data.db
-          if git diff --staged --quiet; then
-            echo "No data changes to commit."
-            exit 0
-          fi
-          git commit -m "[ci skip] data update [macro_theme]"
-          for i in 1 2 3; do
-            if git push origin main; then exit 0; fi
-            echo "Push attempt $i rejected; rebasing on origin/main."
-            git pull --rebase origin main
-            sleep 5
-          done
-          echo "::error::Could not push the data update after 3 attempts."
-          exit 1
+      - name: Publish data branch
+        run: .github/scripts/data_branch.sh push macro_theme
 
 
   # ── INTRADAY SCAN ──────────────────────────────────────────────────────────
@@ -221,7 +181,9 @@ jobs:
       - uses: actions/checkout@v4
         with:
           token: ${{ secrets.GH_PAT }}
-          fetch-depth: 0
+          fetch-depth: 1
+      - name: Restore data from data branch
+        run: .github/scripts/data_branch.sh pull
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
@@ -235,24 +197,5 @@ jobs:
       - name: radar_prep
         continue-on-error: true
         run: python radar_prep.py
-      - name: Commit and push
-        shell: bash
-        run: |
-          set -euo pipefail
-          git config user.email "actions@github.com"
-          git config user.name "GitHub Actions Bot"
-          git remote set-url origin https://x-access-token:${{ secrets.GH_PAT }}@github.com/${{ github.repository }}
-          git add data/ pivot_data.db
-          if git diff --staged --quiet; then
-            echo "No data changes to commit."
-            exit 0
-          fi
-          git commit -m "[ci skip] data update [intraday]"
-          for i in 1 2 3; do
-            if git push origin main; then exit 0; fi
-            echo "Push attempt $i rejected; rebasing on origin/main."
-            git pull --rebase origin main
-            sleep 5
-          done
-          echo "::error::Could not push the data update after 3 attempts."
-          exit 1
+      - name: Publish data branch
+        run: .github/scripts/data_branch.sh push intraday
