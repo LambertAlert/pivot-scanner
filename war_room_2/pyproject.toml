@@ -1,0 +1,17 @@
+[project]
+name = "war-room-2"
+version = "0.1.0"
+description = "Price and volume signals, regime playbook and validation for the Pivot Scanner War Room"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+filterwarnings = ["ignore::DeprecationWarning"]
+
+[tool.ruff]
+line-length = 130
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I"]
+ignore = ["E731", "I001"]
