@@ -19,7 +19,9 @@ s = ui.setup_page("Pipeline", "Study guide Part VI: data -> features -> labels -
 
 st.subheader("Stages")
 st.dataframe(pd.DataFrame([
-    {"stage": 1, "name": "Ingest", "module": "wr2.data.massive (stub) / wr2.data.demo", "output": "long OHLCV panel"},
+    {"stage": 1, "name": "Ingest", "module": "wr2.data.massive (grouped daily bars, cached) / wr2.data.demo",
+     "output": "whole-market OHLCV + VWAP"},
+    {"stage": 1.5, "name": "Universe", "module": "wr2.universe (universe.toml)", "output": "screened tickers, funnel, sectors"},
     {"stage": 2, "name": "Quality", "module": "wr2.data.quality", "output": "flagged rows"},
     {"stage": 3, "name": "Features", "module": "wr2.features", "output": f"{len(FEATURE_META)} columns, families A-H"},
     {"stage": 4, "name": "Labels", "module": "wr2.labels", "output": "forward returns, triple barrier, weights"},

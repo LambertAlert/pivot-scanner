@@ -33,6 +33,7 @@ MAP = [
     ("IV", "Binomial worked example", "Options", "Binomial explorer", "wr2.pricing"),
     ("IV", "Volatility scaling and HAR", "Options", "Volatility for a ticker", "wr2.pricing"),
     ("V", "Mapping to the War Room", "Home", "Funnel", "wr2.funnel"),
+    ("V", "Universe (replaces the Barchart CSV)", "Universe", "Parameters, screen funnel", "wr2.universe, universe.toml"),
     ("VI", "Labels", "Pipeline", "Triple-barrier labels", "wr2.labels"),
     ("VI", "Validation", "Pipeline / Models", "Folds, gate", "wr2.validation"),
     ("VI", "Model ladder", "Models", "Model ladder", "wr2.models"),

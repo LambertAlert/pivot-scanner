@@ -56,10 +56,19 @@ def ema(panel: pd.DataFrame, col: str, n: int) -> pd.Series:
 
 
 def ts_corr(panel: pd.DataFrame, a: str, b: str, n: int) -> pd.Series:
-    out = pd.Series(np.nan, index=panel.index)
-    for _, g in panel.groupby("ticker", sort=False):
-        out.loc[g.index] = g[a].rolling(n, min_periods=n).corr(g[b])
-    return out.replace([np.inf, -np.inf], np.nan)
+    """Rolling Pearson correlation per ticker, from rolling moments (linear in panel size)."""
+    x, y = panel[a].astype(float), panel[b].astype(float)
+    g = panel["ticker"]
+
+    def rm(s: pd.Series) -> pd.Series:
+        return s.groupby(g, sort=False).transform(lambda v: v.rolling(n, min_periods=n).mean())
+
+    mx, my = rm(x), rm(y)
+    cov = rm(x * y) - mx * my
+    vx, vy = rm(x * x) - mx * mx, rm(y * y) - my * my
+    den = np.sqrt(vx.clip(lower=0) * vy.clip(lower=0))
+    out = cov / den.where(den > 1e-12)
+    return out.clip(-1, 1).replace([np.inf, -np.inf], np.nan)
 
 
 def cs_rank(panel: pd.DataFrame, s: pd.Series | str) -> pd.Series:

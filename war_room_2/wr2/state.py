@@ -1,14 +1,18 @@
-"""Builds everything the dashboard needs from one panel.
+"""Builds everything the dashboard needs: universe screen, panel, features, regimes.
 
-Demo mode (default) uses wr2.data.demo. Set WR2_DATA=massive with MASSIVE_API_KEY to
-switch once the loader is wired. Pages call load() through st.cache_data so this
-runs once per session.
+Data source (WR2_DATA):
+    auto     (default) Massive when MASSIVE_API_KEY is set, otherwise the synthetic demo market
+    massive  Massive only (falls back to demo with a notice if the pull fails)
+    demo     synthetic market, no key needed
+
+The universe comes from the parameters in universe.toml (or the Universe page), not from a CSV.
 """
 
 from __future__ import annotations
 
 import os
-from dataclasses import dataclass
+from dataclasses import dataclass, field
+from typing import Callable
 
 import pandas as pd
 
@@ -16,6 +20,7 @@ from . import regimes, scaling
 from .data import demo, quality
 from .features import build_features
 from .labels import forward_log_return
+from .universe import ScreenResult, UniverseParams, build_demo, build_massive, load_params
 
 
 @dataclass
@@ -27,16 +32,44 @@ class State:
     scaling: pd.DataFrame
     quality: pd.DataFrame
     mode: str
+    universe: ScreenResult | None = None
+    notice: str = ""
+    params: UniverseParams = field(default_factory=UniverseParams)
 
 
-def load(n_tickers: int = 120, n_days: int = 600) -> State:
-    mode = os.environ.get("WR2_DATA", "demo")
+def data_mode() -> str:
+    from .data.massive import api_key
+
+    mode = os.environ.get("WR2_DATA", "auto").lower()
+    if mode == "auto":
+        return "massive" if api_key() else "demo"
+    return mode
+
+
+def load(params: UniverseParams | None = None, n_tickers: int = 120, n_days: int = 600,
+         progress: Callable[[str, int, int], None] | None = None) -> State:
+    params = params or load_params()
+    mode, notice = data_mode(), ""
+    res = None
     if mode == "massive":
-        raise NotImplementedError("Massive mode needs wr2.data.massive.load_daily_panel wired; run in demo mode")
-    panel = demo.make_panel(n_tickers=n_tickers, n_days=n_days)
-    market = demo.make_market(n_days=n_days)
+        try:
+            res, panel, spy = build_massive(params, progress=progress)
+            market = spy[["date", "ticker", "open", "high", "low", "close", "volume"]].reset_index(drop=True)
+            if len(market) < 60:
+                raise RuntimeError("too little SPY history for the regime model")
+        except Exception as e:  # noqa: BLE001  (show the reason, keep the dashboard up)
+            notice = f"Massive pull failed ({type(e).__name__}: {str(e)[:160]}). Showing the demo market instead."
+            mode, res = "demo", None
+    if mode != "massive":
+        res, full, market = build_demo(params, n_tickers=n_tickers, n_days=n_days)
+        panel = full[full["ticker"].isin(set(res.tickers()))].reset_index(drop=True)
+        market = demo.make_market(n_days=n_days)
+        mode = "demo"
+    if "sector" not in panel:
+        panel["sector"] = "Unknown"
+    panel["sector"] = panel["sector"].fillna("Unknown")
     feat = build_features(panel)
     feat["fwd_5"] = forward_log_return(feat, 5)
     reg = regimes.run(market)
     return State(panel=panel, market=market, feat=feat, regime=reg, scaling=scaling.diagnose(panel),
-                 quality=quality.run_all(panel), mode=mode)
+                 quality=quality.run_all(panel), mode=mode, universe=res, notice=notice, params=params)

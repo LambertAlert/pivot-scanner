@@ -1,0 +1,28 @@
+# War Room 2.0 universe screen, read by wr2/universe.py and the Universe page.
+# Every filter runs on Massive's daily bars for the whole US market. 0 or false switches a filter off.
+
+[instruments]
+types = ["CS", "ADRC"]                      # Massive ticker types: CS common stock, ADRC ADR (ETF is left out on purpose)
+exchanges = ["XNYS", "XNAS", "XASE"]        # primary exchange MIC codes; [] = any (XNYS NYSE, XNAS Nasdaq, XASE NYSE American)
+
+[liquidity]
+min_price = 9.0                             # last close at least this (Luk screens use $9 in the positive-skew pipeline)
+max_price = 0.0                             # 0 = no cap
+avg_window = 20                             # sessions used for the averages below
+min_avg_volume = 500_000                    # average daily shares
+min_avg_dollar_volume = 20_000_000          # average daily close x volume
+min_history = 252                           # sessions of bars needed (252 = a year, for the RS rating and 52-week high)
+min_market_cap = 0.0                        # dollars; 0 = off. Unknown caps are kept and flagged
+
+[trend]
+min_rs_rating = 0                           # IBD-style 1-99 percentile among the stocks with a full history; 0 = off
+above_sma50 = false                         # close above its 50-day average
+above_sma200 = false                        # close above its 200-day average
+max_off_52w_high = 0.0                      # fraction, e.g. 0.25 keeps names within 25% of the 52-week high; 0 = off
+min_adr_pct = 0.0                           # average daily range %, e.g. 3.5; 0 = off
+
+[list]
+max_names = 0                               # keep the N most liquid after every filter; 0 = all
+always_include = []                         # tickers kept whatever the filters say, e.g. ["NVDA", "TSM"]
+exclude = []                                # tickers never included
+history_sessions = 300                      # sessions of daily bars to pull (one Massive call each, cached)

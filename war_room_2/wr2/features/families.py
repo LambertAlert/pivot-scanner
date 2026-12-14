@@ -37,7 +37,7 @@ def momentum(p: pd.DataFrame) -> pd.DataFrame:
     out["ema21_slope"] = T.ema(p, "close", 21).groupby(p["ticker"]).transform(lambda s: np.log(s).diff(5))
     _meta("ema21_slope", "A", "LOG", "Moskowitz-Ooi-Pedersen 2012")
     # Clenow exponential-regression momentum: annualised slope of ln(P) times R^2 over 90 days
-    out["exp_reg_mom"] = p.groupby("ticker", sort=False)["close"].transform(_exp_reg_mom)
+    out["exp_reg_mom"] = _exp_reg_mom(p)
     _meta("exp_reg_mom", "A", "LOG", "Clenow 2015")
     # Minervini trend template score, 0 to 8
     sma50, sma150, sma200 = T.ts_mean(p, "close", 50), T.ts_mean(p, "close", 150), T.ts_mean(p, "close", 200)
@@ -52,21 +52,27 @@ def momentum(p: pd.DataFrame) -> pd.DataFrame:
     return out
 
 
-def _exp_reg_mom(s: pd.Series, n: int = 90) -> pd.Series:
-    y = np.log(s.to_numpy())
-    x = np.arange(n, dtype=float)
-    xm = x - x.mean()
-    out = np.full(len(y), np.nan)
-    for i in range(n - 1, len(y)):
-        w = y[i - n + 1:i + 1]
-        if np.isnan(w).any():
-            continue
-        b = (xm * (w - w.mean())).sum() / (xm ** 2).sum()
-        resid = w - (w.mean() + b * xm)
-        tot = ((w - w.mean()) ** 2).sum()
-        r2 = 1 - (resid ** 2).sum() / tot if tot > 0 else 0.0
-        out[i] = (np.exp(b * 252) - 1) * r2
-    return pd.Series(out, index=s.index)
+def _exp_reg_mom(p: pd.DataFrame, n: int = 90) -> pd.Series:
+    """Clenow: annualised slope of ln(P) on time over n sessions, times the fit's R^2.
+
+    Vectorised with rolling sums: for x = 0..n-1 in each window, slope = (Sxy - Sx*Sy/n) / Sxx.
+    """
+    y = np.log(p["close"].astype(float))
+    g = p["ticker"]
+    j = p.groupby("ticker", sort=False).cumcount().astype(float)
+
+    def rs(s: pd.Series) -> pd.Series:
+        return s.groupby(g, sort=False).transform(lambda v: v.rolling(n, min_periods=n).sum())
+
+    sy, syy, sjy = rs(y), rs(y * y), rs(j * y)
+    start = j - (n - 1)                       # absolute index of each window's first row
+    sxy = sjy - start * sy                    # sum of (relative x) * y
+    sx = n * (n - 1) / 2
+    sxx = n * (n - 1) * (2 * n - 1) / 6 - sx * sx / n
+    b = (sxy - sx * sy / n) / sxx
+    syy_c = syy - sy * sy / n
+    r2 = (b * b * sxx / syy_c.where(syy_c > 1e-12)).clip(0, 1)
+    return (np.exp(b * 252) - 1) * r2
 
 
 # ── B. Reversal ──────────────────────────────────────────────────────────────
@@ -206,16 +212,10 @@ def events(p: pd.DataFrame) -> pd.DataFrame:
 
 
 def _days_since(p: pd.DataFrame, flag: pd.Series) -> pd.Series:
-    out = pd.Series(np.nan, index=p.index)
-    for _, g in p.groupby("ticker", sort=False):
-        last = np.nan
-        vals = []
-        for i, f in enumerate(flag.loc[g.index].to_numpy()):
-            if f:
-                last = i
-            vals.append(i - last if not np.isnan(last) else np.nan)
-        out.loc[g.index] = vals
-    return out
+    """Sessions since the flag was last true, per ticker (NaN before the first one)."""
+    pos = p.groupby("ticker", sort=False).cumcount().astype(float)
+    last = pos.where(flag.astype(bool)).groupby(p["ticker"], sort=False).ffill()
+    return pos - last
 
 
 # ── H. Patterns and rules ────────────────────────────────────────────────────

@@ -1,0 +1,51 @@
+name: War Room 2.0 universe screen
+
+# Screens the US market from Massive with war_room_2/universe.toml and attaches the ticker list
+# and funnel to the run. Prices and volumes are not uploaded (licensed data); the bar cache is
+# kept in the Actions cache so each run only pulls the new sessions.
+on:
+  workflow_dispatch:
+    inputs:
+      asof:
+        description: "Screen as of YYYY-MM-DD (blank = last completed session)"
+        required: false
+  schedule:
+    - cron: "17 11 * * 1"   # Mondays 11:17 UTC, before the weekly screener's results are used
+
+jobs:
+  screen:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: war_room_2
+    env:
+      MASSIVE_API_KEY: ${{ secrets.MASSIVE_API_KEY || secrets.POLYGON_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Skip without a key
+        if: env.MASSIVE_API_KEY == ''
+        run: echo "::warning::Add a MASSIVE_API_KEY repository secret to run the universe screen" && exit 0
+      - uses: actions/setup-python@v5
+        if: env.MASSIVE_API_KEY != ''
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: war_room_2/requirements.txt
+      - uses: actions/cache@v4
+        if: env.MASSIVE_API_KEY != ''
+        with:
+          path: war_room_2/data/cache
+          key: massive-bars-${{ github.run_id }}
+          restore-keys: massive-bars-
+      - name: Screen
+        if: env.MASSIVE_API_KEY != ''
+        run: |
+          pip install -r requirements.txt
+          python -m wr2.universe ${{ github.event.inputs.asof && format('--asof {0}', github.event.inputs.asof) || '' }}
+      - uses: actions/upload-artifact@v4
+        if: env.MASSIVE_API_KEY != ''
+        with:
+          name: universe
+          path: |
+            war_room_2/data/universe/tickers.txt
+            war_room_2/data/universe/funnel.json

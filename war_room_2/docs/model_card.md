@@ -6,7 +6,7 @@ The ranker does not decide whether to trade: the regime playbook and the setup r
 orders names that already passed the funnel.
 
 ## Data
-- Daily OHLCV with VWAP, point-in-time universe including delisted names (Massive, once wired).
+- Daily OHLCV with VWAP from Massive grouped bars; universe screened from universe.toml (wr2/universe.py).
 - Demo mode uses `wr2.data.demo`: a random-walk panel with no real edge, so every metric should sit
   near zero. That is the noise test the real data must beat.
 

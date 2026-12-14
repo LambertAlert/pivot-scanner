@@ -52,7 +52,7 @@ def triple_barrier(panel: pd.DataFrame, upper: float = 0.20, lower: float = 0.07
 
 def uniqueness_weights(t_end: pd.Series, panel: pd.DataFrame) -> pd.Series:
     """Average uniqueness of each label: mean over its life of 1 / (number of live labels) per ticker."""
-    w = pd.Series(np.nan, index=panel.index)
+    parts = []
     for _, g in panel.groupby("ticker", sort=False):
         te = t_end.loc[g.index].to_numpy()
         n = len(te)
@@ -67,5 +67,5 @@ def uniqueness_weights(t_end: pd.Series, panel: pd.DataFrame) -> pd.Series:
                 continue
             span = conc[i:i + int(d) + 1]
             out.append(float(np.mean(1.0 / span[span > 0])))
-        w.loc[g.index] = out
-    return w
+        parts.append(pd.Series(out, index=g.index))
+    return pd.concat(parts).reindex(panel.index) if parts else pd.Series(np.nan, index=panel.index)

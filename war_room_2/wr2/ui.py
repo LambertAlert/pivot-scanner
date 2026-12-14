@@ -7,12 +7,15 @@ string first (these helpers return strings), then render it in the column.
 from __future__ import annotations
 
 import html
+import json
+import os
 
 import plotly.graph_objects as go
 import streamlit as st
 
 from . import config as C
 from . import state
+from .universe import UniverseParams, load_params
 
 CSS = """
 <style>
@@ -38,21 +41,42 @@ section[data-testid="stSidebar"] { background: #0d0d14; border-right: 1px solid 
 """
 
 
+def _secrets_to_env() -> None:
+    """On Streamlit Cloud the key lives in st.secrets; the data layer reads the environment."""
+    try:
+        for k in ("MASSIVE_API_KEY", "WR2_DATA"):
+            if k in st.secrets and not os.environ.get(k):
+                os.environ[k] = str(st.secrets[k])
+    except Exception:  # noqa: BLE001  (no secrets file locally)
+        pass
+
+
+def current_params() -> UniverseParams:
+    d = st.session_state.get("universe_params")
+    return UniverseParams.from_dict(d) if d else load_params()
+
+
 def setup_page(title: str, subtitle: str = "") -> state.State:
     st.set_page_config(page_title=f"War Room 2.0 · {title}", layout="wide")
     st.markdown(CSS, unsafe_allow_html=True)
-    s = get_state()
-    head = (f"<div class='wr-demo'>WAR ROOM 2.0 · {html.escape(s.mode.upper())} DATA</div>")
+    _secrets_to_env()
+    s = get_state(json.dumps(current_params().to_dict(), sort_keys=True))
+    u = s.universe
+    src = f"{s.mode.upper()} DATA" + (f" · {len(u.universe):,} NAMES AS OF {u.asof}" if u is not None else "")
+    head = f"<div class='wr-demo'>WAR ROOM 2.0 · {html.escape(src)}</div>"
     st.markdown(head, unsafe_allow_html=True)
+    if s.notice:
+        st.warning(s.notice)
     st.title(title)
     if subtitle:
         st.caption(subtitle)
     return s
 
 
-@st.cache_resource(show_spinner="Building demo panel, features and regimes…")
-def get_state() -> state.State:
-    return state.load()
+@st.cache_resource(show_spinner="Screening the universe and building features (the first Massive pull takes a few minutes)…",
+                   max_entries=4)
+def get_state(params_json: str) -> state.State:
+    return state.load(UniverseParams.from_dict(json.loads(params_json)))
 
 
 def kpi(label: str, value: str, sub: str = "") -> str:
