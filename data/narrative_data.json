@@ -1,24 +1,24 @@
 {
-  "generated_at": "2026-12-12T11:52:23.718269",
+  "generated_at": "2026-12-15T16:02:33.487429",
   "today": {
-    "spx_dir": "\u2191",
+    "spx_dir": "\u2193",
     "dxy_dir": "\u2193",
-    "tnx_dir": "\u2193",
-    "state_id": 1,
-    "name": "Goldilocks",
-    "label": "Stocks \u2191 \u00b7 Dollar \u2193 \u00b7 Rates \u2193",
-    "sector_tilt": "Growth, semis, software, biotech",
-    "color": "green",
-    "bullish": true
+    "tnx_dir": "\u2191",
+    "state_id": 8,
+    "name": "Inflation Resurgence",
+    "label": "Stocks \u2193 \u00b7 Dollar \u2193 \u00b7 Rates \u2191",
+    "sector_tilt": "Real assets, gold miners, defensive value",
+    "color": "amber",
+    "bullish": false
   },
   "dominant_10d": {
-    "state_id": 4,
-    "name": "Soft Landing",
+    "state_id": 1,
+    "name": "Goldilocks",
     "color": "green",
-    "sector_tilt": "Broad equity, consumer discretionary",
-    "freq_10d_pct": 30.0
+    "sector_tilt": "Growth, semis, software, biotech",
+    "freq_10d_pct": 20.0
   },
-  "bearish_days_10": 2,
+  "bearish_days_10": 4,
   "all_narratives": [
     {
       "id": 1,
@@ -42,7 +42,7 @@
       "freq_5d_pct": 0.0,
       "freq_10d_pct": 0.0,
       "freq_20d_pct": 0.0,
-      "base_rate_pct": 10.3
+      "base_rate_pct": 10.2
     },
     {
       "id": 3,
@@ -52,7 +52,7 @@
       "color": "green",
       "bullish": true,
       "freq_5d_pct": 0.0,
-      "freq_10d_pct": 10.0,
+      "freq_10d_pct": 0.0,
       "freq_20d_pct": 15.0,
       "base_rate_pct": 13.6
     },
@@ -63,8 +63,8 @@
       "sector_tilt": "Broad equity, consumer discretionary",
       "color": "green",
       "bullish": true,
-      "freq_5d_pct": 20.0,
-      "freq_10d_pct": 30.0,
+      "freq_5d_pct": 0.0,
+      "freq_10d_pct": 20.0,
       "freq_20d_pct": 15.0,
       "base_rate_pct": 8.7
     },
@@ -75,10 +75,10 @@
       "sector_tilt": "Defensive \u2014 utilities, staples, gold",
       "color": "red",
       "bullish": false,
-      "freq_5d_pct": 20.0,
-      "freq_10d_pct": 10.0,
+      "freq_5d_pct": 40.0,
+      "freq_10d_pct": 20.0,
       "freq_20d_pct": 20.0,
-      "base_rate_pct": 8.9
+      "base_rate_pct": 9.0
     },
     {
       "id": 6,
@@ -90,7 +90,7 @@
       "freq_5d_pct": 0.0,
       "freq_10d_pct": 10.0,
       "freq_20d_pct": 5.0,
-      "base_rate_pct": 18.7
+      "base_rate_pct": 18.6
     },
     {
       "id": 7,
@@ -99,9 +99,9 @@
       "sector_tilt": "Gold, duration, defensive value",
       "color": "amber",
       "bullish": false,
-      "freq_5d_pct": 20.0,
+      "freq_5d_pct": 0.0,
       "freq_10d_pct": 20.0,
-      "freq_20d_pct": 35.0,
+      "freq_20d_pct": 30.0,
       "base_rate_pct": 15.0
     },
     {
@@ -111,32 +111,32 @@
       "sector_tilt": "Real assets, gold miners, defensive value",
       "color": "amber",
       "bullish": false,
-      "freq_5d_pct": 0.0,
-      "freq_10d_pct": 0.0,
-      "freq_20d_pct": 0.0,
-      "base_rate_pct": 6.6
+      "freq_5d_pct": 20.0,
+      "freq_10d_pct": 10.0,
+      "freq_20d_pct": 5.0,
+      "base_rate_pct": 6.7
     }
   ],
   "base_rates": {
     "1": 18.3,
-    "2": 10.3,
+    "2": 10.2,
     "3": 13.6,
     "4": 8.7,
-    "5": 8.9,
-    "6": 18.7,
+    "5": 9.0,
+    "6": 18.6,
     "7": 15.0,
-    "8": 6.6
+    "8": 6.7
   },
   "transitions": {
     "1": {
-      "1": 0.182,
-      "2": 0.159,
-      "3": 0.136,
-      "4": 0.045,
-      "5": 0.045,
-      "6": 0.25,
-      "7": 0.091,
-      "8": 0.091
+      "1": 0.178,
+      "2": 0.156,
+      "3": 0.133,
+      "4": 0.044,
+      "5": 0.067,
+      "6": 0.244,
+      "7": 0.089,
+      "8": 0.089
     },
     "2": {
       "1": 0.083,
@@ -173,10 +173,10 @@
       "2": 0.043,
       "3": 0.087,
       "4": 0.043,
-      "5": 0.13,
+      "5": 0.087,
       "6": 0.13,
       "7": 0.261,
-      "8": 0.0
+      "8": 0.043
     },
     "6": {
       "1": 0.203,
@@ -189,14 +189,14 @@
       "8": 0.068
     },
     "7": {
-      "1": 0.057,
-      "2": 0.057,
-      "3": 0.257,
-      "4": 0.057,
-      "5": 0.086,
-      "6": 0.257,
-      "7": 0.171,
-      "8": 0.057
+      "1": 0.059,
+      "2": 0.059,
+      "3": 0.265,
+      "4": 0.059,
+      "5": 0.059,
+      "6": 0.265,
+      "7": 0.176,
+      "8": 0.059
     },
     "8": {
       "1": 0.143,
@@ -210,24 +210,6 @@
     }
   },
   "history_60d": [
-    {
-      "date": "2026-09-21",
-      "state_id": 4,
-      "narrative_name": "Soft Landing",
-      "color": "green",
-      "spx": "\u2191",
-      "dxy": "\u2191",
-      "tnx": "\u2193"
-    },
-    {
-      "date": "2026-09-22",
-      "state_id": 6,
-      "narrative_name": "Stagflation / Hawkish Pain",
-      "color": "red",
-      "spx": "\u2193",
-      "dxy": "\u2191",
-      "tnx": "\u2191"
-    },
     {
       "date": "2026-09-23",
       "state_id": 6,
@@ -749,6 +731,24 @@
       "spx": "\u2191",
       "dxy": "\u2193",
       "tnx": "\u2193"
+    },
+    {
+      "date": "2026-12-14",
+      "state_id": 5,
+      "narrative_name": "Risk-Off / Flight to Quality",
+      "color": "red",
+      "spx": "\u2193",
+      "dxy": "\u2191",
+      "tnx": "\u2193"
+    },
+    {
+      "date": "2026-12-15",
+      "state_id": 8,
+      "narrative_name": "Inflation Resurgence",
+      "color": "amber",
+      "spx": "\u2193",
+      "dxy": "\u2193",
+      "tnx": "\u2191"
     }
   ]
 }
