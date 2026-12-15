@@ -98,3 +98,53 @@ def make_panel(n_tickers: int = 120, n_days: int = 600, seed: int = 7, end: str 
     panel = pd.concat(frames, ignore_index=True)
     panel["vwap"] = (panel["high"] + panel["low"] + panel["close"]) / 3.0  # typical-price stand-in
     return panel.sort_values(["ticker", "date"]).reset_index(drop=True)
+
+
+def make_etfs(n_days: int = 600, seed: int = 11, end: str = "2026-12-11") -> pd.DataFrame:
+    """Synthetic ETF tape (indices, sectors, styles, cross-asset) driven by the same market as make_market.
+
+    Bonds rally when stocks crash (flight to quality), credit follows stocks, the dollar leans against
+    commodities, and the VIX ETF bleeds in calm markets and spikes in the crisis stretch."""
+    from ..market import CROSS, INDICES, PAIR_LEGS, SECTORS, STYLE
+
+    mkt = make_market(n_days, seed, end)
+    m = mkt["market_ret"].to_numpy()
+    rng = np.random.default_rng(seed + 100)
+    z = lambda s=1.0: s * rng.standard_normal(n_days)  # noqa: E731
+    stress = np.clip(-m / 0.02, 0, None)                      # big down days
+    bonds = -0.15 * m + 0.004 * z() + 0.002 * stress           # flight to quality
+    comm = 0.0003 + 0.25 * m + 0.011 * z()
+    dollar = -0.25 * comm + 0.004 * z() + 0.002 * stress
+    small = 1.25 * m + 0.006 * z()
+    rets = {
+        "SPY": m, "RSP": 0.95 * m + 0.0025 * z(), "QQQ": 1.2 * m + 0.004 * z() + 0.0001, "QQQE": 1.1 * m + 0.004 * z(),
+        "DIA": 0.9 * m + 0.003 * z(), "IYT": 1.15 * m + 0.007 * z(), "IWM": small, "MDY": 1.1 * m + 0.004 * z(),
+        "TLT": 1.6 * bonds, "IEF": 0.7 * bonds, "HYG": 0.35 * m + 0.2 * bonds + 0.002 * z(), "LQD": 0.1 * m + 0.6 * bonds + 0.0015 * z(),
+        "GLD": 0.0002 + 0.4 * bonds - 0.3 * dollar + 0.008 * z(), "SLV": 1.5 * (0.4 * bonds + 0.01 * z()),
+        "USO": 1.6 * comm + 0.01 * z(), "DBC": comm, "UUP": dollar, "FXY": -0.8 * dollar + 0.5 * bonds + 0.004 * z(),
+        "VIXY": -0.004 - 3.5 * m + 0.02 * z(),
+    }
+    sector_beta = {"XLK": 1.25, "XLF": 1.1, "XLY": 1.2, "XLC": 1.1, "XLP": 0.55, "XLE": 0.9, "XLB": 1.0, "XLI": 1.05,
+                   "XLU": 0.45, "XLV": 0.7, "XLRE": 0.85}
+    for t, b in sector_beta.items():
+        rets[t] = b * m + 0.006 * z() + (0.5 * comm if t in ("XLE", "XLB") else 0) + (0.6 * bonds if t in ("XLU", "XLRE") else 0)
+    for t, (size, style) in STYLE.items():
+        b = {"Large": 1.0, "Mid": 1.1, "Small": 1.25}[size] * (1.1 if style == "Growth" else 0.92)
+        rets[t] = b * m + 0.004 * z() + (0.0001 if style == "Growth" else 0)
+    for t in PAIR_LEGS:
+        rets.setdefault(t, 1.3 * m + 0.012 * z())
+    dates = mkt["date"]
+    frames = []
+    names = {**INDICES, **SECTORS, **CROSS}
+    for t, r in rets.items():
+        start = {"SPY": 450, "VIXY": 60}.get(t, 40 + (hash(t) % 120))
+        close = start * np.exp(np.cumsum(r)) if t != "SPY" else mkt["close"].to_numpy()
+        noise = np.abs(rng.standard_normal(n_days)) * np.maximum(np.abs(r), 0.004)
+        open_ = close * np.exp(-r * 0.4)
+        frames.append(pd.DataFrame({"date": dates, "ticker": t, "open": open_, "high": np.maximum(open_, close) * np.exp(noise * 0.5),
+                                    "low": np.minimum(open_, close) * np.exp(-noise * 0.5), "close": close,
+                                    "volume": 1e6 * (5 + 20 * np.abs(r) / 0.01) * (30 if t == "SPY" else 1),
+                                    "name": names.get(t, t)}))
+    out = pd.concat(frames, ignore_index=True)
+    out["vwap"] = (out["high"] + out["low"] + out["close"]) / 3
+    return out

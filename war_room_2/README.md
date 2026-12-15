@@ -18,7 +18,7 @@ explains the research, the `wr2` package implements it, the tests check it, and 
 cd war_room_2
 pip install -r requirements-dev.txt
 streamlit run Home.py      # dashboard on demo data
-pytest -q                  # 69 tests, about 25 seconds (no network: Massive is faked)
+pytest -q                  # 82 tests, about 30 seconds (no network: Massive is faked)
 ```
 
 To deploy on Streamlit Community Cloud, create an app from this repo with branch `war-room-2` and main file
@@ -57,6 +57,10 @@ good, details and the stock list for 7 days. After that it is one call a day. Gr
 split-adjusted when fetched, so cached days fetched before a later split are rescaled from
 Massive's splits endpoint on load.
 
+**Market view for free:** the ETFs behind the Market and CMT pages (indices, sectors, styles, bonds, credit,
+gold, oil, the dollar, the yen, VIX futures) and the whole-market breadth come from the same grouped-bar pull,
+so they add no API calls.
+
 **Streamlit Cloud:** add `MASSIVE_API_KEY` to the app's secrets. Set `WR2_DATA = "demo"` there to
 force the demo market. If a pull fails, the app shows the demo market with a notice.
 
@@ -66,6 +70,8 @@ force the demo market. If a pull fails, the app shows the demo market with a not
 | --- | --- | --- |
 | Home | Regime strip and odds, playbook, funnel, setup board, top trade plan, model health | Parts III and V |
 | Universe | Screen parameters, screen funnel, sector mix, the universe table, downloads | Part V |
+| Market | Market view: weight of the evidence (12 checks), index tape, participation and intermarket ratios, whole-market breadth (A/D line, McClellan, % above 50/200-day, new highs/lows, 4% days), sector rotation, style box, cross-asset and stress tape, leadership pairs | Part III, CMT |
+| CMT | Dow theory, trend and momentum (KST, RSI, MACD), Murphy intermarket, Pring business-cycle stages, relative strength (RRG-style), seasonality, and the evidence for each CMT topic | CMT |
 | Regimes | Regime history, odds over time, detectors, playbook, what works where, transition matrix | Part III |
 | Signals | Lead/lag horizon map, feature catalogue, IC decay, indicator lag, growth types, Hurst, cross-asset | Parts I and II |
 | Models | Model ladder, purged walk-forward ridge vs composite, per-fold IC, coefficients, experiments | Part VI |
@@ -82,7 +88,7 @@ The sidebar regime selector is shared: pick a what-if regime and the funnel, boa
 war_room_2/
 ├── Home.py                  dashboard entry point
 ├── universe.toml            the universe screen parameters
-├── pages/                   8 more Streamlit pages
+├── pages/                   9 more Streamlit pages
 ├── wr2/
 │   ├── config.py            palette, signal families, regime playbook
 │   ├── data/
@@ -100,6 +106,7 @@ war_room_2/
 │   ├── models.py            rank composite, ridge, walk-forward ridge
 │   ├── pricing.py           Black-Scholes, CRR, Leisen-Reimer, HAR, vol cone
 │   ├── universe.py          universe parameters, screen, funnel, CLI
+│   ├── market.py            market view and CMT toolkit (breadth, evidence, RRG, KST, Dow, Murphy, Pring)
 │   ├── funnel.py            setups, conviction, grade caps, trade plans
 │   ├── state.py             builds everything once for the pages
 │   └── ui.py                theme, KPI tiles, chart styling

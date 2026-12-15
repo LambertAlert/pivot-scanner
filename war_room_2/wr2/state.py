@@ -35,6 +35,8 @@ class State:
     universe: ScreenResult | None = None
     notice: str = ""
     params: UniverseParams = field(default_factory=UniverseParams)
+    etfs: pd.DataFrame = field(default_factory=pd.DataFrame)       # market-view ETF bars (same pull)
+    breadth: pd.DataFrame = field(default_factory=pd.DataFrame)    # whole-market daily breadth
 
 
 def data_mode() -> str:
@@ -65,6 +67,7 @@ def load(params: UniverseParams | None = None, n_tickers: int = 120, n_days: int
         panel = full[full["ticker"].isin(set(res.tickers()))].reset_index(drop=True)
         market = demo.make_market(n_days=n_days)
         mode = "demo"
+    tape = res.tape
     if "sector" not in panel:
         panel["sector"] = "Unknown"
     panel["sector"] = panel["sector"].fillna("Unknown")
@@ -72,4 +75,5 @@ def load(params: UniverseParams | None = None, n_tickers: int = 120, n_days: int
     feat["fwd_5"] = forward_log_return(feat, 5)
     reg = regimes.run(market)
     return State(panel=panel, market=market, feat=feat, regime=reg, scaling=scaling.diagnose(panel),
-                 quality=quality.run_all(panel), mode=mode, universe=res, notice=notice, params=params)
+                 quality=quality.run_all(panel), mode=mode, universe=res, notice=notice, params=params,
+                 etfs=tape.etfs if tape else pd.DataFrame(), breadth=tape.breadth if tape else pd.DataFrame())

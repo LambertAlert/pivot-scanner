@@ -27,7 +27,11 @@ def fake_market(n_tickers: int = 30, n_days: int = 300):
     etf = spy.assign(ticker="XLK", close=spy["close"] / 3, open=spy["open"] / 3, high=spy["high"] / 3,
                      low=spy["low"] / 3, vwap=spy["vwap"] / 3)
     wt = panel[panel["ticker"] == panel["ticker"].iloc[0]].assign(ticker="ZZZW")  # a warrant: liquid but not a stock
-    allp = pd.concat([panel.drop(columns=["sector"]), spy, etf, wt], ignore_index=True)
+    from wr2.data.demo import make_etfs
+
+    tape = make_etfs(n_days=n_days)
+    tape = tape[~tape["ticker"].isin(["SPY", "XLK"])].drop(columns=["name"])
+    allp = pd.concat([panel.drop(columns=["sector"]), spy, etf, wt, tape], ignore_index=True)
     allp = allp[allp["date"] != pd.Timestamp(HOLIDAY)]
     return allp, panel
 

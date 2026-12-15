@@ -10,7 +10,8 @@ import streamlit as st  # noqa: E402
 from wr2 import config as C  # noqa: E402
 from wr2 import ui  # noqa: E402
 from wr2.features import FEATURE_META  # noqa: E402
-from wr2.features.cross_asset import demo_pair_board  # noqa: E402
+from wr2.features.cross_asset import pair_board  # noqa: E402
+from wr2.market import wide  # noqa: E402
 from wr2.features.transforms import ema_lag, lwma_lag, sma_lag  # noqa: E402
 from wr2.validation import ic_decay  # noqa: E402
 
@@ -71,6 +72,6 @@ with c2:
     st.plotly_chart(fig2, width="stretch")
 
 st.subheader("Cross-asset leadership (X)")
-st.dataframe(demo_pair_board(), hide_index=True, width="stretch",
+st.dataframe(pair_board(wide(s.etfs)), hide_index=True, width="stretch",
              column_config={"ratio_mom_20d": st.column_config.NumberColumn(format="%.3f"),
                             "ratio_mom_60d": st.column_config.NumberColumn(format="%.3f")})

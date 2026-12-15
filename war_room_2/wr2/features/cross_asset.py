@@ -43,3 +43,18 @@ def demo_pair_board(seed: int = 3, n: int = 260) -> pd.DataFrame:
             rows.append({"bucket": bucket, "pair": f"{a}/{b}", "ratio_mom_20d": m20, "ratio_mom_60d": m60,
                          "state": "LEADING" if m20 > 0 and m60 > 0 else "LAGGING" if m20 < 0 and m60 < 0 else "MIXED"})
     return pd.DataFrame(rows)
+
+
+def pair_board(closes: pd.DataFrame) -> pd.DataFrame:
+    """The War Room's leadership pairs from real ETF closes (a wide frame of dates x tickers)."""
+    rows = []
+    for bucket, pairs in LEADERSHIP_PAIRS.items():
+        for a, b in pairs:
+            if a not in closes or b not in closes:
+                continue
+            pa, pb = closes[a].dropna(), closes[b].dropna()
+            m20 = float(ratio_momentum(pa, pb, 20).iloc[-1])
+            m60 = float(ratio_momentum(pa, pb, 60).iloc[-1])
+            rows.append({"bucket": bucket, "pair": f"{a}/{b}", "ratio_mom_20d": m20, "ratio_mom_60d": m60,
+                         "state": "LEADING" if m20 > 0 and m60 > 0 else "LAGGING" if m20 < 0 and m60 < 0 else "MIXED"})
+    return pd.DataFrame(rows)

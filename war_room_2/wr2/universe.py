@@ -179,12 +179,20 @@ def screen_fields(panel: pd.DataFrame, avg_window: int = 20) -> pd.DataFrame:
 
 
 @dataclass
+class MarketTape:
+    """The market-view inputs that come free with the same pull: ETF bars and whole-market breadth."""
+    etfs: pd.DataFrame
+    breadth: pd.DataFrame
+
+
+@dataclass
 class ScreenResult:
     universe: pd.DataFrame
     funnel: list[tuple[str, int]]
     params: UniverseParams
     asof: str
     source: str
+    tape: MarketTape | None = None
 
     def tickers(self) -> list[str]:
         return self.universe["ticker"].tolist()
@@ -271,7 +279,10 @@ def build_demo(params: UniverseParams, n_tickers: int = 300, n_days: int | None 
                          "market_cap": flds.loc[sec.index, "close"].to_numpy() * rng.uniform(5e6, 5e8, len(sec))})
     stocks = pd.DataFrame({"ticker": sec.index, "type": "CS", "primary_exchange": "XNAS"})
     uni, funnel = screen(flds, params, stocks, caps)
-    res = ScreenResult(uni, funnel, params, str(pd.Timestamp(flds["last_date"].max()).date()), "demo")
+    from .market import breadth
+
+    tape = MarketTape(etfs=demo.make_etfs(n_days=n_days), breadth=breadth(panel))
+    res = ScreenResult(uni, funnel, params, str(pd.Timestamp(flds["last_date"].max()).date()), "demo", tape)
     return res, panel, market
 
 
@@ -305,7 +316,13 @@ def build_massive(params: UniverseParams, client=None, asof: date | None = None,
     keep = set(uni["ticker"])
     panel = full[full["ticker"].isin(keep)].merge(uni[["ticker", "sector"]], on="ticker", how="left")
     spy = full[full["ticker"] == "SPY"].copy()
-    return ScreenResult(uni, funnel, params, asof_s, "massive"), panel, spy
+    from .market import MARKET_ETFS, breadth
+
+    say("Market breadth", 0, 1)
+    stock_rows = full[full["ticker"].isin(set(stocks["ticker"]))]
+    tape = MarketTape(etfs=full[full["ticker"].isin(MARKET_ETFS)].copy(), breadth=breadth(stock_rows))
+    say("Market breadth", 1, 1)
+    return ScreenResult(uni, funnel, params, asof_s, "massive", tape), panel, spy
 
 
 def save(res: ScreenResult, out_dir: Path | str = DEFAULT_OUT) -> Path:

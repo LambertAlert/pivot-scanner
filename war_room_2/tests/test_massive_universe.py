@@ -125,6 +125,11 @@ def test_state_uses_massive_and_falls_back(tmp_path, monkeypatch):
     s = state.load(U.UniverseParams(min_history=200, history_sessions=260, min_avg_dollar_volume=0, min_avg_volume=0))
     assert s.mode == "massive" and not s.notice and len(s.universe.universe) > 10
     assert len(s.regime) == len(s.market)
+    from wr2 import market as MK
+    closes = MK.wide(s.etfs)
+    assert "ZZZW" not in closes and {"SPY", "DIA", "IYT", "TLT"} <= set(closes)
+    assert s.breadth["issues"].max() == 25                       # stocks only: no ETFs or the warrant in breadth
+    assert MK.weight_of_evidence(closes, s.breadth)["view"].iloc[-1] in {"RISK-ON", "MIXED", "RISK-OFF"}
     bad = FakeSession(fail_status=403)
     monkeypatch.setattr(M, "MassiveClient", lambda *a, **k: _Client(bad, tmp_path / "b"))
     s2 = state.load(U.UniverseParams())
