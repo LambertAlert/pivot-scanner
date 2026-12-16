@@ -241,11 +241,75 @@ else:
                                 "dates_down": st.column_config.TextColumn("breakdown dates", width="medium")})
     st.download_button("Download the 31-day counter (.csv)", view[cols31].to_csv(index=False),
                        f"movers_31d_{pd.Timestamp(asof).date()}.csv")
-grp = rep.groupby("industry").agg(names=("ticker", "nunique"), up=("up", "sum"), down=("down", "sum"),
-                                  repeaters=("total", lambda t: int((t >= 2).sum()))).reset_index()
-grp = grp[grp["repeaters"] > 0].sort_values(["repeaters", "up"], ascending=False).head(10)
-if not grp.empty:
-    st.markdown("**Industries with the most repeat movers** (31 days)")
+# Where the repeat movers come from: sector → industry
+SECTOR_PALETTE = ["#f5a524", "#57c4a6", "#7aa2f7", "#c8733a", "#bb9af7", "#e0af68", "#2ac3de", "#ef7d62", "#9ece6a",
+                  "#f7768e", "#a9b1d6", "#73daca", "#ff9e64", "#b4f9f8"]
+sector_color = {sct: SECTOR_PALETTE[i % len(SECTOR_PALETTE)] for i, sct in enumerate(sorted(members["sector"].dropna().unique()))}
+sector_color["Unknown"] = C.GREY
+rep_f = rep[rep["sector"].isin(secs31)] if secs31 else rep
+hits = max(min_hits, 1)
+
+
+def sunburst(g: pd.DataFrame, title: str) -> go.Figure:
+    sec_tot = g.groupby("sector").agg(names=("names", "sum"), moves=("moves", "sum")).reset_index()
+    total = int(sec_tot["names"].sum())
+    ids = ["root"] + sec_tot["sector"].tolist() + (g["sector"] + "/" + g["industry"]).tolist()
+    labels = [f"{total} names"] + sec_tot["sector"].tolist() + g["industry"].tolist()
+    parents = [""] + ["root"] * len(sec_tot) + g["sector"].tolist()
+    values = [total] + sec_tot["names"].tolist() + g["names"].tolist()
+    colors = [C.PANEL] + [sector_color.get(x, C.GREY) for x in sec_tot["sector"]] + [sector_color.get(x, C.GREY) for x in g["sector"]]
+    hover = ([title] + [f"{n} names · {m} moves" for n, m in zip(sec_tot["names"], sec_tot["moves"])]
+             + [f"{n} names · {m} moves<br>{t}" for n, m, t in zip(g["names"], g["moves"], g["tickers"])])
+    f = go.Figure(go.Sunburst(ids=ids, labels=labels, parents=parents, values=values, branchvalues="total",
+                              marker=dict(colors=colors, line=dict(color=C.BG, width=1.5)), customdata=hover,
+                              hovertemplate="<b>%{label}</b><br>%{customdata}<extra></extra>",
+                              insidetextorientation="radial", textfont=dict(size=11), maxdepth=3))
+    f.update_layout(title=dict(text=title, font=dict(color=C.AMBER, size=13), x=0.01), margin=dict(l=5, r=5, t=36, b=5))
+    return ui.style_fig(f, 430)
+
+
+hits_label = "any" if hits == 1 else f"{hits}+"
+st.markdown(f"**Which sectors and industries the repeat movers come from** ({hits_label} moves; inner ring sector, outer "
+            "ring industry, sized by number of names; hover for the tickers)")
+g_up, g_dn = MV.repeat_groups(rep_f, 1, hits), MV.repeat_groups(rep_f, -1, hits)
+sb1, sb2 = st.columns(2)
+with sb1:
+    if g_up.empty:
+        st.info(f"No names with {hits_label} breakouts.")
+    else:
+        st.plotly_chart(sunburst(g_up, f"▲ {hits_label} breakouts"), width="stretch")
+with sb2:
+    if g_dn.empty:
+        st.info(f"No names with {hits_label} breakdowns.")
+    else:
+        st.plotly_chart(sunburst(g_dn, f"▼ {hits_label} breakdowns"), width="stretch")
+
+# Head to head: repeat breakout names against repeat breakdown names, by sector and by industry
+lvl = st.radio("Compare by", ["sector", "industry"], horizontal=True, key="rep_level")
+cmp_ = pd.concat([g_up.groupby(lvl)["names"].sum().rename("up"), g_dn.groupby(lvl)["names"].sum().rename("down")], axis=1).fillna(0)
+if not cmp_.empty:
+    cmp_ = cmp_.astype(int).assign(net=lambda d: d["up"] - d["down"], act=lambda d: d["up"] + d["down"])
+    cmp_ = cmp_.sort_values("act", ascending=False).head(15).sort_values(["net", "up"])
+    lab = cmp_.index.tolist()
+    fig = go.Figure()
+    fig.add_trace(go.Bar(y=lab, x=-cmp_["down"], orientation="h", marker_color=C.SHORT, name="repeat breakdowns",
+                         text=[str(v) if v else "" for v in cmp_["down"]], textposition="outside",
+                         hovertemplate="%{y}: %{text} names with repeat breakdowns<extra></extra>"))
+    fig.add_trace(go.Bar(y=lab, x=cmp_["up"], orientation="h", marker_color=C.LONG, name="repeat breakouts",
+                         text=[str(v) if v else "" for v in cmp_["up"]], textposition="outside",
+                         hovertemplate="%{y}: %{text} names with repeat breakouts<extra></extra>"))
+    fig.add_trace(go.Scatter(y=lab, x=cmp_["net"], mode="markers", marker=dict(color=C.AMBER, size=9, symbol="diamond"),
+                             name="net", hovertemplate="%{y}: net %{x:+d}<extra></extra>"))
+    lim = max(1, int(cmp_[["up", "down"]].to_numpy().max())) * 1.3
+    fig.update_layout(barmode="overlay", legend=dict(orientation="h", y=1.1, x=0))
+    fig.update_xaxes(range=[-lim, lim], zeroline=True, zerolinecolor=C.MUTED, title="← repeat breakdowns · repeat breakouts → (names)")
+    st.plotly_chart(ui.style_fig(fig, 80 + 30 * len(cmp_)), width="stretch")
+    st.caption("Leaders sit at the top (most net repeat breakouts), laggards at the bottom. The amber diamond is the net.")
+
+with st.expander("Industry table"):
+    grp = rep_f.groupby(["sector", "industry"]).agg(names=("ticker", "nunique"), up=("up", "sum"), down=("down", "sum"),
+                                                     repeaters=("total", lambda t: int((t >= 2).sum()))).reset_index()
+    grp = grp[grp["repeaters"] > 0].sort_values(["repeaters", "up"], ascending=False)
     st.dataframe(grp, hide_index=True, width="stretch",
                  column_config={"names": st.column_config.NumberColumn("names that moved"),
                                 "up": st.column_config.NumberColumn("▲ breakouts"),

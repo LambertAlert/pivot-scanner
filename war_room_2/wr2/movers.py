@@ -134,3 +134,25 @@ def repeat_counts(moves: pd.DataFrame, end: pd.Timestamp | None = None, days: in
     out["sessions"] = int(m["date"].nunique())
     out = out.reset_index().sort_values(["total", "net", "last"], ascending=[False, False, False])
     return out[cols]
+
+
+def repeat_groups(rep: pd.DataFrame, side: int, min_hits: int = 2, k: int = 6) -> pd.DataFrame:
+    """Which sectors and industries the repeat movers come from.
+
+    `rep` is repeat_counts output joined to sector and industry. Keeps names with at least `min_hits` moves on `side`
+    (+1 breakouts, -1 breakdowns) and returns one row per sector/industry: names, moves, the top `k` tickers."""
+    col = "up" if side == 1 else "down"
+    r = rep[rep[col] >= min_hits].copy()
+    cols = ["sector", "industry", "names", "moves", "tickers"]
+    if r.empty:
+        return pd.DataFrame(columns=cols)
+    r[["sector", "industry"]] = r[["sector", "industry"]].fillna("Unknown")
+    r = r.sort_values(col, ascending=False)
+    g = r.groupby(["sector", "industry"], sort=False)
+    out = pd.DataFrame({
+        "names": g["ticker"].nunique(),
+        "moves": g[col].sum(),
+        "tickers": g.apply(lambda d: ", ".join(f"{t} ({n})" for t, n in zip(d["ticker"].head(k), d[col].head(k)))
+                           + (f" +{len(d) - k}" if len(d) > k else ""), include_groups=False),
+    }).reset_index()
+    return out.sort_values(["names", "moves"], ascending=False)[cols]

@@ -88,3 +88,15 @@ def test_31_day_counter():
     # rolling back drops the Dec 10 move and the Oct 5 move stays outside
     back = MV.repeat_counts(mv, end=pd.Timestamp("2026-12-05")).set_index("ticker")
     assert back.loc["REP", "up"] == 2 and back.loc["DN", "down"] == 2
+
+
+def test_repeat_groups():
+    rep = pd.DataFrame({"ticker": ["A", "B", "C", "D", "E"], "up": [3, 2, 1, 0, 2], "down": [0, 1, 2, 3, 0],
+                        "sector": ["Tech", "Tech", "Tech", "Energy", None], "industry": ["Semis", "Semis", "Software", "Oil", None]})
+    up = MV.repeat_groups(rep, 1).set_index("industry")
+    assert up.loc["Semis", ["names", "moves"]].tolist() == [2, 5] and up.loc["Semis", "tickers"] == "A (3), B (2)"
+    assert "Unknown" in up.index and "Software" not in up.index
+    dn = MV.repeat_groups(rep, -1).set_index("industry")
+    assert set(dn.index) == {"Software", "Oil"}
+    assert len(MV.repeat_groups(rep, 1, min_hits=1)) == 3
+    assert MV.repeat_groups(rep, 1, min_hits=9).empty
