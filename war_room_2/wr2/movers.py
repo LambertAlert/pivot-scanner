@@ -156,3 +156,35 @@ def repeat_groups(rep: pd.DataFrame, side: int, min_hits: int = 2, k: int = 6) -
                            + (f" +{len(d) - k}" if len(d) > k else ""), include_groups=False),
     }).reset_index()
     return out.sort_values(["names", "moves"], ascending=False)[cols]
+
+
+EMA_SPANS = (10, 21, 50)
+
+
+def ema_frames(panel: pd.DataFrame, spans: tuple[int, ...] = EMA_SPANS) -> tuple[pd.DataFrame, dict[int, pd.DataFrame]]:
+    """Wide closes (date × ticker) and an EMA frame per span (NaN until `span` closes exist)."""
+    closes = panel.pivot_table(index="date", columns="ticker", values="close").sort_index()
+    return closes, {n: closes.ewm(span=n, adjust=False, min_periods=n).mean() for n in spans}
+
+
+def ema_status(closes: pd.DataFrame, emas: dict[int, pd.DataFrame], end: pd.Timestamp) -> pd.DataFrame:
+    """Per ticker at `end`: above_{n} (bool, NaN if no EMA yet) and dist_{n} (% from the EMA)."""
+    c = closes.loc[:pd.Timestamp(end)].iloc[-1]
+    out = pd.DataFrame(index=closes.columns)
+    for n, e in emas.items():
+        ev = e.loc[:pd.Timestamp(end)].iloc[-1]
+        out[f"above_{n}"] = (c > ev).where(ev.notna())
+        out[f"dist_{n}"] = 100 * (c / ev - 1)
+    return out
+
+
+def pct_above(closes: pd.DataFrame, emas: dict[int, pd.DataFrame], tickers, start=None, end=None) -> pd.DataFrame:
+    """Share (%) of `tickers` closing above each EMA, per session from `start` to `end` (names without an EMA yet are skipped)."""
+    t = [x for x in tickers if x in closes.columns]
+    c = closes.loc[start:end, t]
+    out = pd.DataFrame(index=c.index)
+    for n, e in emas.items():
+        ev = e.loc[start:end, t]
+        above = (c > ev).where(ev.notna())
+        out[f"ema_{n}"] = 100 * above.sum(axis=1) / above.notna().sum(axis=1).replace(0, np.nan)
+    return out

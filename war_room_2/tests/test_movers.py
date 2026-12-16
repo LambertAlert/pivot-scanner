@@ -100,3 +100,20 @@ def test_repeat_groups():
     assert set(dn.index) == {"Software", "Oil"}
     assert len(MV.repeat_groups(rep, 1, min_hits=1)) == 3
     assert MV.repeat_groups(rep, 1, min_hits=9).empty
+
+
+def test_ema_status_and_pct_above():
+    d = pd.bdate_range("2026-09-01", periods=80)
+    up = [10 + 0.1 * i for i in range(80)]
+    dn = [20 - 0.1 * i for i in range(80)]
+    p = pd.DataFrame({"date": list(d) * 2, "ticker": ["UP"] * 80 + ["DN"] * 80, "close": up + dn})
+    closes, emas = MV.ema_frames(p)
+    st_ = MV.ema_status(closes, emas, d[-1])
+    assert st_.loc["UP", ["above_10", "above_21", "above_50"]].tolist() == [True, True, True]
+    assert st_.loc["DN", ["above_10", "above_21", "above_50"]].tolist() == [False, False, False]
+    assert st_.loc["UP", "dist_21"] > 0 > st_.loc["DN", "dist_21"]
+    early = MV.ema_status(closes, emas, d[30])          # 31 closes: no 50-day EMA yet
+    assert pd.isna(early.loc["UP", "above_50"]) and early.loc["UP", "above_21"] == True  # noqa: E712
+    h = MV.pct_above(closes, emas, ["UP", "DN", "MISSING"], d[60], d[-1])
+    assert (h["ema_21"] == 50).all() and len(h) == 20
+    assert MV.pct_above(closes, emas, ["UP"], d[60], d[-1])["ema_50"].eq(100).all()

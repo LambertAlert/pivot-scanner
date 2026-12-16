@@ -22,6 +22,11 @@ def _moves(_panel: pd.DataFrame, key: str) -> pd.DataFrame:
     return MV.daily_moves(_panel)
 
 
+@st.cache_data(show_spinner=False)
+def _emas(_panel: pd.DataFrame, key: str):
+    return MV.ema_frames(_panel)
+
+
 key = f"{s.mode}-{s.universe.asof if s.universe else ''}-{hash(tuple(sorted(s.panel['ticker'].unique())))}"
 mv = _moves(s.panel, key)
 members = s.panel.groupby("ticker")[["sector", "industry"]].first().reset_index()
@@ -224,8 +229,20 @@ if which == "Breakdowns":
     view = view.sort_values(["down", "last"], ascending=[False, False])
 elif which == "Breakouts":
     view = view.sort_values(["up", "last"], ascending=[False, False])
-cols31 = [c for c in ["ticker", "name", "up", "down", "net", "last_move", "last_chg", "window_chg", "sector", "industry",
-                      "rs_rating", "dates_up", "dates_down"] if c in view]
+closes_w, emas_w = _emas(s.panel, key)
+ema_now = MV.ema_status(closes_w, emas_w, asof)
+
+
+def ema_marks(t: str) -> str:
+    if t not in ema_now.index:
+        return ""
+    r = ema_now.loc[t]
+    return "  ".join(f"{n}{'·' if pd.isna(r[f'above_{n}']) else ('✓' if bool(r[f'above_{n}']) else '✗')}" for n in MV.EMA_SPANS)
+
+
+view = view.assign(emas=view["ticker"].map(ema_marks), dist_21=view["ticker"].map(ema_now["dist_21"]))
+cols31 = [c for c in ["ticker", "name", "up", "down", "net", "last_move", "last_chg", "window_chg", "emas", "dist_21",
+                      "sector", "industry", "rs_rating", "dates_up", "dates_down"] if c in view]
 if view.empty:
     st.info("No names match. Try 'any move' or widen the filters.")
 else:
@@ -236,18 +253,76 @@ else:
                                 "last_move": st.column_config.TextColumn("last move"),
                                 "last_chg": st.column_config.NumberColumn("last move %", format="%+.1f%%"),
                                 "window_chg": st.column_config.NumberColumn("31-day % change", format="%+.1f%%"),
+                                "emas": st.column_config.TextColumn("above EMA 10 · 21 · 50", help="✓ close above the EMA, ✗ below"),
+                                "dist_21": st.column_config.NumberColumn("vs 21 EMA", format="%+.1f%%"),
                                 "rs_rating": st.column_config.ProgressColumn("RS", min_value=1, max_value=99, format="%d"),
                                 "dates_up": st.column_config.TextColumn("breakout dates", width="medium"),
                                 "dates_down": st.column_config.TextColumn("breakdown dates", width="medium")})
     st.download_button("Download the 31-day counter (.csv)", view[cols31].to_csv(index=False),
                        f"movers_31d_{pd.Timestamp(asof).date()}.csv")
+# EMA health of the repeat movers
+rep_f = rep[rep["sector"].isin(secs31)] if secs31 else rep
+hits = max(min_hits, 1)
+hits_label = "any" if hits == 1 else f"{hits}+"
+sets = {f"{hits_label} breakouts": rep_f.loc[rep_f["up"] >= hits, "ticker"].tolist(),
+        f"{hits_label} breakdowns": rep_f.loc[rep_f["down"] >= hits, "ticker"].tolist(),
+        "whole universe": members["ticker"].tolist()}
+SET_COLOR = {0: C.LONG, 1: C.SHORT, 2: C.GREY}
+st.markdown(f"**Above the 10, 21 and 50-day EMA** (as of {day_s}; the repeat names against the whole universe)")
+
+
+def pct_now(tickers: list[str]) -> dict[int, float]:
+    st_ = ema_now.reindex(tickers)
+    return {n: 100 * st_[f"above_{n}"].dropna().astype(bool).mean() if st_[f"above_{n}"].notna().any() else np.nan
+            for n in MV.EMA_SPANS}
+
+
+now = {k: pct_now(v) for k, v in sets.items()}
+tiles = []
+for n in MV.EMA_SPANS:
+    a, b, u = (now[k][n] for k in sets)
+    fmt = (lambda v: "—" if pd.isna(v) else f"{v:.0f}%")
+    tiles.append((f"Above {n}-day EMA", f"{fmt(a)} ▲ · {fmt(b)} ▼", f"repeat breakouts · breakdowns; universe {fmt(u)}"))
+ui.kpi_row(tiles)
+e1, e2 = st.columns([2, 3])
+with e1:
+    fig = go.Figure()
+    for i, (k, v) in enumerate(now.items()):
+        fig.add_trace(go.Bar(y=[f"{n} EMA" for n in MV.EMA_SPANS], x=[v[n] for n in MV.EMA_SPANS], orientation="h",
+                             name=f"{k} ({len(sets[k])})",
+                             marker_color=SET_COLOR[i], text=[("" if pd.isna(v[n]) else f"{v[n]:.0f}%") for n in MV.EMA_SPANS],
+                             textposition="outside", hovertemplate="%{y}: %{x:.0f}% above<extra>" + k + "</extra>"))
+    fig.add_vline(x=50, line_dash="dot", line_color=C.MUTED)
+    fig.update_layout(barmode="group")
+    fig.update_xaxes(range=[0, 112], title="% of names above")
+    fig.update_yaxes(autorange="reversed")
+    ui.style_fig(fig, 360).update_layout(legend=dict(orientation="h", y=-0.22, x=0, yanchor="top"), margin=dict(b=70))
+    st.plotly_chart(fig, width="stretch")
+with e2:
+    start_ts = pd.Timestamp(asof) - pd.Timedelta(days=30)
+    fig = make_subplots(rows=1, cols=2, shared_yaxes=True, subplot_titles=list(sets)[:2], horizontal_spacing=0.04)
+    dash = {10: "dot", 21: "dash", 50: "solid"}
+    for j, k in enumerate(list(sets)[:2]):
+        h = MV.pct_above(closes_w, emas_w, sets[k], start_ts, asof)
+        for n in MV.EMA_SPANS:
+            fig.add_trace(go.Scatter(x=h.index, y=h[f"ema_{n}"], name=f"{n} EMA", showlegend=j == 0,
+                                     line=dict(color=SET_COLOR[j], dash=dash[n], width=2 if n == 21 else 1.5),
+                                     hovertemplate=f"{n} EMA" + ": %{y:.0f}%<extra></extra>"), 1, j + 1)
+    fig.add_hline(y=50, line_dash="dot", line_color=C.MUTED)
+    fig.update_yaxes(range=[0, 100], title_text="% above", row=1, col=1)
+    fig.update_xaxes(nticks=5)
+    fig.update_annotations(font_color=C.AMBER, font_size=12)
+    ui.style_fig(fig, 360).update_layout(legend=dict(orientation="h", y=-0.2, x=0, yanchor="top"), margin=dict(b=80, t=40))
+    st.plotly_chart(fig, width="stretch")
+st.caption("Right: the same shares day by day across the 31-day window, for today's repeat names (dotted 10, dashed 21, "
+           "solid 50). Repeat breakouts holding above the 21 EMA are still being bought; repeat breakdowns back above it "
+           "may be basing.")
+
 # Where the repeat movers come from: sector → industry
 SECTOR_PALETTE = ["#f5a524", "#57c4a6", "#7aa2f7", "#c8733a", "#bb9af7", "#e0af68", "#2ac3de", "#ef7d62", "#9ece6a",
                   "#f7768e", "#a9b1d6", "#73daca", "#ff9e64", "#b4f9f8"]
 sector_color = {sct: SECTOR_PALETTE[i % len(SECTOR_PALETTE)] for i, sct in enumerate(sorted(members["sector"].dropna().unique()))}
 sector_color["Unknown"] = C.GREY
-rep_f = rep[rep["sector"].isin(secs31)] if secs31 else rep
-hits = max(min_hits, 1)
 
 
 def sunburst(g: pd.DataFrame, title: str) -> go.Figure:
@@ -268,7 +343,6 @@ def sunburst(g: pd.DataFrame, title: str) -> go.Figure:
     return ui.style_fig(f, 430)
 
 
-hits_label = "any" if hits == 1 else f"{hits}+"
 st.markdown(f"**Which sectors and industries the repeat movers come from** ({hits_label} moves; inner ring sector, outer "
             "ring industry, sized by number of names; hover for the tickers)")
 g_up, g_dn = MV.repeat_groups(rep_f, 1, hits), MV.repeat_groups(rep_f, -1, hits)
