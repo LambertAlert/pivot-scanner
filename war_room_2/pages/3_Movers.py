@@ -1,0 +1,185 @@
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+import numpy as np  # noqa: E402
+import pandas as pd  # noqa: E402
+import plotly.graph_objects as go  # noqa: E402
+import streamlit as st  # noqa: E402
+from plotly.subplots import make_subplots  # noqa: E402
+
+from wr2 import config as C  # noqa: E402
+from wr2 import movers as MV  # noqa: E402
+from wr2 import ui  # noqa: E402
+
+s = ui.setup_page("4% movers", "Breakouts (up 4%+ on rising volume) against breakdowns (down 4%+ on rising volume), by sector "
+                               "and industry, with the names behind every count.")
+
+
+@st.cache_data(show_spinner=False)
+def _moves(_panel: pd.DataFrame, key: str) -> pd.DataFrame:
+    return MV.daily_moves(_panel)
+
+
+key = f"{s.mode}-{s.universe.asof if s.universe else ''}-{hash(tuple(sorted(s.panel['ticker'].unique())))}"
+mv = _moves(s.panel, key)
+members = s.panel.groupby("ticker")[["sector", "industry"]].first().reset_index()
+uni = s.universe.universe.set_index("ticker") if s.universe is not None else pd.DataFrame()
+days = MV.sessions(mv)
+
+# ── Controls ─────────────────────────────────────────────────────────────────
+c1, c2, c3, c4, c5 = st.columns([1.2, 1.4, 1.2, 1, 1])
+thr = c1.slider("Move threshold (%)", 3.0, 10.0, 4.0, 0.5) / 100
+window = c2.radio("Window", [1, 5, 10], format_func=lambda n: "Last session" if n == 1 else f"Last {n} sessions", horizontal=True)
+asof = c3.selectbox("As of", list(reversed(days[-30:])), format_func=lambda d: pd.Timestamp(d).strftime("%a %b %d, %Y"))
+need_vol = c4.checkbox("Volume up", True, help="Stockbee's rule: volume above the prior day. Untick to count every 4% close.")
+min_vol = c5.number_input("Min volume (K shares)", 0, 10_000, 100, 50) * 1_000
+
+ev = MV.events(mv, asof, window, thr, need_vol, min_vol)
+ev = ev.merge(members, on="ticker", how="left", suffixes=("_x", ""))
+ev = ev.drop(columns=[c for c in ev.columns if c.endswith("_x")])
+tot = MV.totals(mv[mv["date"] <= asof], thr, need_vol, min_vol)
+n_up, n_dn = int((ev["side"] == 1).sum()), int((ev["side"] == -1).sum())
+day_s = pd.Timestamp(asof).strftime("%b %d")
+label = f"on {day_s}" if window == 1 else f"in the {window} sessions to {day_s}"
+pct = f"{thr * 100:g}%"
+
+# ── 1 · The count ────────────────────────────────────────────────────────────
+r5, r10 = tot["ratio_5d"].iloc[-1], tot["ratio_10d"].iloc[-1]
+ui.kpi_row([
+    (f"+{pct} breakouts", str(n_up), label),
+    (f"−{pct} breakdowns", str(n_dn), label),
+    ("Net", f"{n_up - n_dn:+d}", f"of {len(members):,} names in the universe"),
+    ("5-day ratio", f"{r5:.2f}" if pd.notna(r5) else "—", "breakouts ÷ breakdowns"),
+    ("10-day ratio", f"{r10:.2f}" if pd.notna(r10) else "—", "Stockbee: above 2 strong, below 0.5 weak"),
+])
+fig = make_subplots(rows=2, cols=1, shared_xaxes=True, row_heights=[0.65, 0.35], vertical_spacing=0.06,
+                    subplot_titles=[f"Daily +{pct} and −{pct} movers", "10-day ratio"])
+fig.add_trace(go.Bar(x=tot.index, y=tot["up"], marker_color=C.LONG, name="breakouts"), 1, 1)
+fig.add_trace(go.Bar(x=tot.index, y=-tot["down"], marker_color=C.SHORT, name="breakdowns"), 1, 1)
+fig.add_trace(go.Scatter(x=tot.index, y=tot["ratio_10d"], line=dict(color=C.AMBER, width=1.8), name="10-day ratio"), 2, 1)
+for y in (0.5, 2):
+    fig.add_hline(y=y, line_dash="dot", line_color=C.GREY, row=2, col=1)
+fig.update_layout(barmode="relative", showlegend=False)
+fig.update_annotations(font_color=C.AMBER, font_size=12, x=0, xanchor="left")
+st.plotly_chart(ui.style_fig(fig, 380), width="stretch")
+st.caption(f"Counted across your screened universe ({len(members):,} names, {s.mode} data). Loosen the price or liquidity "
+           "filters on the Universe page to count more of the market.")
+
+
+def names_list(df: pd.DataFrame, side: int, k: int = 8) -> str:
+    d = df[df["side"] == side].sort_values("chg", ascending=side < 0)
+    t = d.drop_duplicates("ticker")["ticker"].tolist()
+    return ", ".join(t[:k]) + (f" +{len(t) - k}" if len(t) > k else "")
+
+
+def diverging(tab: pd.DataFrame, col: str, height: int) -> go.Figure:
+    t = tab.iloc[::-1]
+    f = go.Figure()
+    f.add_trace(go.Bar(y=t[col], x=-t["down"], orientation="h", marker_color=C.SHORT, name="breakdowns",
+                       text=[str(v) if v else "" for v in t["down"]], textposition="outside",
+                       hovertemplate="%{y}: %{text} breakdowns<extra></extra>"))
+    f.add_trace(go.Bar(y=t[col], x=t["up"], orientation="h", marker_color=C.LONG, name="breakouts",
+                       text=[str(v) if v else "" for v in t["up"]], textposition="outside",
+                       hovertemplate="%{y}: %{text} breakouts<extra></extra>"))
+    lim = max(1, int(max(t["up"].max(), t["down"].max()))) * 1.25
+    f.update_layout(barmode="relative", showlegend=False)
+    f.update_xaxes(range=[-lim, lim], zeroline=True, zerolinecolor=C.MUTED, title="← breakdowns · breakouts →")
+    return ui.style_fig(f, height)
+
+
+TABLE_CFG = {
+    "members": st.column_config.NumberColumn("names", format="%d"),
+    "up": st.column_config.NumberColumn("▲ breakouts", format="%d"),
+    "down": st.column_config.NumberColumn("▼ breakdowns", format="%d"),
+    "net": st.column_config.NumberColumn("net", format="%+d"),
+    "ratio": st.column_config.TextColumn("up ÷ down"),
+    "pct_moving": st.column_config.ProgressColumn("% of group moving", min_value=0, max_value=100, format="%.0f%%"),
+    "net_pct": st.column_config.NumberColumn("net % of group", format="%+.0f%%"),
+    "breakout names": st.column_config.TextColumn(width="medium"),
+    "breakdown names": st.column_config.TextColumn(width="medium"),
+}
+
+# ── 2 · By sector ────────────────────────────────────────────────────────────
+st.subheader("2 · By sector")
+sec = MV.by_group(ev, members, "sector")
+sec["ratio"] = [f"{r:.2f}" if pd.notna(r) else ("all up" if u else "—") for r, u in zip(sec["ratio"], sec["up"])]
+sec["breakout names"] = [names_list(ev[ev["sector"] == g], 1) for g in sec["sector"]]
+sec["breakdown names"] = [names_list(ev[ev["sector"] == g], -1) for g in sec["sector"]]
+left, right = st.columns([2, 3])
+with left:
+    st.plotly_chart(diverging(sec, "sector", 60 + 34 * len(sec)), width="stretch")
+with right:
+    st.dataframe(sec[["sector", "members", "up", "down", "net", "ratio", "pct_moving", "breakout names", "breakdown names"]],
+                 hide_index=True, width="stretch", column_config=TABLE_CFG, height=min(60 + 35 * len(sec), 520))
+hist = MV.net_history(mv[mv["date"] <= asof], members, "sector", 15, thr, need_vol, min_vol).reindex(sec["sector"])
+lim = max(1, int(np.abs(hist.to_numpy()).max()))
+fig = go.Figure(go.Heatmap(z=hist.to_numpy(), x=[pd.Timestamp(d).strftime("%b %d") for d in hist.columns], y=hist.index,
+                           zmin=-lim, zmax=lim, colorscale=[[0, C.SHORT], [0.5, "#1d1d26"], [1, C.LONG]],
+                           text=hist.to_numpy(), texttemplate="%{text:+d}", colorbar=dict(title="net", thickness=10)))
+fig.update_yaxes(autorange="reversed")
+st.markdown("**Net movers by sector, session by session** (breakouts minus breakdowns)")
+st.plotly_chart(ui.style_fig(fig, 60 + 30 * len(hist)), width="stretch")
+
+# ── 3 · By industry ──────────────────────────────────────────────────────────
+st.subheader("3 · By industry (sub-sector)")
+pick_sec = st.selectbox("Sector", ["All sectors"] + sec["sector"].tolist())
+mem_i = members if pick_sec == "All sectors" else members[members["sector"] == pick_sec]
+ev_i = ev if pick_sec == "All sectors" else ev[ev["sector"] == pick_sec]
+ind = MV.by_group(ev_i, mem_i, "industry")
+ind = ind.merge(mem_i.groupby("industry")["sector"].agg(lambda x: x.mode().iat[0]).rename("sector"), on="industry", how="left")
+active = ind[(ind["up"] + ind["down"]) > 0]
+if active.empty:
+    st.info(f"No {pct} movers in {pick_sec.lower()} {label}.")
+else:
+    top_active = active.assign(act=active["up"] + active["down"]).sort_values(["act", "net"], ascending=False).head(25)
+    top_active = top_active.sort_values(["net", "up"], ascending=False)
+    top_active["breakout names"] = [names_list(ev_i[ev_i["industry"] == g], 1) for g in top_active["industry"]]
+    top_active["breakdown names"] = [names_list(ev_i[ev_i["industry"] == g], -1) for g in top_active["industry"]]
+    left, right = st.columns([2, 3])
+    with left:
+        st.plotly_chart(diverging(top_active, "industry", 60 + 30 * len(top_active)), width="stretch")
+    with right:
+        st.dataframe(top_active[["industry", "sector", "members", "up", "down", "net", "pct_moving", "breakout names",
+                                 "breakdown names"]], hide_index=True, width="stretch", column_config=TABLE_CFG,
+                     height=min(60 + 35 * len(top_active), 720))
+    st.caption(f"The {len(top_active)} most active of {len(ind)} industries. A cluster of breakouts in one industry, "
+               "with few breakdowns, is the group move Stockbee looks for.")
+
+# ── 4 · The names ────────────────────────────────────────────────────────────
+st.subheader("4 · The names")
+n1, n2, n3 = st.columns([1, 2, 2])
+side = n1.radio("Show", ["Both", "Breakouts", "Breakdowns"], horizontal=False)
+secs = n2.multiselect("Sectors", sorted(ev["sector"].dropna().unique()), placeholder="All sectors")
+inds_avail = sorted(ev[ev["sector"].isin(secs)]["industry"].dropna().unique()) if secs else sorted(ev["industry"].dropna().unique())
+inds = n3.multiselect("Industries", inds_avail, placeholder="All industries")
+names = ev.copy()
+if side != "Both":
+    names = names[names["side"] == (1 if side == "Breakouts" else -1)]
+if secs:
+    names = names[names["sector"].isin(secs)]
+if inds:
+    names = names[names["industry"].isin(inds)]
+if not uni.empty:
+    for col in ("name", "rs_rating", "off_52w_high"):
+        if col in uni:
+            names[col] = names["ticker"].map(uni[col])
+names["move"] = np.where(names["side"] == 1, "▲ breakout", "▼ breakdown")
+names["chg"] = 100 * names["chg"]
+if "off_52w_high" in names:
+    names["off_52w_high"] = 100 * names["off_52w_high"]
+cols = [c for c in ["date", "ticker", "name", "move", "chg", "sector", "industry", "close", "vol_vs_prev", "rvol_50",
+                    "dollar_volume", "rs_rating", "off_52w_high"] if c in names]
+st.dataframe(names[cols].sort_values(["date", "chg"], ascending=[False, False]), hide_index=True, width="stretch",
+             height=min(60 + 35 * len(names), 640),
+             column_config={"date": st.column_config.DateColumn(format="MMM DD"),
+                            "chg": st.column_config.NumberColumn("% change", format="%+.1f%%"),
+                            "close": st.column_config.NumberColumn(format="$%.2f"),
+                            "vol_vs_prev": st.column_config.NumberColumn("vol ÷ prior day", format="%.1fx"),
+                            "rvol_50": st.column_config.NumberColumn("RVOL 50", format="%.1fx"),
+                            "dollar_volume": st.column_config.NumberColumn("$ volume", format="$%,.0f"),
+                            "rs_rating": st.column_config.ProgressColumn("RS", min_value=1, max_value=99, format="%d"),
+                            "off_52w_high": st.column_config.NumberColumn("vs 52w high", format="%.1f%%")})
+st.download_button("Download these names (.csv)", names[cols].to_csv(index=False), f"movers_{pd.Timestamp(asof).date()}.csv")
+st.caption(f"{len(names)} moves shown. In a multi-session window a name appears once for each day it moved.")

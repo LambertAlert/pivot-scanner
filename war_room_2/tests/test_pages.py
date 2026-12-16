@@ -16,7 +16,7 @@ def test_page_renders(page):
 
 
 @pytest.mark.parametrize("regime", ["GOLDILOCKS", "CORRECTION", "CRISIS"])
-@pytest.mark.parametrize("page", ["Home.py", "pages/7_Tickers.py"])
+@pytest.mark.parametrize("page", ["Home.py", "pages/8_Tickers.py"])
 def test_regime_what_if(page, regime):
     at = AppTest.from_file(str(ROOT / page), default_timeout=300)
     at.session_state["regime"] = regime

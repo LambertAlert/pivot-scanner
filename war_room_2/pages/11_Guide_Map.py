@@ -31,6 +31,7 @@ MAP = [
     ("III", "Participation, sector rotation, style, stress", "Market", "Sections 2-8", "wr2.market"),
     ("III", "Best improving sectors and sub-sectors", "Rotation", "Sections 1-5", "wr2.rotation.etf_board"),
     ("III", "Industry groups from the universe", "Rotation", "Section 6", "wr2.rotation.industry_board"),
+    ("III", "4% breakouts vs breakdowns by sector and industry (Stockbee)", "4% movers", "Sections 1-4", "wr2.movers"),
     ("CMT", "Dow theory", "CMT", "Dow theory", "wr2.market.dow_theory"),
     ("CMT", "Trend and momentum (KST, RSI, MACD)", "CMT", "Trend and momentum", "wr2.market.kst, rsi, macd"),
     ("CMT", "Intermarket (Murphy)", "CMT", "Intermarket", "wr2.market.murphy"),

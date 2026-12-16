@@ -158,6 +158,7 @@ fig.add_trace(go.Bar(x=b2.index, y=-b2["new_lows"], marker_color=C.SHORT, name="
 fig.update_layout(barmode="relative")
 fig.update_annotations(font_size=12, font_color=C.AMBER, x=0, xanchor="left")
 st.plotly_chart(ui.style_fig(fig, 760), width="stretch")
+ui.page_link("pages/3_Movers.py", "Open 4% movers by sector and industry, with the names →")
 st.caption(f"Breadth counts every name in {src}. A rising A/D line with SPY confirms the advance; SPY at highs with a "
            "falling A/D line is the classic narrowing warning.")
 

@@ -98,7 +98,7 @@ else:
         ("Target", f"{top['target']:.2f}", f"{abs(top['target'] - top['entry']) / r_risk:.1f}R"),
         ("Shares", f"{int(top['shares']):,}", "0.5% risk x blended size"),
     ])
-    ui.page_link("pages/7_Tickers.py", "Open in Tickers →")
+    ui.page_link("pages/8_Tickers.py", "Open in Tickers →")
 
 # ── Model health ─────────────────────────────────────────────────────────────
 st.subheader("Model health")

@@ -73,6 +73,8 @@ def card_grid(blocks: list[str], per_row: int = 3) -> None:
 
 card_grid(cards)
 
+ui.page_link("pages/3_Movers.py", "See which groups are throwing 4% breakouts and breakdowns →")
+
 # ── 2 · Strength vs improvement ──────────────────────────────────────────────
 st.subheader("2 · Strength against improvement")
 left, right = st.columns([3, 2])

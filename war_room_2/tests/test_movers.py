@@ -1,0 +1,64 @@
+"""4% movers: the Stockbee rule, windows and group counts, on hand-built bars."""
+
+import pandas as pd
+import pytest
+
+from wr2 import movers as MV
+
+D = pd.bdate_range("2026-11-02", periods=8)
+
+
+def _panel():
+    rows = []
+
+    def add(t, closes, vols, sector, industry):
+        for d, c, v in zip(D, closes, vols):
+            rows.append({"date": d, "ticker": t, "close": c, "volume": v, "sector": sector, "industry": industry})
+
+    flat = [10.0] * 8
+    add("UPV", flat[:7] + [10.5], [2e5] * 7 + [4e5], "Tech", "Semis")          # +5% on higher volume: breakout
+    add("UPQ", flat[:7] + [10.5], [2e5] * 7 + [1e5], "Tech", "Semis")          # +5% on lower volume: not counted
+    add("DNV", flat[:7] + [9.5], [2e5] * 7 + [3e5], "Tech", "Software")        # -5% on higher volume: breakdown
+    add("THIN", flat[:7] + [10.6], [5e4] * 7 + [9e4], "Energy", "Oil")         # +6% but under 100K shares
+    add("EARLY", [10, 10, 10, 10.8, 10.8, 10.8, 10.8, 10.8], [2e5] * 3 + [5e5] + [2e5] * 4, "Energy", "Oil")  # +8% four days back
+    add("SMALL", flat[:7] + [10.3], [2e5] * 7 + [4e5], "Energy", "Oil")        # +3% only
+    return pd.DataFrame(rows)
+
+
+def test_stockbee_rule_on_the_last_session():
+    mv = MV.daily_moves(_panel())
+    ev = MV.events(mv)
+    assert set(ev["ticker"]) == {"UPV", "DNV"}
+    assert ev.set_index("ticker").loc["UPV", "side"] == 1 and ev.set_index("ticker").loc["DNV", "side"] == -1
+    assert set(MV.events(mv, need_volume=False)["ticker"]) == {"UPV", "UPQ", "DNV"}
+    assert "THIN" in set(MV.events(mv, min_volume=0)["ticker"])
+    assert "SMALL" in set(MV.events(mv, threshold=0.03)["ticker"])
+
+
+def test_window_and_as_of():
+    mv = MV.daily_moves(_panel())
+    assert "EARLY" not in set(MV.events(mv, window=1)["ticker"])
+    assert "EARLY" in set(MV.events(mv, window=5)["ticker"])
+    assert set(MV.events(mv, end=D[3])["ticker"]) == {"EARLY"}
+
+
+def test_group_counts():
+    p = _panel()
+    mv = MV.daily_moves(p)
+    members = p.groupby("ticker")[["sector", "industry"]].first().reset_index()
+    sec = MV.by_group(MV.events(mv, window=5), members, "sector").set_index("sector")
+    assert sec.loc["Tech", ["members", "up", "down", "net"]].tolist() == [3, 1, 1, 0]
+    assert sec.loc["Energy", ["members", "up", "down", "net"]].tolist() == [3, 1, 0, 1]
+    assert sec.loc["Energy", "pct_moving"] == pytest.approx(100 / 3)
+    ind = MV.by_group(MV.events(mv), members, "industry").set_index("industry")
+    assert ind.loc["Semis", "up"] == 1 and ind.loc["Software", "down"] == 1 and ind.loc["Oil", "up"] == 0
+
+
+def test_net_history_and_totals():
+    p = _panel()
+    mv = MV.daily_moves(p)
+    members = p.groupby("ticker")[["sector", "industry"]].first().reset_index()
+    h = MV.net_history(mv, members, "sector", n=7)
+    assert h.loc["Tech"].iloc[-1] == 0 and h.loc["Energy", D[3]] == 1 and h.shape[1] == 7
+    t = MV.totals(mv)
+    assert t.loc[D[-1], "up"] == 1 and t.loc[D[-1], "down"] == 1
