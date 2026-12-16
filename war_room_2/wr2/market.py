@@ -105,6 +105,50 @@ def breadth(panel: pd.DataFrame, min_price: float = 3.0, min_dollar_volume: floa
     return out.iloc[1:]
 
 
+MONITOR_COLS = [("up4", "Up 4%+ today"), ("down4", "Down 4%+ today"), ("ratio_5d", "5-day ratio"), ("ratio_10d", "10-day ratio"),
+                ("up25q", "Up 25%+ in a quarter"), ("down25q", "Down 25%+ in a quarter"), ("up25m", "Up 25%+ in a month"),
+                ("down25m", "Down 25%+ in a month"), ("up50m", "Up 50%+ in a month"), ("down50m", "Down 50%+ in a month"),
+                ("up13_34", "Up 13%+ in 34 days"), ("down13_34", "Down 13%+ in 34 days"), ("t2108", "T2108"),
+                ("stocks", "Stocks")]
+
+
+def market_monitor(panel: pd.DataFrame, min_dollar_volume: float = 250_000, min_volume_4pct: float = 100_000) -> pd.DataFrame:
+    """Stockbee's Market Monitor, one row per session, from daily bars only (no look-ahead).
+
+    4% scans: close/prior close >= 1.04 (<= 0.96) on volume above the prior day and at least min_volume_4pct shares.
+    25%/50%/13% scans: close vs the lowest (highest) close of the last 65 (quarter), 20 (month) or 34 sessions,
+    today included, for names whose 20-day average close x 20-day average volume >= min_dollar_volume.
+    T2108: % of those names above their 40-day simple average. Ratios: 5- and 10-day sums of up4 / down4."""
+    c, v = wide(panel, "close"), wide(panel, "volume")
+    liquid = (c.rolling(20, min_periods=20).mean() * v.rolling(20, min_periods=20).mean()) >= min_dollar_volume
+    chg = c / c.shift(1) - 1
+    vol_ok = (v > v.shift(1)) & (v >= min_volume_4pct)
+    out = pd.DataFrame(index=c.index)
+    out["up4"] = ((chg >= 0.04) & vol_ok).sum(axis=1)
+    out["down4"] = ((chg <= -0.04) & vol_ok).sum(axis=1)
+    for n in (5, 10):
+        out[f"ratio_{n}d"] = out["up4"].rolling(n).sum() / out["down4"].rolling(n).sum().replace(0, np.nan)
+
+    def from_low(n: int, pct: float) -> pd.Series:
+        lo = c.rolling(n, min_periods=n).min()
+        return ((c / lo - 1 >= pct) & liquid).sum(axis=1)
+
+    def from_high(n: int, pct: float) -> pd.Series:
+        hi = c.rolling(n, min_periods=n).max()
+        return ((c / hi - 1 <= -pct) & liquid).sum(axis=1)
+
+    out["up25q"], out["down25q"] = from_low(65, 0.25), from_high(65, 0.25)
+    out["up25m"], out["down25m"] = from_low(20, 0.25), from_high(20, 0.25)
+    out["up50m"], out["down50m"] = from_low(20, 0.50), from_high(20, 0.50)
+    out["up13_34"], out["down13_34"] = from_low(34, 0.13), from_high(34, 0.13)
+    ma40 = c.rolling(40, min_periods=40).mean()
+    has = liquid & ma40.notna()
+    out["t2108"] = 100 * ((c > ma40) & has).sum(axis=1) / has.sum(axis=1).replace(0, np.nan)
+    out["stocks"] = liquid.sum(axis=1)
+    out["primary_net"] = out["up25q"] - out["down25q"]
+    return out[out["stocks"] > 0].iloc[64:] if len(out) > 130 else out[out["stocks"] > 0]
+
+
 # ── Indicators ──────────────────────────────────────────────────────────────
 def rsi(close: pd.Series, n: int = 14) -> pd.Series:
     d = close.diff()

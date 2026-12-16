@@ -1,3 +1,4 @@
+import html
 import sys
 from pathlib import Path
 
@@ -16,6 +17,132 @@ from wr2 import ui  # noqa: E402
 s = ui.setup_page("4% movers", "Breakouts (up 4%+ on rising volume) against breakdowns (down 4%+ on rising volume), by sector "
                                "and industry, with the names behind every count.")
 
+
+# ── Market Monitor (Stockbee) ────────────────────────────────────────────────
+st.subheader("Market Monitor · Stockbee breadth")
+mm = s.monitor
+if mm is None or mm.empty or len(mm) < 2:
+    st.info("The Market Monitor needs at least 65 sessions of daily bars.")
+else:
+    last, prev = mm.iloc[-1], mm.iloc[-2]
+    mm_day = pd.Timestamp(mm.index[-1]).strftime("%b %d")
+
+    def tone(v: float, good: bool | None) -> str:
+        return C.LONG if good is True else (C.SHORT if good is False else C.MUTED)
+
+    def mm_tile(label: str, value: str, sub: str, status: str, color: str) -> str:
+        return (f"<div class='wr-kpi' style='border-left:3px solid {color}'><div class='lbl'>{html.escape(label)}</div>"
+                f"<div class='val'>{html.escape(value)}</div><div class='sub' style='color:{color}'>{html.escape(status)}</div>"
+                f"<div class='sub'>{html.escape(sub)}</div></div>")
+
+    def ratio_status(r: float) -> tuple[str, bool | None]:
+        if pd.isna(r):
+            return "no breakdowns to divide by", None
+        if r >= 2:
+            return "breadth thrust (above 2)", True
+        if r <= 0.5:
+            return "selling pressure (below 0.5)", False
+        return "neutral (0.5 to 2)", None
+
+    pn, pn_prev = int(last["primary_net"]), int(prev["primary_net"])
+    p_good = None if pn == 0 else pn > 0
+    r5s, r5g = ratio_status(last["ratio_5d"])
+    r10s, r10g = ratio_status(last["ratio_10d"])
+    t = last["t2108"]
+    t_status, t_good = (("washed out (below 20)", False) if t < 20 else ("stretched (above 70)", True) if t > 70
+                        else ("middle of the range", None))
+    d4 = int(last["up4"]) - int(last["down4"])
+    tiles_mm = [
+        mm_tile("Primary breadth · 25% in a quarter", f"{int(last['up25q'])} ▲ / {int(last['down25q'])} ▼",
+                f"net {pn:+d} (yesterday {pn_prev:+d})", "bullish: more up 25% than down 25%" if p_good else
+                ("bearish: more down 25% than up 25%" if p_good is False else "even"), tone(pn, p_good)),
+        mm_tile(f"4% today · {mm_day}", f"{int(last['up4'])} ▲ / {int(last['down4'])} ▼", f"net {d4:+d}",
+                "more breakouts" if d4 > 0 else ("more breakdowns" if d4 < 0 else "even"), tone(d4, None if d4 == 0 else d4 > 0)),
+        mm_tile("5-day ratio", "—" if pd.isna(last["ratio_5d"]) else f"{last['ratio_5d']:.2f}", "4% up ÷ 4% down, 5 sessions",
+                r5s, tone(0, r5g)),
+        mm_tile("10-day ratio", "—" if pd.isna(last["ratio_10d"]) else f"{last['ratio_10d']:.2f}", "4% up ÷ 4% down, 10 sessions",
+                r10s, tone(0, r10g)),
+        mm_tile("T2108", f"{t:.0f}%", "% of stocks above the 40-day average", t_status,
+                C.SHORT if t < 20 else (C.AMBER if t > 70 else C.MUTED)),
+    ]
+    tcols = st.columns(len(tiles_mm))
+    for col, block in zip(tcols, tiles_mm):
+        col.markdown(block, unsafe_allow_html=True)
+
+    # The monitor table, newest first, shaded like Stockbee's spreadsheet
+    n_rows = 20
+    hist_mm = mm.tail(252)
+    pct = hist_mm.rank(pct=True)
+
+    def cell(col: str, d) -> str:
+        v = mm.loc[d, col]
+        if pd.isna(v):
+            return "<td>—</td>"
+        txt = f"{v:.2f}" if col.startswith("ratio") else (f"{v:.0f}%" if col == "t2108" else f"{int(v):,}")
+        bg = ""
+        if col.startswith("up") or col.startswith("down"):
+            q = pct.loc[d, col] if d in pct.index else 0.5
+            rgb = "87,196,166" if col.startswith("up") else "239,125,98"
+            bg = f"background:rgba({rgb},{0.08 + 0.6 * max(q - 0.4, 0) / 0.6:.2f})"
+        elif col.startswith("ratio"):
+            bg = ("background:rgba(87,196,166,0.55)" if v >= 2 else "background:rgba(239,125,98,0.55)" if v <= 0.5 else "")
+        elif col == "t2108":
+            bg = ("background:rgba(239,125,98,0.55)" if v < 20 else "background:rgba(245,165,36,0.45)" if v > 70 else "")
+        return f"<td style='{bg}'>{txt}</td>"
+
+    head_groups = [("", 1), ("Primary breadth", 2), ("4% movers", 4), ("Secondary breadth", 6), ("", 2)]
+    order = ["up25q", "down25q", "up4", "down4", "ratio_5d", "ratio_10d", "up25m", "down25m", "up50m", "down50m",
+             "up13_34", "down13_34", "t2108", "stocks"]
+    short = {"up25q": "▲25% qtr", "down25q": "▼25% qtr", "up4": "▲4% day", "down4": "▼4% day", "ratio_5d": "5d ratio",
+             "ratio_10d": "10d ratio", "up25m": "▲25% mo", "down25m": "▼25% mo", "up50m": "▲50% mo", "down50m": "▼50% mo",
+             "up13_34": "▲13% 34d", "down13_34": "▼13% 34d", "t2108": "T2108", "stocks": "stocks"}
+    th = "".join(f"<th colspan='{k}'>{g}</th>" for g, k in head_groups)
+    th2 = "<th>date</th>" + "".join(f"<th>{short[c]}</th>" for c in order)
+    rows_html = "".join("<tr><td class='d'>" + pd.Timestamp(d).strftime("%a %b %d") + "</td>"
+                        + "".join(cell(c, d) for c in order) + "</tr>" for d in mm.index[::-1][:n_rows])
+    table_html = (
+        "<style>.mm{width:100%;border-collapse:collapse;font-family:'Fira Code',monospace;font-size:12px}"
+        ".mm th{color:#9a96a0;font-weight:500;font-size:11px;padding:4px 6px;border-bottom:1px solid #24242e;text-align:right}"
+        ".mm tr:first-child th{color:#f5a524;text-align:center;border-bottom:none}"
+        ".mm td{padding:4px 6px;text-align:right;color:#e8e6e3;border-bottom:1px solid #1b1b24}"
+        ".mm td.d{text-align:left;color:#9a96a0;white-space:nowrap}</style>"
+        f"<div style='overflow-x:auto'><table class='mm'><tr>{th}</tr><tr>{th2}</tr>{rows_html}</table></div>")
+
+    tab_tbl, tab_ch = st.tabs(["Monitor (last 20 sessions)", "Charts (1 year)"])
+    with tab_tbl:
+        st.markdown(table_html, unsafe_allow_html=True)
+        st.caption("Shading: the stronger the green or red, the higher that count ranks against the last year. Ratios green at 2+ "
+                   "and red at 0.5 or less; T2108 red below 20, amber above 70.")
+    with tab_ch:
+        h = hist_mm
+        fig = make_subplots(rows=4, cols=1, shared_xaxes=True, row_heights=[0.32, 0.24, 0.22, 0.22], vertical_spacing=0.06,
+                            subplot_titles=["Primary breadth: up 25%+ vs down 25%+ in a quarter (bars = net)",
+                                            "4% movers per day", "5-day (dotted) and 10-day ratio, log scale",
+                                            "T2108: % above the 40-day average"])
+        fig.add_trace(go.Bar(x=h.index, y=h["primary_net"], marker_color=np.where(h["primary_net"] >= 0, C.LONG, C.SHORT),
+                             opacity=0.25, name="net", hovertemplate="net %{y:+d}<extra></extra>"), 1, 1)
+        fig.add_trace(go.Scatter(x=h.index, y=h["up25q"], line=dict(color=C.LONG, width=2), name="up 25% qtr"), 1, 1)
+        fig.add_trace(go.Scatter(x=h.index, y=h["down25q"], line=dict(color=C.SHORT, width=2), name="down 25% qtr"), 1, 1)
+        fig.add_trace(go.Bar(x=h.index, y=h["up4"], marker_color=C.LONG, name="up 4%"), 2, 1)
+        fig.add_trace(go.Bar(x=h.index, y=-h["down4"], marker_color=C.SHORT, name="down 4%",
+                             customdata=h["down4"], hovertemplate="%{customdata} down 4%<extra></extra>"), 2, 1)
+        fig.add_trace(go.Scatter(x=h.index, y=h["ratio_5d"], line=dict(color=C.AMBER, width=1, dash="dot"), name="5-day ratio"), 3, 1)
+        fig.add_trace(go.Scatter(x=h.index, y=h["ratio_10d"], line=dict(color=C.AMBER, width=2), name="10-day ratio"), 3, 1)
+        fig.add_hline(y=2, line_dash="dot", line_color=C.LONG, row=3, col=1)
+        fig.add_hline(y=0.5, line_dash="dot", line_color=C.SHORT, row=3, col=1)
+        fig.add_trace(go.Scatter(x=h.index, y=h["t2108"], line=dict(color=C.COPPER, width=2), name="T2108"), 4, 1)
+        fig.add_hrect(y0=0, y1=20, fillcolor=C.SHORT, opacity=0.12, line_width=0, row=4, col=1)
+        fig.add_hrect(y0=70, y1=100, fillcolor=C.AMBER, opacity=0.10, line_width=0, row=4, col=1)
+        fig.update_yaxes(range=[0, 100], row=4, col=1)
+        fig.update_yaxes(type="log", tickvals=[0.25, 0.5, 1, 2, 4, 8], row=3, col=1)
+        fig.update_layout(barmode="relative")
+        fig.update_annotations(font_color=C.AMBER, font_size=12, x=0, xanchor="left")
+        ui.style_fig(fig, 760).update_layout(showlegend=False)
+        st.plotly_chart(fig, width="stretch")
+    src = "every listed common stock and ADR in the Massive pull" if s.mode == "massive" else "the demo market"
+    st.caption(f"Pradeep Bonde's Market Monitor, computed on {src} ({int(last['stocks']):,} names with at least $250K a day "
+               "traded). Primary breadth is the 25%-in-a-quarter pair; 4% days are the short-term read, and a 5-day ratio "
+               "above 2 is Stockbee's breadth-thrust signal. The sections below count your screened universe only.")
 
 @st.cache_data(show_spinner=False)
 def _moves(_panel: pd.DataFrame, key: str) -> pd.DataFrame:

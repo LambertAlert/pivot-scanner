@@ -183,6 +183,7 @@ class MarketTape:
     """The market-view inputs that come free with the same pull: ETF bars and whole-market breadth."""
     etfs: pd.DataFrame
     breadth: pd.DataFrame
+    monitor: pd.DataFrame = field(default_factory=pd.DataFrame)   # Stockbee Market Monitor (whole market)
 
 
 @dataclass
@@ -281,9 +282,9 @@ def build_demo(params: UniverseParams, n_tickers: int = 300, n_days: int | None 
                          "market_cap": flds.loc[sec.index, "close"].to_numpy() * rng.uniform(5e6, 5e8, len(sec))})
     stocks = pd.DataFrame({"ticker": sec.index, "type": "CS", "primary_exchange": "XNAS"})
     uni, funnel = screen(flds, params, stocks, caps)
-    from .market import breadth
+    from .market import breadth, market_monitor
 
-    tape = MarketTape(etfs=demo.make_etfs(n_days=n_days), breadth=breadth(panel))
+    tape = MarketTape(etfs=demo.make_etfs(n_days=n_days), breadth=breadth(panel), monitor=market_monitor(panel))
     res = ScreenResult(uni, funnel, params, str(pd.Timestamp(flds["last_date"].max()).date()), "demo", tape)
     return res, panel, market
 
@@ -318,11 +319,12 @@ def build_massive(params: UniverseParams, client=None, asof: date | None = None,
     keep = set(uni["ticker"])
     panel = full[full["ticker"].isin(keep)].merge(uni[["ticker", "sector", "industry"]], on="ticker", how="left")
     spy = full[full["ticker"] == "SPY"].copy()
-    from .market import MARKET_ETFS, breadth
+    from .market import MARKET_ETFS, breadth, market_monitor
 
     say("Market breadth", 0, 1)
     stock_rows = full[full["ticker"].isin(set(stocks["ticker"]))]
-    tape = MarketTape(etfs=full[full["ticker"].isin(MARKET_ETFS)].copy(), breadth=breadth(stock_rows))
+    tape = MarketTape(etfs=full[full["ticker"].isin(MARKET_ETFS)].copy(), breadth=breadth(stock_rows),
+                      monitor=market_monitor(stock_rows))
     say("Market breadth", 1, 1)
     return ScreenResult(uni, funnel, params, asof_s, "massive", tape), panel, spy
 

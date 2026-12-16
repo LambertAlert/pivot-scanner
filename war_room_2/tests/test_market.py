@@ -119,3 +119,39 @@ def test_murphy_and_trend_row(etfs_and_breadth):
 def etfs_and_breadth():
     from wr2.data.demo import make_etfs, make_panel
     return MK.wide(make_etfs(400)), MK.breadth(make_panel(60, 400))
+
+
+def test_market_monitor_counts_by_hand():
+    import numpy as np
+    import pandas as pd
+
+    from wr2.market import market_monitor
+
+    d = pd.bdate_range("2026-01-02", periods=140)
+    rows = []
+
+    def add(t, closes, vols):
+        rows.extend({"date": a, "ticker": t, "close": c, "volume": v} for a, c, v in zip(d, closes, vols))
+
+    base = np.full(140, 20.0)
+    add("FLAT", base, np.full(140, 50_000))
+    run = base.copy()
+    run[100:] = np.linspace(20, 30, 40)                     # +50% from the 65-day low by the last day
+    add("RUN", run, np.full(140, 50_000))
+    drop = base.copy()
+    drop[-1] = 19.0                                         # -5% today on a volume spike
+    dv = np.full(140, 150_000.0)
+    dv[-1] = 400_000
+    add("DROP", drop, dv)
+    thin = base.copy()
+    thin[100:] = np.linspace(20, 30, 40)
+    add("THIN", thin, np.full(140, 5_000))                  # $100K a day: fails the $250K liquidity filter
+    mm = market_monitor(pd.DataFrame(rows))
+    last = mm.iloc[-1]
+    assert last["stocks"] == 3
+    assert last["up25q"] == 1 and last["down25q"] == 0 and last["primary_net"] == 1
+    assert last["down4"] == 1 and last["up4"] == 0          # RUN's daily steps are < 4% and on flat volume
+    assert last["up13_34"] == 1
+    # T2108: RUN above its 40-day average, FLAT equal (not above), DROP below -> 1 of 3
+    assert last["t2108"] == pytest.approx(100 / 3)
+    assert mm.index.min() >= d[64]

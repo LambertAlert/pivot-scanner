@@ -37,6 +37,7 @@ class State:
     params: UniverseParams = field(default_factory=UniverseParams)
     etfs: pd.DataFrame = field(default_factory=pd.DataFrame)       # market-view ETF bars (same pull)
     breadth: pd.DataFrame = field(default_factory=pd.DataFrame)    # whole-market daily breadth
+    monitor: pd.DataFrame = field(default_factory=pd.DataFrame)    # Stockbee Market Monitor (whole market)
 
 
 def data_mode() -> str:
@@ -77,4 +78,5 @@ def load(params: UniverseParams | None = None, n_tickers: int = 120, n_days: int
     reg = regimes.run(market)
     return State(panel=panel, market=market, feat=feat, regime=reg, scaling=scaling.diagnose(panel),
                  quality=quality.run_all(panel), mode=mode, universe=res, notice=notice, params=params,
-                 etfs=tape.etfs if tape else pd.DataFrame(), breadth=tape.breadth if tape else pd.DataFrame())
+                 etfs=tape.etfs if tape else pd.DataFrame(), breadth=tape.breadth if tape else pd.DataFrame(),
+                 monitor=tape.monitor if tape else pd.DataFrame())
