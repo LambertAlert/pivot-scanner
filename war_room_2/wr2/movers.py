@@ -94,3 +94,43 @@ def totals(moves: pd.DataFrame, threshold: float = 0.04, need_volume: bool = Tru
     d["ratio_5d"] = d["up"].rolling(5).sum() / d["down"].rolling(5).sum().replace(0, np.nan)
     d["ratio_10d"] = d["up"].rolling(10).sum() / d["down"].rolling(10).sum().replace(0, np.nan)
     return d.tail(n)
+
+
+def repeat_counts(moves: pd.DataFrame, end: pd.Timestamp | None = None, days: int = 31, threshold: float = 0.04,
+                  need_volume: bool = True, min_volume: float = 100_000) -> pd.DataFrame:
+    """Rolling counter: each name's breakouts and breakdowns in the `days` calendar days ending at `end`.
+
+    One row per ticker that moved at least once, most active first. `dates_up`/`dates_down` list the sessions."""
+    end = pd.Timestamp(end) if end is not None else pd.Timestamp(moves["date"].max())
+    start = end - pd.Timedelta(days=days - 1)
+    m = moves[(moves["date"] >= start) & (moves["date"] <= end)].copy()
+    m["side"] = classify(m, threshold, need_volume, min_volume)
+    ev = m[m["side"] != 0].sort_values("date")
+    cols = ["ticker", "up", "down", "total", "net", "first", "last", "last_side", "last_chg", "dates_up", "dates_down",
+            "window_chg", "sessions"]
+    if ev.empty:
+        return pd.DataFrame(columns=cols)
+
+    def fmt(d: pd.Series) -> str:
+        return ", ".join(pd.Timestamp(x).strftime("%b %d") for x in d)
+
+    g = ev.groupby("ticker")
+    out = pd.DataFrame({
+        "up": g["side"].apply(lambda s: int((s == 1).sum())),
+        "down": g["side"].apply(lambda s: int((s == -1).sum())),
+        "first": g["date"].min(),
+        "last": g["date"].max(),
+        "last_side": g["side"].last(),
+        "last_chg": g["chg"].last(),
+        "dates_up": g.apply(lambda d: fmt(d.loc[d["side"] == 1, "date"]), include_groups=False),
+        "dates_down": g.apply(lambda d: fmt(d.loc[d["side"] == -1, "date"]), include_groups=False),
+    })
+    out["total"] = out["up"] + out["down"]
+    out["net"] = out["up"] - out["down"]
+    # price change across the window: last close at `end` vs the close before the window began
+    first_c = moves[moves["date"] < start].groupby("ticker")["close"].last()
+    last_c = moves[moves["date"] <= end].groupby("ticker")["close"].last()
+    out["window_chg"] = (last_c / first_c - 1).reindex(out.index)
+    out["sessions"] = int(m["date"].nunique())
+    out = out.reset_index().sort_values(["total", "net", "last"], ascending=[False, False, False])
+    return out[cols]

@@ -62,3 +62,29 @@ def test_net_history_and_totals():
     assert h.loc["Tech"].iloc[-1] == 0 and h.loc["Energy", D[3]] == 1 and h.shape[1] == 7
     t = MV.totals(mv)
     assert t.loc[D[-1], "up"] == 1 and t.loc[D[-1], "down"] == 1
+
+
+def test_31_day_counter():
+    days = pd.bdate_range("2026-10-01", "2026-12-11")
+    rows = []
+    for i, d in enumerate(days):
+        # REP breaks out on three dates inside the window and once before it; DN breaks down twice inside it
+        rep = 1.05 if d in (pd.Timestamp("2026-10-05"), pd.Timestamp("2026-11-16"), pd.Timestamp("2026-11-30"),
+                            pd.Timestamp("2026-12-10")) else 1.0
+        dn = 0.94 if d in (pd.Timestamp("2026-11-20"), pd.Timestamp("2026-12-04")) else 1.0
+        rows += [{"date": d, "ticker": "REP", "factor": rep, "volume": 3e5 if rep > 1 else 2e5},
+                 {"date": d, "ticker": "DN", "factor": dn, "volume": 3e5 if dn < 1 else 2e5},
+                 {"date": d, "ticker": "FLAT", "factor": 1.0, "volume": 2e5}]
+    p = pd.DataFrame(rows).sort_values(["ticker", "date"])
+    p["close"] = 10 * p.groupby("ticker")["factor"].cumprod()
+    mv = MV.daily_moves(p.drop(columns="factor"))
+    rc = MV.repeat_counts(mv, end=pd.Timestamp("2026-12-11")).set_index("ticker")
+    assert set(rc.index) == {"REP", "DN"}
+    assert rc.loc["REP", ["up", "down", "total"]].tolist() == [3, 0, 3]
+    assert rc.loc["DN", ["up", "down", "net"]].tolist() == [0, 2, -2]
+    assert rc.loc["REP", "dates_up"] == "Nov 16, Nov 30, Dec 10"
+    assert rc.loc["REP", "window_chg"] == pytest.approx(1.05 ** 3 - 1)
+    assert rc.index[0] == "REP"
+    # rolling back drops the Dec 10 move and the Oct 5 move stays outside
+    back = MV.repeat_counts(mv, end=pd.Timestamp("2026-12-05")).set_index("ticker")
+    assert back.loc["REP", "up"] == 2 and back.loc["DN", "down"] == 2

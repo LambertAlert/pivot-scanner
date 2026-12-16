@@ -165,16 +165,19 @@ if not uni.empty:
     for col in ("name", "rs_rating", "off_52w_high"):
         if col in uni:
             names[col] = names["ticker"].map(uni[col])
+rc = MV.repeat_counts(mv, asof, 31, thr, need_vol, min_vol).set_index("ticker")
+names["x31"] = names["ticker"].map(rc["up"].astype(str) + " ▲ / " + rc["down"].astype(str) + " ▼")
 names["move"] = np.where(names["side"] == 1, "▲ breakout", "▼ breakdown")
 names["chg"] = 100 * names["chg"]
 if "off_52w_high" in names:
     names["off_52w_high"] = 100 * names["off_52w_high"]
-cols = [c for c in ["date", "ticker", "name", "move", "chg", "sector", "industry", "close", "vol_vs_prev", "rvol_50",
+cols = [c for c in ["date", "ticker", "name", "move", "chg", "x31", "sector", "industry", "close", "vol_vs_prev", "rvol_50",
                     "dollar_volume", "rs_rating", "off_52w_high"] if c in names]
 st.dataframe(names[cols].sort_values(["date", "chg"], ascending=[False, False]), hide_index=True, width="stretch",
              height=min(60 + 35 * len(names), 640),
              column_config={"date": st.column_config.DateColumn(format="MMM DD"),
                             "chg": st.column_config.NumberColumn("% change", format="%+.1f%%"),
+                            "x31": st.column_config.TextColumn("last 31 days", help="Breakouts / breakdowns, 31 days to the as-of date"),
                             "close": st.column_config.NumberColumn(format="$%.2f"),
                             "vol_vs_prev": st.column_config.NumberColumn("vol ÷ prior day", format="%.1fx"),
                             "rvol_50": st.column_config.NumberColumn("RVOL 50", format="%.1fx"),
@@ -183,3 +186,71 @@ st.dataframe(names[cols].sort_values(["date", "chg"], ascending=[False, False]),
                             "off_52w_high": st.column_config.NumberColumn("vs 52w high", format="%.1f%%")})
 st.download_button("Download these names (.csv)", names[cols].to_csv(index=False), f"movers_{pd.Timestamp(asof).date()}.csv")
 st.caption(f"{len(names)} moves shown. In a multi-session window a name appears once for each day it moved.")
+
+# ── 5 · 31-day counter ───────────────────────────────────────────────────────
+st.subheader("5 · 31-day counter")
+start31 = (pd.Timestamp(asof) - pd.Timedelta(days=30)).strftime("%b %d")
+rep = MV.repeat_counts(mv, asof, 31, thr, need_vol, min_vol)
+rep = rep.merge(members, on="ticker", how="left")
+if not uni.empty and "name" in uni:
+    rep["name"] = rep["ticker"].map(uni["name"])
+if not uni.empty and "rs_rating" in uni:
+    rep["rs_rating"] = rep["ticker"].map(uni["rs_rating"])
+multi_up, multi_dn = rep[rep["up"] >= 2], rep[rep["down"] >= 2]
+both = rep[(rep["up"] >= 1) & (rep["down"] >= 1)]
+sessions31 = int(rep["sessions"].iat[0]) if len(rep) else 0
+ui.kpi_row([
+    ("Names that moved", str(len(rep)), f"{start31} – {day_s} · {sessions31} sessions"),
+    ("2+ breakouts", str(len(multi_up)), ", ".join(multi_up.sort_values("up", ascending=False)["ticker"].head(4)) or "none"),
+    ("2+ breakdowns", str(len(multi_dn)), ", ".join(multi_dn.sort_values("down", ascending=False)["ticker"].head(4)) or "none"),
+    ("On both lists", str(len(both)), "broke out and broke down in the window"),
+])
+f1, f2, f3 = st.columns([1.3, 1, 2])
+min_hits = f1.radio("Show names with", [2, 3, 1], format_func=lambda k: f"{k}+ moves" if k > 1 else "any move", horizontal=True)
+which = f2.radio("List", ["Either", "Breakouts", "Breakdowns"], horizontal=True)
+secs31 = f3.multiselect("Sectors ", sorted(rep["sector"].dropna().unique()), placeholder="All sectors")
+view = rep
+if which == "Breakouts":
+    view = view[view["up"] >= min_hits]
+elif which == "Breakdowns":
+    view = view[view["down"] >= min_hits]
+else:
+    view = view[(view["up"] >= min_hits) | (view["down"] >= min_hits)]
+if secs31:
+    view = view[view["sector"].isin(secs31)]
+view = view.assign(last_move=np.where(view["last_side"] == 1, "▲ ", "▼ ") + view["last"].dt.strftime("%b %d"),
+                   last_chg=100 * view["last_chg"], window_chg=100 * view["window_chg"])
+if which == "Breakdowns":
+    view = view.sort_values(["down", "last"], ascending=[False, False])
+elif which == "Breakouts":
+    view = view.sort_values(["up", "last"], ascending=[False, False])
+cols31 = [c for c in ["ticker", "name", "up", "down", "net", "last_move", "last_chg", "window_chg", "sector", "industry",
+                      "rs_rating", "dates_up", "dates_down"] if c in view]
+if view.empty:
+    st.info("No names match. Try 'any move' or widen the filters.")
+else:
+    st.dataframe(view[cols31], hide_index=True, width="stretch", height=min(60 + 35 * len(view), 640),
+                 column_config={"up": st.column_config.NumberColumn("▲ breakouts", format="%d"),
+                                "down": st.column_config.NumberColumn("▼ breakdowns", format="%d"),
+                                "net": st.column_config.NumberColumn(format="%+d"),
+                                "last_move": st.column_config.TextColumn("last move"),
+                                "last_chg": st.column_config.NumberColumn("last move %", format="%+.1f%%"),
+                                "window_chg": st.column_config.NumberColumn("31-day % change", format="%+.1f%%"),
+                                "rs_rating": st.column_config.ProgressColumn("RS", min_value=1, max_value=99, format="%d"),
+                                "dates_up": st.column_config.TextColumn("breakout dates", width="medium"),
+                                "dates_down": st.column_config.TextColumn("breakdown dates", width="medium")})
+    st.download_button("Download the 31-day counter (.csv)", view[cols31].to_csv(index=False),
+                       f"movers_31d_{pd.Timestamp(asof).date()}.csv")
+grp = rep.groupby("industry").agg(names=("ticker", "nunique"), up=("up", "sum"), down=("down", "sum"),
+                                  repeaters=("total", lambda t: int((t >= 2).sum()))).reset_index()
+grp = grp[grp["repeaters"] > 0].sort_values(["repeaters", "up"], ascending=False).head(10)
+if not grp.empty:
+    st.markdown("**Industries with the most repeat movers** (31 days)")
+    st.dataframe(grp, hide_index=True, width="stretch",
+                 column_config={"names": st.column_config.NumberColumn("names that moved"),
+                                "up": st.column_config.NumberColumn("▲ breakouts"),
+                                "down": st.column_config.NumberColumn("▼ breakdowns"),
+                                "repeaters": st.column_config.NumberColumn("names with 2+ moves")})
+st.caption(f"Rolling count of the 31 calendar days ending {day_s}, using the same threshold and volume rule as above. "
+           "Change the as-of date to roll the window back. A name with 2+ breakouts is showing repeated momentum bursts; "
+           "2+ breakdowns is repeated distribution.")
