@@ -13,6 +13,16 @@ import numpy as np
 import pandas as pd
 
 SECTORS = ["Semis", "Software", "Industrials", "Health", "Energy", "Consumer", "Financials", "Materials"]
+INDUSTRIES = {
+    "Semis": ["Semiconductors", "Semiconductor equipment", "Memory and storage"],
+    "Software": ["Application software", "Cybersecurity", "Data infrastructure"],
+    "Industrials": ["Aerospace and defense", "Machinery", "Transportation"],
+    "Health": ["Biotech", "Medical devices", "Health care services"],
+    "Energy": ["Oil and gas E&P", "Oil services", "Uranium and nuclear"],
+    "Consumer": ["Restaurants", "Specialty retail", "Homebuilders"],
+    "Financials": ["Regional banks", "Insurance", "Brokers and exchanges"],
+    "Materials": ["Gold miners", "Copper and metals", "Chemicals"],
+}
 _SYL = ["KR", "HEL", "VAN", "DRI", "NOV", "QUB", "ORB", "MER", "TAL", "GRI", "ZEN", "ARC", "SLA", "FAD", "LUM", "PYR",
         "VEX", "OST", "CAL", "BRY", "NEX", "TOR", "AXI", "SOL"]
 _END = ["X", "O", "TR", "FT", "Q", "BX", "TL", "DN", "OR", "DL", "Q", "LT", "KE", "ER", "IX", "A"]
@@ -73,14 +83,25 @@ def make_panel(n_tickers: int = 120, n_days: int = 600, seed: int = 7, end: str 
     m = mkt["market_ret"].to_numpy()
     tickers = demo_tickers(n_tickers)
     frames = []
+    # industry factors: each industry gets its own drift that changes 45 sessions before the end, so some
+    # industries turn up (improving) and others roll over, as real groups do
+    ind_names = [i for sec in SECTORS for i in INDUSTRIES[sec]]
+    ind_rng = np.random.default_rng(seed + 50)
+    ind_ret = {}
+    for name in ind_names:
+        early, late = ind_rng.normal(0, 0.0008), ind_rng.normal(0, 0.0022)
+        drift = np.where(np.arange(n_days) < n_days - 45, early, late)
+        ind_ret[name] = drift + 0.006 * ind_rng.standard_normal(n_days)
     for k, t in enumerate(tickers):
+        sector = SECTORS[k % len(SECTORS)]
+        industry = INDUSTRIES[sector][(k // len(SECTORS)) % 3]
         beta = rng.uniform(0.6, 1.6)
         alpha = rng.normal(0.0002, 0.0006)
         idio = rng.uniform(0.012, 0.035)
         eps = idio * rng.standard_normal(n_days)
         # persistent idiosyncratic trend for some names (momentum leaders and laggards)
         trend = np.cumsum(rng.normal(0, 0.00012, n_days))
-        r = alpha + trend + beta * m + eps
+        r = alpha + trend + beta * m + eps + ind_ret[industry]
         gaps = rng.random(n_days) < 0.006
         r[gaps] += rng.normal(0.05, 0.08, gaps.sum())
         close = rng.uniform(8, 180) * np.exp(np.cumsum(r))
@@ -93,7 +114,7 @@ def make_panel(n_tickers: int = 120, n_days: int = 600, seed: int = 7, end: str 
         volume = base_v * np.exp(0.35 * rng.standard_normal(n_days)) * (1 + 3 * gaps + 8 * np.abs(r))
         frames.append(pd.DataFrame({
             "date": mkt["date"], "ticker": t, "open": open_, "high": high, "low": low, "close": close,
-            "volume": volume, "sector": SECTORS[k % len(SECTORS)],
+            "volume": volume, "sector": sector, "industry": industry,
         }))
     panel = pd.concat(frames, ignore_index=True)
     panel["vwap"] = (panel["high"] + panel["low"] + panel["close"]) / 3.0  # typical-price stand-in
@@ -131,11 +152,20 @@ def make_etfs(n_days: int = 600, seed: int = 11, end: str = "2026-12-11") -> pd.
     for t, (size, style) in STYLE.items():
         b = {"Large": 1.0, "Mid": 1.1, "Small": 1.25}[size] * (1.1 if style == "Growth" else 0.92)
         rets[t] = b * m + 0.004 * z() + (0.0001 if style == "Growth" else 0)
+    from ..market import SUBSECTORS
+
+    n_turn = n_days - 45  # sub-sectors change pace 45 sessions before the end: some improve, some fade
+    for t, (parent, _) in SUBSECTORS.items():
+        if t in rets:
+            continue
+        early, late = rng.normal(0, 0.0007), rng.normal(0, 0.0025)
+        drift = np.where(np.arange(n_days) < n_turn, early, late)
+        rets[t] = 0.85 * rets.get(parent, m) + drift + 0.008 * z()
     for t in PAIR_LEGS:
         rets.setdefault(t, 1.3 * m + 0.012 * z())
     dates = mkt["date"]
     frames = []
-    names = {**INDICES, **SECTORS, **CROSS}
+    names = {**INDICES, **SECTORS, **CROSS, **{t: v[1] for t, v in SUBSECTORS.items()}}
     for t, r in rets.items():
         start = {"SPY": 450, "VIXY": 60}.get(t, 40 + (hash(t) % 120))
         close = start * np.exp(np.cumsum(r)) if t != "SPY" else mkt["close"].to_numpy()

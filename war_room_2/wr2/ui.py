@@ -121,3 +121,11 @@ def style_fig(fig: go.Figure, height: int = 320) -> go.Figure:
         xaxis=dict(gridcolor=C.BORDER, zerolinecolor=C.BORDER), yaxis=dict(gridcolor=C.BORDER, zerolinecolor=C.BORDER),
     )
     return fig
+
+
+def page_link(page: str, label: str) -> None:
+    """st.page_link that degrades to a hint when the page is run on its own (tests, or `streamlit run pages/x.py`)."""
+    try:
+        st.page_link(page, label=label)
+    except Exception:  # noqa: BLE001  (StreamlitPageNotFoundError outside the multipage app)
+        st.caption(label.replace("Open ", "See the ").rstrip(" →") + " page.")

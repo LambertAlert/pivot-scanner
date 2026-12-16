@@ -233,7 +233,7 @@ def screen(fields_df: pd.DataFrame, params: UniverseParams, stocks: pd.DataFrame
     step(f"Avg $ volume ${params.min_avg_dollar_volume / 1e6:,.0f}M+", f["avg_dollar_volume"] >= params.min_avg_dollar_volume)
     if caps is not None and not caps.empty:
         cp = caps.drop_duplicates("ticker").set_index("ticker")
-        f = f.join(cp[[c for c in ["market_cap", "sector", "name"] if c in cp and c not in f]], how="left")
+        f = f.join(cp[[c for c in ["market_cap", "sector", "industry", "name"] if c in cp and c not in f]], how="left")
     if params.min_market_cap > 0:
         mc = f.get("market_cap", pd.Series(np.nan, index=f.index))
         step(f"Market cap ${params.min_market_cap / 1e6:,.0f}M+ (unknown kept)", mc.isna() | (mc >= params.min_market_cap))
@@ -257,9 +257,10 @@ def screen(fields_df: pd.DataFrame, params: UniverseParams, stocks: pd.DataFrame
         add.index.name = "ticker"
         f = pd.concat([f, add.assign(reason="always include")])
         funnel.append(("Plus always-include", len(f)))
-    if "sector" not in f:
-        f["sector"] = "Unknown"
-    f["sector"] = f["sector"].fillna("Unknown")
+    for col in ("sector", "industry"):
+        if col not in f:
+            f[col] = "Unknown"
+        f[col] = f[col].fillna("Unknown")
     out = f.reset_index().sort_values("ticker").reset_index(drop=True)
     return out, funnel
 
@@ -274,8 +275,9 @@ def build_demo(params: UniverseParams, n_tickers: int = 300, n_days: int | None 
     market = demo.make_market(n_days=n_days)
     flds = screen_fields(panel, params.avg_window)
     sec = panel.groupby("ticker")["sector"].first()
+    ind = panel.groupby("ticker")["industry"].first() if "industry" in panel else sec
     rng = np.random.default_rng(5)
-    caps = pd.DataFrame({"ticker": sec.index, "sector": sec.values,
+    caps = pd.DataFrame({"ticker": sec.index, "sector": sec.values, "industry": ind.reindex(sec.index).values,
                          "market_cap": flds.loc[sec.index, "close"].to_numpy() * rng.uniform(5e6, 5e8, len(sec))})
     stocks = pd.DataFrame({"ticker": sec.index, "type": "CS", "primary_exchange": "XNAS"})
     uni, funnel = screen(flds, params, stocks, caps)
@@ -314,7 +316,7 @@ def build_massive(params: UniverseParams, client=None, asof: date | None = None,
     uni, funnel = screen(flds, params, stocks, caps)
     asof_s = str(pd.Timestamp(flds["last_date"].max()).date())
     keep = set(uni["ticker"])
-    panel = full[full["ticker"].isin(keep)].merge(uni[["ticker", "sector"]], on="ticker", how="left")
+    panel = full[full["ticker"].isin(keep)].merge(uni[["ticker", "sector", "industry"]], on="ticker", how="left")
     spy = full[full["ticker"] == "SPY"].copy()
     from .market import MARKET_ETFS, breadth
 

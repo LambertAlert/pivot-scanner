@@ -29,6 +29,8 @@ MAP = [
     ("III", "Market view: weight of the evidence", "Market", "Weight of the evidence", "wr2.market.weight_of_evidence"),
     ("III", "Breadth (A/D, McClellan, % above MA, NH-NL, 4% days)", "Market", "Breadth", "wr2.market.breadth"),
     ("III", "Participation, sector rotation, style, stress", "Market", "Sections 2-8", "wr2.market"),
+    ("III", "Best improving sectors and sub-sectors", "Rotation", "Sections 1-5", "wr2.rotation.etf_board"),
+    ("III", "Industry groups from the universe", "Rotation", "Section 6", "wr2.rotation.industry_board"),
     ("CMT", "Dow theory", "CMT", "Dow theory", "wr2.market.dow_theory"),
     ("CMT", "Trend and momentum (KST, RSI, MACD)", "CMT", "Trend and momentum", "wr2.market.kst, rsi, macd"),
     ("CMT", "Intermarket (Murphy)", "CMT", "Intermarket", "wr2.market.murphy"),

@@ -297,8 +297,11 @@ def sic_to_sector(sic) -> str:
 
 
 def with_sectors(df: pd.DataFrame) -> pd.DataFrame:
+    """Adds sector (from the SIC code) and industry (the SIC description, title case)."""
     out = df.copy()
     out["sector"] = out["sic_code"].map(sic_to_sector) if "sic_code" in out else "Unknown"
+    desc = out["sic_description"] if "sic_description" in out else pd.Series(None, index=out.index, dtype=object)
+    out["industry"] = desc.fillna("").astype(str).str.strip().str.title().replace("", "Unknown")
     return out
 
 

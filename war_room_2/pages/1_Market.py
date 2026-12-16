@@ -200,6 +200,17 @@ with right:
     st.caption("Tails show the last 8 weeks; the big dot is today. Rotation usually runs clockwise: "
                "Improving → Leading → Weakening → Lagging. RRG-style maths (de Kempenaer's exact formula is proprietary).")
 
+st.markdown("**Best improving right now** (sectors and sub-sectors, by improvement score)")
+from wr2 import rotation as R  # noqa: E402
+
+_eb, _ = R.etf_board(s.etfs)
+_top = _eb.head(5)[["ticker", "name", "level", "status", "improvement", "roc_21", "rank_chg_21", "drivers"]]
+st.dataframe(_top, hide_index=True, width="stretch",
+             column_config={"improvement": st.column_config.ProgressColumn("improvement", min_value=0, max_value=100, format="%d"),
+                            "roc_21": st.column_config.NumberColumn("21-day", format="%+.1f%%"),
+                            "rank_chg_21": st.column_config.NumberColumn("RS rank Δ 1m", format="%+.0f")})
+ui.page_link("pages/2_Rotation.py", "Open Rotation for sub-sectors and industry groups →")
+
 # ── 6 · Style box and stress tape ────────────────────────────────────────────
 left, right = st.columns([2, 3])
 z = np.full((3, 2), np.nan)

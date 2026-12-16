@@ -33,7 +33,20 @@ CROSS = {"TLT": "Long Treasuries", "IEF": "7-10y Treasuries", "HYG": "High yield
          "GLD": "Gold", "SLV": "Silver", "USO": "Oil", "DBC": "Commodities", "UUP": "US dollar", "FXY": "Yen",
          "VIXY": "VIX futures"}
 PAIR_LEGS = ["IGV", "SOXX", "SMH", "CIBR", "KRE", "XBI", "IBB", "XRT", "ITB", "XHB", "XOP", "OIH", "GDX", "ITA"]
-MARKET_ETFS = sorted(set(INDICES) | set(SECTORS) | set(STYLE) | set(CROSS) | set(PAIR_LEGS))
+# Sub-sector (industry) ETFs: ticker -> (parent SPDR sector, name). Liquid, long-lived funds only.
+SUBSECTORS = {
+    "SMH": ("XLK", "Semiconductors"), "IGV": ("XLK", "Software"), "CIBR": ("XLK", "Cybersecurity"),
+    "SKYY": ("XLK", "Cloud computing"),
+    "KRE": ("XLF", "Regional banks"), "KBE": ("XLF", "Banks"), "KIE": ("XLF", "Insurance"), "IAI": ("XLF", "Brokers and exchanges"),
+    "XBI": ("XLV", "Biotech"), "IHI": ("XLV", "Medical devices"), "XPH": ("XLV", "Pharma"), "IHF": ("XLV", "Health care providers"),
+    "XRT": ("XLY", "Retail"), "ITB": ("XLY", "Homebuilders"), "PEJ": ("XLY", "Leisure and entertainment"),
+    "ITA": ("XLI", "Aerospace and defense"), "IYT": ("XLI", "Transportation"), "JETS": ("XLI", "Airlines"),
+    "PAVE": ("XLI", "Infrastructure"),
+    "XOP": ("XLE", "Oil and gas E&P"), "OIH": ("XLE", "Oil services"), "TAN": ("XLE", "Solar"), "URA": ("XLE", "Uranium"),
+    "XME": ("XLB", "Metals and mining"), "GDX": ("XLB", "Gold miners"), "COPX": ("XLB", "Copper miners"), "LIT": ("XLB", "Lithium and batteries"),
+    "SOCL": ("XLC", "Social media"), "XHB": ("XLY", "Home improvement and building"),
+}
+MARKET_ETFS = sorted(set(INDICES) | set(SECTORS) | set(STYLE) | set(CROSS) | set(PAIR_LEGS) | set(SUBSECTORS))
 
 RATIOS = [  # (numerator, denominator, what a rising line means)
     ("RSP", "SPY", "Participation: the average stock keeps up with the megacaps"),

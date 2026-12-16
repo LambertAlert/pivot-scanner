@@ -41,7 +41,7 @@ _mv = (f"<div class='wr-card' style='border-color:{_vc}66;display:flex;flex-wrap
        f"{s.breadth['pct_above_50'].iloc[-1]:.0f}% of stocks above their 50-day · McClellan "
        f"{s.breadth['mcclellan'].iloc[-1]:+.0f}</span></div>")
 st.markdown(_mv, unsafe_allow_html=True)
-st.page_link("pages/1_Market.py", label="Open the market view →")
+ui.page_link("pages/1_Market.py", "Open the market view →")
 
 pills = "".join(ui.pill(a, C.REGIME_COLORS[regime]) for a in spec["allowed"])
 st.markdown(f"<div style='margin:10px 0 4px'><span class='wr-demo'>ALLOWED SETUPS</span> {pills}</div>",
@@ -98,7 +98,7 @@ else:
         ("Target", f"{top['target']:.2f}", f"{abs(top['target'] - top['entry']) / r_risk:.1f}R"),
         ("Shares", f"{int(top['shares']):,}", "0.5% risk x blended size"),
     ])
-    st.page_link("pages/6_Tickers.py", label="Open in Tickers →")
+    ui.page_link("pages/7_Tickers.py", "Open in Tickers →")
 
 # ── Model health ─────────────────────────────────────────────────────────────
 st.subheader("Model health")

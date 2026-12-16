@@ -68,9 +68,10 @@ def load(params: UniverseParams | None = None, n_tickers: int = 120, n_days: int
         market = demo.make_market(n_days=n_days)
         mode = "demo"
     tape = res.tape
-    if "sector" not in panel:
-        panel["sector"] = "Unknown"
-    panel["sector"] = panel["sector"].fillna("Unknown")
+    for col in ("sector", "industry"):
+        if col not in panel:
+            panel[col] = "Unknown"
+        panel[col] = panel[col].fillna("Unknown")
     feat = build_features(panel)
     feat["fwd_5"] = forward_log_return(feat, 5)
     reg = regimes.run(market)
