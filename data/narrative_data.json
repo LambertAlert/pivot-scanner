@@ -1,24 +1,24 @@
 {
-  "generated_at": "2026-12-16T09:51:54.499766",
+  "generated_at": "2026-12-17T02:30:03.008262",
   "today": {
     "spx_dir": "\u2193",
-    "dxy_dir": "\u2191",
+    "dxy_dir": "\u2193",
     "tnx_dir": "\u2193",
-    "state_id": 5,
-    "name": "Risk-Off / Flight to Quality",
-    "label": "Stocks \u2193 \u00b7 Dollar \u2191 \u00b7 Rates \u2193",
-    "sector_tilt": "Defensive \u2014 utilities, staples, gold",
-    "color": "red",
+    "state_id": 7,
+    "name": "Slowdown / Easing Anticipation",
+    "label": "Stocks \u2193 \u00b7 Dollar \u2193 \u00b7 Rates \u2193",
+    "sector_tilt": "Gold, duration, defensive value",
+    "color": "amber",
     "bullish": false
   },
   "dominant_10d": {
-    "state_id": 5,
-    "name": "Risk-Off / Flight to Quality",
-    "color": "red",
-    "sector_tilt": "Defensive \u2014 utilities, staples, gold",
-    "freq_10d_pct": 30.0
+    "state_id": 7,
+    "name": "Slowdown / Easing Anticipation",
+    "color": "amber",
+    "sector_tilt": "Gold, duration, defensive value",
+    "freq_10d_pct": 40.0
   },
-  "bearish_days_10": 3,
+  "bearish_days_10": 2,
   "all_narratives": [
     {
       "id": 1,
@@ -51,10 +51,10 @@
       "sector_tilt": "Large-cap quality, tech mega-caps",
       "color": "green",
       "bullish": true,
-      "freq_5d_pct": 0.0,
-      "freq_10d_pct": 0.0,
-      "freq_20d_pct": 15.0,
-      "base_rate_pct": 13.6
+      "freq_5d_pct": 20.0,
+      "freq_10d_pct": 10.0,
+      "freq_20d_pct": 20.0,
+      "base_rate_pct": 13.7
     },
     {
       "id": 4,
@@ -64,7 +64,7 @@
       "color": "green",
       "bullish": true,
       "freq_5d_pct": 0.0,
-      "freq_10d_pct": 20.0,
+      "freq_10d_pct": 10.0,
       "freq_20d_pct": 15.0,
       "base_rate_pct": 8.7
     },
@@ -75,10 +75,10 @@
       "sector_tilt": "Defensive \u2014 utilities, staples, gold",
       "color": "red",
       "bullish": false,
-      "freq_5d_pct": 60.0,
-      "freq_10d_pct": 30.0,
-      "freq_20d_pct": 20.0,
-      "base_rate_pct": 9.0
+      "freq_5d_pct": 20.0,
+      "freq_10d_pct": 20.0,
+      "freq_20d_pct": 10.0,
+      "base_rate_pct": 8.9
     },
     {
       "id": 6,
@@ -99,10 +99,10 @@
       "sector_tilt": "Gold, duration, defensive value",
       "color": "amber",
       "bullish": false,
-      "freq_5d_pct": 20.0,
-      "freq_10d_pct": 30.0,
-      "freq_20d_pct": 35.0,
-      "base_rate_pct": 15.1
+      "freq_5d_pct": 40.0,
+      "freq_10d_pct": 40.0,
+      "freq_20d_pct": 40.0,
+      "base_rate_pct": 15.2
     },
     {
       "id": 8,
@@ -120,11 +120,11 @@
   "base_rates": {
     "1": 18.3,
     "2": 10.2,
-    "3": 13.6,
+    "3": 13.7,
     "4": 8.7,
-    "5": 9.0,
+    "5": 8.9,
     "6": 18.6,
-    "7": 15.1,
+    "7": 15.2,
     "8": 6.6
   },
   "transitions": {
@@ -149,14 +149,14 @@
       "8": 0.042
     },
     "3": {
-      "1": 0.167,
-      "2": 0.1,
+      "1": 0.161,
+      "2": 0.097,
       "3": 0.0,
-      "4": 0.167,
-      "5": 0.133,
-      "6": 0.267,
-      "7": 0.133,
-      "8": 0.033
+      "4": 0.161,
+      "5": 0.129,
+      "6": 0.258,
+      "7": 0.161,
+      "8": 0.032
     },
     "4": {
       "1": 0.318,
@@ -179,21 +179,21 @@
       "8": 0.0
     },
     "6": {
-      "1": 0.203,
-      "2": 0.102,
-      "3": 0.102,
-      "4": 0.119,
-      "5": 0.119,
-      "6": 0.186,
-      "7": 0.102,
-      "8": 0.068
+      "1": 0.207,
+      "2": 0.103,
+      "3": 0.103,
+      "4": 0.121,
+      "5": 0.121,
+      "6": 0.172,
+      "7": 0.103,
+      "8": 0.069
     },
     "7": {
       "1": 0.057,
       "2": 0.057,
-      "3": 0.257,
+      "3": 0.286,
       "4": 0.057,
-      "5": 0.086,
+      "5": 0.057,
       "6": 0.257,
       "7": 0.171,
       "8": 0.057
@@ -210,15 +210,6 @@
     }
   },
   "history_60d": [
-    {
-      "date": "2026-09-24",
-      "state_id": 6,
-      "narrative_name": "Stagflation / Hawkish Pain",
-      "color": "red",
-      "spx": "\u2193",
-      "dxy": "\u2191",
-      "tnx": "\u2191"
-    },
     {
       "date": "2026-09-25",
       "state_id": 2,
@@ -743,11 +734,20 @@
     },
     {
       "date": "2026-12-16",
-      "state_id": 5,
-      "narrative_name": "Risk-Off / Flight to Quality",
-      "color": "red",
-      "spx": "\u2193",
+      "state_id": 3,
+      "narrative_name": "US Exceptionalism",
+      "color": "green",
+      "spx": "\u2191",
       "dxy": "\u2191",
+      "tnx": "\u2191"
+    },
+    {
+      "date": "2026-12-17",
+      "state_id": 7,
+      "narrative_name": "Slowdown / Easing Anticipation",
+      "color": "amber",
+      "spx": "\u2193",
+      "dxy": "\u2193",
       "tnx": "\u2193"
     }
   ]
