@@ -7,6 +7,8 @@
 #   - fredapi added to daily pip install
 #   - continue-on-error on slow prep scripts
 #   - git remote set-url with GH_PAT for reliable push
+#   - Commit step fails loudly: no more '|| true'; commit first, then
+#     rebase-and-retry the push, and error out if it still can't land
 #
 # SECRETS REQUIRED:  GH_PAT  |  FRED_API_KEY  |  POLYGON_API_KEY (optional)
 
@@ -69,17 +71,26 @@ jobs:
           POLYGON_API_KEY: ${{ secrets.POLYGON_API_KEY }}
         run: python weekly_screener.py
       - name: Commit and push
+        shell: bash
         run: |
+          set -euo pipefail
           git config user.email "actions@github.com"
           git config user.name "GitHub Actions Bot"
           git remote set-url origin https://x-access-token:${{ secrets.GH_PAT }}@github.com/${{ github.repository }}
-          git add data/ pivot_data.db 2>/dev/null || true
-          git stash || true
-          git pull --rebase origin main || true
-          git stash pop || true
-          git add data/ pivot_data.db 2>/dev/null || true
-          git diff --staged --quiet || git commit -m "[ci skip] data update [weekly]"
-          for i in 1 2 3; do git push origin main && break || (git pull --rebase origin main && sleep 5); done
+          git add data/ pivot_data.db
+          if git diff --staged --quiet; then
+            echo "No data changes to commit."
+            exit 0
+          fi
+          git commit -m "[ci skip] data update [weekly]"
+          for i in 1 2 3; do
+            if git push origin main; then exit 0; fi
+            echo "Push attempt $i rejected; rebasing on origin/main."
+            git pull --rebase origin main
+            sleep 5
+          done
+          echo "::error::Could not push the data update after 3 attempts."
+          exit 1
 
 
   # ── DAILY SCREENER ─────────────────────────────────────────────────────────
@@ -116,17 +127,26 @@ jobs:
         continue-on-error: true
         run: python speculative_theme_prep.py
       - name: Commit and push
+        shell: bash
         run: |
+          set -euo pipefail
           git config user.email "actions@github.com"
           git config user.name "GitHub Actions Bot"
           git remote set-url origin https://x-access-token:${{ secrets.GH_PAT }}@github.com/${{ github.repository }}
-          git add data/ pivot_data.db 2>/dev/null || true
-          git stash || true
-          git pull --rebase origin main || true
-          git stash pop || true
-          git add data/ pivot_data.db 2>/dev/null || true
-          git diff --staged --quiet || git commit -m "[ci skip] data update [daily]"
-          for i in 1 2 3; do git push origin main && break || (git pull --rebase origin main && sleep 5); done
+          git add data/ pivot_data.db
+          if git diff --staged --quiet; then
+            echo "No data changes to commit."
+            exit 0
+          fi
+          git commit -m "[ci skip] data update [daily]"
+          for i in 1 2 3; do
+            if git push origin main; then exit 0; fi
+            echo "Push attempt $i rejected; rebasing on origin/main."
+            git pull --rebase origin main
+            sleep 5
+          done
+          echo "::error::Could not push the data update after 3 attempts."
+          exit 1
 
 
   # ── MACRO + THEME ──────────────────────────────────────────────────────────
@@ -159,17 +179,26 @@ jobs:
         continue-on-error: true
         run: python index_read_prep.py
       - name: Commit and push
+        shell: bash
         run: |
+          set -euo pipefail
           git config user.email "actions@github.com"
           git config user.name "GitHub Actions Bot"
           git remote set-url origin https://x-access-token:${{ secrets.GH_PAT }}@github.com/${{ github.repository }}
-          git add data/ pivot_data.db 2>/dev/null || true
-          git stash || true
-          git pull --rebase origin main || true
-          git stash pop || true
-          git add data/ pivot_data.db 2>/dev/null || true
-          git diff --staged --quiet || git commit -m "[ci skip] data update [macro_theme]"
-          for i in 1 2 3; do git push origin main && break || (git pull --rebase origin main && sleep 5); done
+          git add data/ pivot_data.db
+          if git diff --staged --quiet; then
+            echo "No data changes to commit."
+            exit 0
+          fi
+          git commit -m "[ci skip] data update [macro_theme]"
+          for i in 1 2 3; do
+            if git push origin main; then exit 0; fi
+            echo "Push attempt $i rejected; rebasing on origin/main."
+            git pull --rebase origin main
+            sleep 5
+          done
+          echo "::error::Could not push the data update after 3 attempts."
+          exit 1
 
 
   # ── INTRADAY SCAN ──────────────────────────────────────────────────────────
@@ -207,14 +236,23 @@ jobs:
         continue-on-error: true
         run: python radar_prep.py
       - name: Commit and push
+        shell: bash
         run: |
+          set -euo pipefail
           git config user.email "actions@github.com"
           git config user.name "GitHub Actions Bot"
           git remote set-url origin https://x-access-token:${{ secrets.GH_PAT }}@github.com/${{ github.repository }}
-          git add data/ pivot_data.db 2>/dev/null || true
-          git stash || true
-          git pull --rebase origin main || true
-          git stash pop || true
-          git add data/ pivot_data.db 2>/dev/null || true
-          git diff --staged --quiet || git commit -m "[ci skip] data update [intraday]"
-          for i in 1 2 3; do git push origin main && break || (git pull --rebase origin main && sleep 5); done
+          git add data/ pivot_data.db
+          if git diff --staged --quiet; then
+            echo "No data changes to commit."
+            exit 0
+          fi
+          git commit -m "[ci skip] data update [intraday]"
+          for i in 1 2 3; do
+            if git push origin main; then exit 0; fi
+            echo "Push attempt $i rejected; rebasing on origin/main."
+            git pull --rebase origin main
+            sleep 5
+          done
+          echo "::error::Could not push the data update after 3 attempts."
+          exit 1
