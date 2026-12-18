@@ -1,5 +1,5 @@
 {
-  "scan_time": "2026-12-18T23:17:50.292665",
+  "scan_time": "2026-12-18T23:50:13.542736",
   "grades": {
     "SGRY_bullish": {
       "ticker": "SGRY",
@@ -23,6 +23,17 @@
       "grade": "FAILED",
       "grade_note": "Reversed through trigger \u00b7 +2.0%"
     },
+    "SMTI_bullish": {
+      "ticker": "SMTI",
+      "direction": "bullish",
+      "trigger_type": "PIVOT",
+      "trigger_close": 33.25,
+      "eod_close": 33.26,
+      "session_change_pct": 0.03,
+      "held_trigger": true,
+      "grade": "STRONG",
+      "grade_note": "Held + closed at extreme \u00b7 +0.0%"
+    },
     "CDNA_bearish": {
       "ticker": "CDNA",
       "direction": "bearish",
@@ -44,6 +55,17 @@
       "held_trigger": true,
       "grade": "STRONG",
       "grade_note": "Held + closed at extreme \u00b7 -0.8%"
+    },
+    "SMTI_bearish": {
+      "ticker": "SMTI",
+      "direction": "bearish",
+      "trigger_type": "PIVOT",
+      "trigger_close": 33.349998474121094,
+      "eod_close": 33.26,
+      "session_change_pct": -0.27,
+      "held_trigger": true,
+      "grade": "STRONG",
+      "grade_note": "Held + closed at extreme \u00b7 -0.3%"
     },
     "BRZE_bullish": {
       "ticker": "BRZE",
