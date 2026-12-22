@@ -1,15 +1,15 @@
 {
-  "generated_at": "2026-12-19T01:21:43.840403",
+  "generated_at": "2026-12-22T03:21:21.488778",
   "today": {
-    "spx_dir": "\u2191",
-    "dxy_dir": "\u2191",
-    "tnx_dir": "\u2191",
-    "state_id": 3,
-    "name": "US Exceptionalism",
-    "label": "Stocks \u2191 \u00b7 Dollar \u2191 \u00b7 Rates \u2191",
-    "sector_tilt": "Large-cap quality, tech mega-caps",
-    "color": "green",
-    "bullish": true
+    "spx_dir": "\u2193",
+    "dxy_dir": "\u2193",
+    "tnx_dir": "\u2193",
+    "state_id": 7,
+    "name": "Slowdown / Easing Anticipation",
+    "label": "Stocks \u2193 \u00b7 Dollar \u2193 \u00b7 Rates \u2193",
+    "sector_tilt": "Gold, duration, defensive value",
+    "color": "amber",
+    "bullish": false
   },
   "dominant_10d": {
     "state_id": 1,
@@ -39,10 +39,10 @@
       "sector_tilt": "Energy, materials, industrials, banks",
       "color": "green",
       "bullish": true,
-      "freq_5d_pct": 20.0,
-      "freq_10d_pct": 10.0,
-      "freq_20d_pct": 5.0,
-      "base_rate_pct": 10.2
+      "freq_5d_pct": 40.0,
+      "freq_10d_pct": 20.0,
+      "freq_20d_pct": 10.0,
+      "base_rate_pct": 10.3
     },
     {
       "id": 3,
@@ -53,7 +53,7 @@
       "bullish": true,
       "freq_5d_pct": 40.0,
       "freq_10d_pct": 20.0,
-      "freq_20d_pct": 25.0,
+      "freq_20d_pct": 20.0,
       "base_rate_pct": 13.7
     },
     {
@@ -64,7 +64,7 @@
       "color": "green",
       "bullish": true,
       "freq_5d_pct": 0.0,
-      "freq_10d_pct": 10.0,
+      "freq_10d_pct": 0.0,
       "freq_20d_pct": 15.0,
       "base_rate_pct": 8.7
     },
@@ -75,7 +75,7 @@
       "sector_tilt": "Defensive \u2014 utilities, staples, gold",
       "color": "red",
       "bullish": false,
-      "freq_5d_pct": 20.0,
+      "freq_5d_pct": 0.0,
       "freq_10d_pct": 20.0,
       "freq_20d_pct": 10.0,
       "base_rate_pct": 8.8
@@ -114,18 +114,18 @@
       "freq_5d_pct": 0.0,
       "freq_10d_pct": 0.0,
       "freq_20d_pct": 0.0,
-      "base_rate_pct": 6.6
+      "base_rate_pct": 6.5
     }
   ],
   "base_rates": {
     "1": 18.3,
-    "2": 10.2,
+    "2": 10.3,
     "3": 13.7,
     "4": 8.7,
     "5": 8.8,
     "6": 18.6,
     "7": 15.1,
-    "8": 6.6
+    "8": 6.5
   },
   "transitions": {
     "1": {
@@ -139,18 +139,18 @@
       "8": 0.089
     },
     "2": {
-      "1": 0.08,
-      "2": 0.08,
-      "3": 0.16,
-      "4": 0.12,
-      "5": 0.12,
-      "6": 0.24,
-      "7": 0.16,
-      "8": 0.04
+      "1": 0.077,
+      "2": 0.077,
+      "3": 0.154,
+      "4": 0.115,
+      "5": 0.115,
+      "6": 0.231,
+      "7": 0.192,
+      "8": 0.038
     },
     "3": {
-      "1": 0.161,
-      "2": 0.129,
+      "1": 0.129,
+      "2": 0.161,
       "3": 0.0,
       "4": 0.161,
       "5": 0.129,
@@ -189,14 +189,14 @@
       "8": 0.07
     },
     "7": {
-      "1": 0.057,
-      "2": 0.057,
-      "3": 0.286,
-      "4": 0.057,
-      "5": 0.057,
-      "6": 0.257,
-      "7": 0.171,
-      "8": 0.057
+      "1": 0.059,
+      "2": 0.059,
+      "3": 0.265,
+      "4": 0.059,
+      "5": 0.059,
+      "6": 0.265,
+      "7": 0.176,
+      "8": 0.059
     },
     "8": {
       "1": 0.143,
@@ -210,24 +210,6 @@
     }
   },
   "history_60d": [
-    {
-      "date": "2026-09-28",
-      "state_id": 6,
-      "narrative_name": "Stagflation / Hawkish Pain",
-      "color": "red",
-      "spx": "\u2193",
-      "dxy": "\u2191",
-      "tnx": "\u2191"
-    },
-    {
-      "date": "2026-09-29",
-      "state_id": 6,
-      "narrative_name": "Stagflation / Hawkish Pain",
-      "color": "red",
-      "spx": "\u2193",
-      "dxy": "\u2191",
-      "tnx": "\u2191"
-    },
     {
       "date": "2026-09-30",
       "state_id": 6,
@@ -749,6 +731,24 @@
       "spx": "\u2191",
       "dxy": "\u2191",
       "tnx": "\u2191"
+    },
+    {
+      "date": "2026-12-21",
+      "state_id": 2,
+      "narrative_name": "Reflation",
+      "color": "green",
+      "spx": "\u2191",
+      "dxy": "\u2193",
+      "tnx": "\u2191"
+    },
+    {
+      "date": "2026-12-22",
+      "state_id": 7,
+      "narrative_name": "Slowdown / Easing Anticipation",
+      "color": "amber",
+      "spx": "\u2193",
+      "dxy": "\u2193",
+      "tnx": "\u2193"
     }
   ]
 }
