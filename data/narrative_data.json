@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T02:27:52.514926",
+  "generated_at": "2026-12-24T02:41:55.027664",
   "today": {
     "spx_dir": "\u2193",
     "dxy_dir": "\u2193",
@@ -12,13 +12,13 @@
     "bullish": false
   },
   "dominant_10d": {
-    "state_id": 2,
-    "name": "Reflation",
+    "state_id": 3,
+    "name": "US Exceptionalism",
     "color": "green",
-    "sector_tilt": "Energy, materials, industrials, banks",
-    "freq_10d_pct": 20.0
+    "sector_tilt": "Large-cap quality, tech mega-caps",
+    "freq_10d_pct": 30.0
   },
-  "bearish_days_10": 3,
+  "bearish_days_10": 2,
   "all_narratives": [
     {
       "id": 1,
@@ -39,7 +39,7 @@
       "sector_tilt": "Energy, materials, industrials, banks",
       "color": "green",
       "bullish": true,
-      "freq_5d_pct": 40.0,
+      "freq_5d_pct": 20.0,
       "freq_10d_pct": 20.0,
       "freq_20d_pct": 10.0,
       "base_rate_pct": 10.3
@@ -51,10 +51,10 @@
       "sector_tilt": "Large-cap quality, tech mega-caps",
       "color": "green",
       "bullish": true,
-      "freq_5d_pct": 20.0,
-      "freq_10d_pct": 20.0,
-      "freq_20d_pct": 20.0,
-      "base_rate_pct": 13.7
+      "freq_5d_pct": 40.0,
+      "freq_10d_pct": 30.0,
+      "freq_20d_pct": 25.0,
+      "base_rate_pct": 13.8
     },
     {
       "id": 4,
@@ -76,7 +76,7 @@
       "color": "red",
       "bullish": false,
       "freq_5d_pct": 0.0,
-      "freq_10d_pct": 20.0,
+      "freq_10d_pct": 10.0,
       "freq_20d_pct": 10.0,
       "base_rate_pct": 8.8
     },
@@ -87,10 +87,10 @@
       "sector_tilt": "Cash \u2014 no longs",
       "color": "red",
       "bullish": false,
-      "freq_5d_pct": 20.0,
-      "freq_10d_pct": 10.0,
-      "freq_20d_pct": 10.0,
-      "base_rate_pct": 18.6
+      "freq_5d_pct": 0.0,
+      "freq_10d_pct": 0.0,
+      "freq_20d_pct": 5.0,
+      "base_rate_pct": 18.5
     },
     {
       "id": 7,
@@ -101,7 +101,7 @@
       "bullish": false,
       "freq_5d_pct": 20.0,
       "freq_10d_pct": 20.0,
-      "freq_20d_pct": 25.0,
+      "freq_20d_pct": 20.0,
       "base_rate_pct": 15.1
     },
     {
@@ -111,21 +111,21 @@
       "sector_tilt": "Real assets, gold miners, defensive value",
       "color": "amber",
       "bullish": false,
-      "freq_5d_pct": 0.0,
-      "freq_10d_pct": 0.0,
-      "freq_20d_pct": 0.0,
-      "base_rate_pct": 6.5
+      "freq_5d_pct": 20.0,
+      "freq_10d_pct": 10.0,
+      "freq_20d_pct": 5.0,
+      "base_rate_pct": 6.6
     }
   ],
   "base_rates": {
     "1": 18.3,
     "2": 10.3,
-    "3": 13.7,
+    "3": 13.8,
     "4": 8.7,
     "5": 8.8,
-    "6": 18.6,
+    "6": 18.5,
     "7": 15.1,
-    "8": 6.5
+    "8": 6.6
   },
   "transitions": {
     "1": {
@@ -144,18 +144,18 @@
       "3": 0.154,
       "4": 0.115,
       "5": 0.115,
-      "6": 0.269,
+      "6": 0.231,
       "7": 0.154,
-      "8": 0.038
+      "8": 0.077
     },
     "3": {
       "1": 0.129,
       "2": 0.161,
       "3": 0.0,
       "4": 0.161,
-      "5": 0.129,
+      "5": 0.097,
       "6": 0.258,
-      "7": 0.129,
+      "7": 0.161,
       "8": 0.032
     },
     "4": {
@@ -179,14 +179,14 @@
       "8": 0.0
     },
     "6": {
-      "1": 0.207,
-      "2": 0.103,
-      "3": 0.103,
-      "4": 0.121,
-      "5": 0.121,
-      "6": 0.172,
-      "7": 0.103,
-      "8": 0.069
+      "1": 0.211,
+      "2": 0.105,
+      "3": 0.105,
+      "4": 0.123,
+      "5": 0.123,
+      "6": 0.175,
+      "7": 0.088,
+      "8": 0.07
     },
     "7": {
       "1": 0.059,
@@ -199,26 +199,17 @@
       "8": 0.059
     },
     "8": {
-      "1": 0.143,
-      "2": 0.071,
-      "3": 0.071,
-      "4": 0.071,
-      "5": 0.071,
-      "6": 0.429,
+      "1": 0.133,
+      "2": 0.067,
+      "3": 0.133,
+      "4": 0.067,
+      "5": 0.067,
+      "6": 0.4,
       "7": 0.0,
-      "8": 0.143
+      "8": 0.133
     }
   },
   "history_60d": [
-    {
-      "date": "2026-10-01",
-      "state_id": 4,
-      "narrative_name": "Soft Landing",
-      "color": "green",
-      "spx": "\u2191",
-      "dxy": "\u2191",
-      "tnx": "\u2193"
-    },
     {
       "date": "2026-10-02",
       "state_id": 2,
@@ -734,15 +725,24 @@
     },
     {
       "date": "2026-12-22",
-      "state_id": 6,
-      "narrative_name": "Stagflation / Hawkish Pain",
-      "color": "red",
+      "state_id": 8,
+      "narrative_name": "Inflation Resurgence",
+      "color": "amber",
       "spx": "\u2193",
-      "dxy": "\u2191",
+      "dxy": "\u2193",
       "tnx": "\u2191"
     },
     {
       "date": "2026-12-23",
+      "state_id": 3,
+      "narrative_name": "US Exceptionalism",
+      "color": "green",
+      "spx": "\u2191",
+      "dxy": "\u2191",
+      "tnx": "\u2191"
+    },
+    {
+      "date": "2026-12-24",
       "state_id": 7,
       "narrative_name": "Slowdown / Easing Anticipation",
       "color": "amber",
