@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-31T02:47:26.918037",
-  "composite": -0.103,
+  "generated_at": "2027-01-01T02:46:41.297394",
+  "composite": -0.326,
   "regime": {
     "label": "Slowdown / Stagflation Risk",
     "color": "red",
@@ -9,27 +9,27 @@
   "any_stale": true,
   "pillars": {
     "growth": {
-      "score": 0.65,
+      "score": 0.645,
       "components": {
         "lei": 0.0,
-        "icsa": 1.4688539521869912,
+        "icsa": 1.4501804257320794,
         "ism": 0.7065645209158287
       },
       "stale": true,
       "stale_detail": {
         "lei": true,
-        "icsa": true,
+        "icsa": false,
         "ism": true
       }
     },
     "inflation": {
-      "score": 1.428,
+      "score": 1.437,
       "components": {
         "cpi_yoy": 0.0,
         "core_yoy": 0.0,
         "pce_yoy": 0.0,
         "ppi_yoy": 0.0,
-        "t5y5y": 9.52
+        "t5y5y": 9.580000000000002
       },
       "stale": true,
       "stale_detail": {
@@ -41,17 +41,17 @@
       }
     },
     "liquidity": {
-      "score": -1.352,
+      "score": -1.56,
       "components": {
-        "net_liq": 0.05366808390291333,
-        "hy_oas": -5.860887850617223,
+        "net_liq": -0.0675327243147752,
+        "hy_oas": -6.472112574818711,
         "m2": 0.0,
-        "sofr": 0.8656345784130591
+        "sofr": 0.9229175256904611
       },
       "stale": true,
       "stale_detail": {
-        "walcl": true,
-        "tga": true,
+        "walcl": false,
+        "tga": false,
         "rrp": false,
         "hy": false,
         "m2": true,
@@ -59,13 +59,13 @@
       }
     },
     "curve": {
-      "score": -1.663,
+      "score": -2.74,
       "components": {
-        "curve_spread": 1.525247235146991,
+        "curve_spread": -0.48453410668051866,
         "real10y": -10.0,
-        "move_proxy": 2.872330779445738
+        "move_proxy": 2.512975963049601
       },
-      "steepener_adj": 1.0,
+      "steepener_adj": 0.0,
       "stale": false,
       "stale_detail": {
         "t10y2y": false,
